@@ -1,0 +1,1602 @@
+/* ============================================================
+   مناسك العمرة — Interactive Logic, Smart Counters & Bridge
+   ============================================================ */
+(function () {
+  'use strict';
+
+  const STORAGE_KEY = 'umrah_guide_state_v1';
+
+  const STEP_META = [
+    { id: 1, short: 'الاستعداد', title: '١. الاستعداد قبل الإحرام' },
+    { id: 2, short: 'الإحرام', title: '٢. الإحرام والنية من الميقات' },
+    { id: 3, short: 'التلبية', title: '٣. التلبية' },
+    { id: 4, short: 'دخول مكة', title: '٤. دخول مكة والاغتسال' },
+    { id: 5, short: 'المسجد الحرام', title: '٥. دخول المسجد الحرام ورؤية الكعبة' },
+    { id: 6, short: 'الطواف ٧', title: '٦. الطواف بالبيت العتيق (٧ أشواط)' },
+    { id: 7, short: 'الركعتان', title: '٧. صلاة ركعتي الطواف' },
+    { id: 8, short: 'زمزم', title: '٨. الشرب من ماء زمزم' },
+    { id: 9, short: 'السعي ٧', title: '٩. السعي بين الصفا والمروة (٧ أشواط)' },
+    { id: 10, short: 'التحلل', title: '١٠. التحلل (الحلق أو التقصير)' }
+  ];
+
+  const COUNTER_CONFIG = {
+    ihramPrayer: { max: 2, label: 'ركعتا الإحرام' },
+    talbiyah: { max: 0, label: 'التلبية' },
+    tawaf: { max: 7, label: 'أشواط الطواف' },
+    tawafDhikr: { max: 0, label: 'الذكر في الطواف' },
+    tawafPrayer: { max: 2, label: 'ركعتا الطواف' },
+    zamzam: { max: 3, label: 'شرب ماء زمزم' },
+    sai: { max: 7, label: 'أشواط السعي' },
+    safaMarwa: { max: 3, label: 'ذكر الصفا والمروة' }
+  };
+
+  const TASBIH_PRESETS = [
+    { name: 'الباقيات الصالحات', text: 'سبحان الله، والحمد لله، ولا إله إلا الله، والله أكبر، ولا حول ولا قوة إلا بالله' },
+    { name: 'الاستغفار', text: 'أستغفر الله العظيم الذي لا إله إلا هو الحي القيوم وأتوب إليه' },
+    { name: 'الصلاة على النبي ﷺ', text: 'اللهم صلِّ وسلم وبارك على نبينا محمد وعلى آله وصحبه أجمعين' },
+    { name: 'دعوة ذي النون', text: 'لا إله إلا أنت سبحانك إني كنت من الظالمين' },
+    { name: 'التهليل', text: 'لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير' },
+    { name: 'سبحان الله وبحمده', text: 'سبحان الله وبحمده، سبحان الله العظيم' }
+  ];
+
+  const CURATED_DUAS = [
+    {
+      id: 'd1',
+      category: 'من القرآن الكريم',
+      text: '﴿رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ﴾'
+    },
+    {
+      id: 'd2',
+      category: 'من القرآن الكريم',
+      text: '﴿رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِن لَّدُنكَ رَحْمَةً ۚ إِنَّكَ أَنتَ الْوَهَّابُ﴾'
+    },
+    {
+      id: 'd3',
+      category: 'من القرآن الكريم',
+      text: '﴿رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا﴾'
+    },
+    {
+      id: 'd4',
+      category: 'من القرآن الكريم',
+      text: '﴿رَبِّ اجْعَلْنِي مُقِيمَ الصَّلَاةِ وَمِن ذُرِّيَّتِي ۚ رَبَّنَا وَتَقَبَّلْ دُعَاءِ ۝ رَبَّنَا اغْفِرْ لِي وَلِوَالِدَيَّ وَلِلْمُؤْمِنِينَ يَوْمَ يَقُومُ الْحِسَابُ﴾'
+    },
+    {
+      id: 'd5',
+      category: 'من القرآن الكريم',
+      text: '﴿لَّا إِلَٰهَ إِلَّا أَنتَ سُبْحَانَكَ إِنِّي كُنتُ مِنَ الظَّالِمِينَ﴾'
+    },
+    {
+      id: 'd6',
+      category: 'من السنة النبوية الصحيحة',
+      text: '«يا حي يا قيوم برحمتك أستغيث، أصلح لي شأني كله، ولا تكلني إلى نفسي طرفة عين»'
+    },
+    {
+      id: 'd7',
+      category: 'من السنة النبوية الصحيحة',
+      text: '«اللهم إني أسألك من الخير كله عاجله وآجله ما علمت منه وما لم أعلم، وأعوذ بك من الشر كله عاجله وآجله ما علمت منه وما لم أعلم»'
+    },
+    {
+      id: 'd8',
+      category: 'من السنة النبوية الصحيحة',
+      text: '«اللهم أصلح لي ديني الذي هو عصمة أمري، وأصلح لي دنياي التي فيها معاشي، وأصلح لي آخرتي التي فيها معادي، واجعل الحياة زيادة لي في كل خير، واجعل الموت راحة لي من كل شر»'
+    },
+    {
+      id: 'd9',
+      category: 'من السنة النبوية الصحيحة',
+      text: '«اللهم إنك عفو تحب العفو فاعف عني»'
+    },
+    {
+      id: 'd10',
+      category: 'من السنة النبوية الصحيحة',
+      text: '«يا مقلب القلوب ثبت قلبي على دينك، اللهم مصرف القلوب صرف قلوبنا على طاعتك»'
+    },
+    {
+      id: 'd11',
+      category: 'من السنة النبوية الصحيحة',
+      text: '«اللهم إني أسألك الهدى والتقى والعفاف والغنى»'
+    },
+    {
+      id: 'd12',
+      category: 'من السنة النبوية الصحيحة',
+      text: '«اللهم اغفر لي ذنبي كله دقه وجله، وأوله وآخره، وعلانيته وسره»'
+    }
+  ];
+
+  const DEFAULT_STATE = {
+    activeTab: 'rituals',
+    activeStep: 1,
+    completedSteps: {},
+    checks: {},
+    counters: {
+      ihramPrayer: 0,
+      talbiyah: 0,
+      tawaf: 0,
+      tawafDhikr: 0,
+      tawafPrayer: 0,
+      zamzam: 0,
+      sai: 0,
+      safaMarwa: 0
+    },
+    lastActiveCounter: 'tawaf',
+    tasbih: {
+      presetIndex: 0,
+      count: 0,
+      target: 33,
+      total: 0
+    },
+    intention: {
+      mode: 'self',
+      behalfName: ''
+    },
+    gender: 'all',
+    theme: 'light',
+    fontSize: 'font-md',
+    vibrate: true,
+    soundClick: false,
+    keepScreenOn: false,
+    volumeKeyCounter: false,
+    installBannerDismissed: false,
+    people: [],
+    wishes: [],
+    customResources: [],
+    curatedCounts: {}
+  };
+
+  let state = loadState();
+  let wakeLockSentinel = null;
+  let toastTimer = null;
+  let diagramScale = 1;
+  let deferredInstallPrompt = null;
+  let audioCtx = null;
+
+  // ---------------- Bridge & Persistence ----------------
+  function hasAndroidBridge() {
+    return typeof window.AndroidBridge !== 'undefined' && window.AndroidBridge !== null;
+  }
+
+  function loadState() {
+    let raw = null;
+    try {
+      raw = localStorage.getItem(STORAGE_KEY);
+    } catch (e) {}
+
+    if (!raw && hasAndroidBridge() && typeof window.AndroidBridge.loadBackupState === 'function') {
+      try {
+        const backup = window.AndroidBridge.loadBackupState();
+        if (backup && backup.length > 2) raw = backup;
+      } catch (e) {}
+    }
+
+    if (!raw) return structuredCloneFallback(DEFAULT_STATE);
+
+    try {
+      const parsed = JSON.parse(raw);
+      return deepMerge(structuredCloneFallback(DEFAULT_STATE), parsed);
+    } catch (e) {
+      return structuredCloneFallback(DEFAULT_STATE);
+    }
+  }
+
+  function saveState() {
+    const json = JSON.stringify(state);
+    try {
+      localStorage.setItem(STORAGE_KEY, json);
+    } catch (e) {}
+    if (hasAndroidBridge() && typeof window.AndroidBridge.saveBackupState === 'function') {
+      try {
+        window.AndroidBridge.saveBackupState(json);
+      } catch (e) {}
+    }
+  }
+
+  function structuredCloneFallback(obj) {
+    return JSON.parse(JSON.stringify(obj));
+  }
+
+  function deepMerge(target, source) {
+    for (const key in source) {
+      if (Object.prototype.hasOwnProperty.call(source, key)) {
+        if (
+          source[key] &&
+          typeof source[key] === 'object' &&
+          !Array.isArray(source[key]) &&
+          target[key] &&
+          typeof target[key] === 'object' &&
+          !Array.isArray(target[key])
+        ) {
+          deepMerge(target[key], source[key]);
+        } else {
+          target[key] = source[key];
+        }
+      }
+    }
+    return target;
+  }
+
+  // ---------------- Feedback: Haptics, Soft Sound & Toast ----------------
+  function playSoftClick(type) {
+    if (!state.soundClick) return;
+    try {
+      const AudioContextCls = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextCls) return;
+      if (!audioCtx) audioCtx = new AudioContextCls();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+
+      const now = audioCtx.currentTime;
+      const playTone = (freq, startOffset, dur, gainPeak) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now + startOffset);
+        gain.gain.setValueAtTime(0.0001, now + startOffset);
+        gain.gain.exponentialRampToValueAtTime(gainPeak, now + startOffset + 0.008);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + startOffset + dur);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now + startOffset);
+        osc.stop(now + startOffset + dur + 0.01);
+      };
+
+      if (type === 'complete') {
+        playTone(587.33, 0, 0.14, 0.08);
+        playTone(880.0, 0.11, 0.22, 0.09);
+      } else if (type === 'step') {
+        playTone(660, 0, 0.08, 0.06);
+      } else {
+        playTone(520, 0, 0.045, 0.05);
+      }
+    } catch (e) {}
+  }
+
+  function triggerVibrate(type) {
+    playSoftClick(type);
+    if (!state.vibrate) return;
+    if (hasAndroidBridge() && typeof window.AndroidBridge.vibrate === 'function') {
+      try {
+        window.AndroidBridge.vibrate(type || 'tap');
+        return;
+      } catch (e) {}
+    }
+    if (navigator.vibrate) {
+      if (type === 'complete') navigator.vibrate([50, 70, 110]);
+      else if (type === 'step') navigator.vibrate(40);
+      else navigator.vibrate(20);
+    }
+  }
+
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+  }
+
+  // ---------------- Keep Screen On ----------------
+  async function applyKeepScreenOn(enabled, announce) {
+    state.keepScreenOn = !!enabled;
+    const btn = document.getElementById('btnKeepScreen');
+    const opt = document.getElementById('optKeepScreen');
+    if (btn) btn.classList.toggle('active', state.keepScreenOn);
+    if (opt) opt.checked = state.keepScreenOn;
+
+    if (hasAndroidBridge() && typeof window.AndroidBridge.setKeepScreenOn === 'function') {
+      try {
+        window.AndroidBridge.setKeepScreenOn(state.keepScreenOn);
+      } catch (e) {}
+    } else if ('wakeLock' in navigator) {
+      try {
+        if (state.keepScreenOn) {
+          wakeLockSentinel = await navigator.wakeLock.request('screen');
+        } else if (wakeLockSentinel) {
+          await wakeLockSentinel.release();
+          wakeLockSentinel = null;
+        }
+      } catch (e) {}
+    }
+
+    if (announce) {
+      showToast(state.keepScreenOn ? '☀️ تم تفعيل إبقاء الشاشة مضاءة' : 'تم إيقاف إبقاء الشاشة مضاءة');
+    }
+    saveState();
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && state.keepScreenOn && !hasAndroidBridge()) {
+      applyKeepScreenOn(true, false);
+    }
+  });
+
+  // ---------------- Theme, Font & Gender ----------------
+  function applyTheme(theme) {
+    state.theme = theme === 'dark' ? 'dark' : 'light';
+    const isDark = state.theme === 'dark';
+    document.documentElement.setAttribute('data-theme', state.theme);
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) metaTheme.setAttribute('content', isDark ? '#071A14' : '#0E5A45');
+
+    const opt = document.getElementById('optDarkMode');
+    if (opt) opt.checked = isDark;
+
+    if (hasAndroidBridge() && typeof window.AndroidBridge.setThemeColors === 'function') {
+      try {
+        window.AndroidBridge.setThemeColors(isDark);
+      } catch (e) {}
+    }
+    saveState();
+  }
+
+  function applyFontSize(fs) {
+    const valid = ['font-sm', 'font-md', 'font-lg', 'font-xl'];
+    state.fontSize = valid.includes(fs) ? fs : 'font-md';
+    document.body.classList.remove(...valid);
+    document.body.classList.add(state.fontSize);
+
+    document.querySelectorAll('[data-set-font]').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.setFont === state.fontSize);
+    });
+    saveState();
+  }
+
+  function applyGender(g) {
+    const valid = ['all', 'male', 'female'];
+    state.gender = valid.includes(g) ? g : 'all';
+    document.body.classList.remove('mode-male', 'mode-female');
+    if (state.gender === 'male') document.body.classList.add('mode-male');
+    if (state.gender === 'female') document.body.classList.add('mode-female');
+
+    document.querySelectorAll('.gender-btn').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.gender === state.gender);
+    });
+    renderTawafContext();
+    renderSaiContext();
+    saveState();
+  }
+
+  // ---------------- Tabs & Navigation ----------------
+  function switchTab(tabName) {
+    state.activeTab = tabName;
+    document.querySelectorAll('.tab-panel').forEach((panel) => {
+      panel.classList.toggle('active', panel.id === 'tab-' + tabName);
+    });
+    document.querySelectorAll('.nav-item').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.tab === tabName);
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    saveState();
+  }
+
+  // ---------------- Stepper & Ritual Cards ----------------
+  function buildStepperStrip() {
+    const strip = document.getElementById('stepperStrip');
+    if (!strip) return;
+    strip.innerHTML = '';
+    STEP_META.forEach((step) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'step-pill';
+      btn.dataset.pillStep = String(step.id);
+      btn.innerHTML = `<span class="step-pill-num">${toArabicDigits(step.id)}</span><span>${step.short}</span>`;
+      btn.addEventListener('click', () => jumpToStep(step.id));
+      strip.appendChild(btn);
+    });
+  }
+
+  function expandStep(stepId, shouldScroll) {
+    state.activeStep = stepId;
+    document.querySelectorAll('.ritual-card').forEach((card) => {
+      const id = Number(card.dataset.step);
+      const isActive = id === stepId;
+      card.classList.toggle('expanded', isActive);
+      card.classList.toggle('active-ritual', isActive);
+    });
+
+    // Update smart active counter based on step
+    const stepToCounter = { 1: 'ihramPrayer', 3: 'talbiyah', 6: 'tawaf', 7: 'tawafPrayer', 8: 'zamzam', 9: 'sai' };
+    if (stepToCounter[stepId]) {
+      state.lastActiveCounter = stepToCounter[stepId];
+    }
+
+    renderStepStates();
+    saveState();
+
+    if (shouldScroll) {
+      const target = document.getElementById('step-' + stepId);
+      if (target) {
+        const y = target.getBoundingClientRect().top + window.scrollY - 76;
+        window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+      }
+      const activePill = document.querySelector(`.step-pill[data-pill-step="${stepId}"]`);
+      if (activePill) {
+        activePill.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      }
+    }
+  }
+
+  function jumpToStep(stepId) {
+    if (state.activeTab !== 'rituals') {
+      switchTab('rituals');
+    }
+    setTimeout(() => expandStep(stepId, true), 30);
+  }
+
+  function toggleCompleteStep(stepId, forceValue) {
+    const nextVal = typeof forceValue === 'boolean' ? forceValue : !state.completedSteps[stepId];
+    state.completedSteps[stepId] = nextVal;
+    triggerVibrate(nextVal ? 'step' : 'tap');
+
+    if (nextVal && stepId === 2) {
+      showToast('تم تفعيل حالة الإحرام — انتبه لمحظورات الإحرام الـ ٩');
+    } else if (nextVal && stepId === 10) {
+      triggerVibrate('complete');
+      showToast('🕋 تقبّل الله عمرتك وغفر ذنبك!');
+    }
+
+    renderStepStates();
+    saveState();
+  }
+
+  function renderStepStates() {
+    let doneCount = 0;
+    STEP_META.forEach((step) => {
+      const isDone = !!state.completedSteps[step.id];
+      if (isDone) doneCount++;
+
+      const card = document.getElementById('step-' + step.id);
+      if (card) {
+        card.classList.toggle('completed-ritual', isDone);
+        const numEl = card.querySelector('.ritual-num');
+        if (numEl) numEl.textContent = isDone ? '✓' : toArabicDigits(step.id);
+
+        const doneBtn = card.querySelector(`[data-complete-step="${step.id}"]`);
+        if (doneBtn) {
+          doneBtn.classList.toggle('btn-done', isDone);
+          doneBtn.classList.toggle('btn-outline', !isDone && step.id !== 10);
+        }
+      }
+
+      const pill = document.querySelector(`.step-pill[data-pill-step="${step.id}"]`);
+      if (pill) {
+        pill.classList.toggle('done', isDone);
+        pill.classList.toggle('active', state.activeStep === step.id);
+        const pNum = pill.querySelector('.step-pill-num');
+        if (pNum) pNum.textContent = isDone ? '✓' : toArabicDigits(step.id);
+      }
+    });
+
+    // Overall Progress Bar
+    const progressText = document.getElementById('overallProgressText');
+    const progressBar = document.getElementById('overallProgressBar');
+    const stageTitle = document.getElementById('currentStageTitle');
+    if (progressText) progressText.textContent = `${toArabicDigits(doneCount)} / ١٠`;
+    if (progressBar) progressBar.style.width = `${(doneCount / 10) * 100}%`;
+
+    const activeMeta = STEP_META.find((s) => s.id === state.activeStep) || STEP_META[0];
+    if (stageTitle) {
+      stageTitle.textContent = doneCount === 10 ? 'أتممت مناسك العمرة بحمد الله ✨' : activeMeta.title;
+    }
+
+    // Live Ihram Status Badge
+    const badge = document.getElementById('ihramStatusBadge');
+    const badgeText = document.getElementById('ihramStatusText');
+    if (badge && badgeText) {
+      badge.classList.remove('state-ihram', 'state-done');
+      if (state.completedSteps[10]) {
+        badge.classList.add('state-done');
+        badgeText.textContent = 'أتممت العمرة وتحلّلت بحمد الله ✨';
+      } else if (state.completedSteps[2] || state.counters.talbiyah > 0 || state.counters.tawaf > 0 || state.counters.sai > 0) {
+        badge.classList.add('state-ihram');
+        badgeText.textContent = 'محرم الآن — اضغط لمراجعة المحظورات (٩)';
+      } else {
+        badgeText.textContent = 'قبل الإحرام — أنت حلال الآن';
+      }
+    }
+
+    // Celebration Banner in Step 10
+    const cel = document.getElementById('umrahCelebration');
+    if (cel) cel.style.display = state.completedSteps[10] ? 'block' : 'none';
+  }
+
+  // ---------------- Smart Counters ----------------
+  function initLapDots() {
+    document.querySelectorAll('[data-dots]').forEach((container) => {
+      const key = container.dataset.dots;
+      const max = Number(container.dataset.max);
+      container.innerHTML = '';
+      for (let i = 1; i <= max; i++) {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'lap-dot';
+        dot.textContent = toArabicDigits(i);
+        dot.dataset.dotIndex = String(i);
+        dot.title = `تعيين العداد إلى ${i}`;
+        dot.addEventListener('click', () => {
+          setCounter(key, i);
+        });
+        container.appendChild(dot);
+      }
+    });
+  }
+
+  function setCounter(key, newVal) {
+    const cfg = COUNTER_CONFIG[key];
+    if (!cfg) return;
+    let val = Math.max(0, newVal);
+    if (cfg.max > 0) val = Math.min(cfg.max, val);
+    const oldVal = state.counters[key] || 0;
+    if (val === oldVal) return;
+
+    state.counters[key] = val;
+    state.lastActiveCounter = key;
+
+    // Special side effects for Sa'i: reset Safa/Marwa 3x counter when moving to next lap
+    if (key === 'sai' && val > oldVal && val < 7) {
+      state.counters.safaMarwa = 0;
+    }
+
+    // Celebrations & auto step completion
+    if (cfg.max > 0 && val === cfg.max) {
+      triggerVibrate('complete');
+      if (key === 'tawaf') {
+        state.completedSteps[6] = true;
+        showToast('🕋 تقبّل الله! أتممت ٧ أشواط طواف — غطّ كتفيك وصلِّ الركعتين');
+      } else if (key === 'sai') {
+        state.completedSteps[9] = true;
+        showToast('⛰️ تقبّل الله! أتممت ٧ أشواط سعي عند المروة — توجه للتحلل');
+      } else if (key === 'tawafPrayer') {
+        state.completedSteps[7] = true;
+        showToast('🕌 تقبّل الله ركعتي الطواف!');
+      } else if (key === 'ihramPrayer') {
+        showToast('🕌 تقبّل الله ركعتي الإحرام!');
+      } else if (key === 'zamzam') {
+        showToast('💧 هنيئاً مريئاً! لا تنسَ دعاء زمزم والسنة المنسية');
+      } else if (key === 'safaMarwa') {
+        showToast('🤲 أتممت ٣ مرات من الذكر والدعاء — توكل على الله في الشوط');
+      }
+    } else {
+      triggerVibrate('tap');
+    }
+
+    renderAllCounters();
+    renderStepStates();
+    saveState();
+  }
+
+  function incrementCounter(key) {
+    const cfg = COUNTER_CONFIG[key];
+    if (!cfg) return;
+    const curr = state.counters[key] || 0;
+    if (cfg.max > 0 && curr >= cfg.max) {
+      showToast(`أتممت ${cfg.label} (${toArabicDigits(cfg.max)}/${toArabicDigits(cfg.max)}) بحمد الله!`);
+      triggerVibrate('step');
+      return;
+    }
+    setCounter(key, curr + 1);
+  }
+
+  function decrementCounter(key) {
+    const curr = state.counters[key] || 0;
+    if (curr <= 0) return;
+    setCounter(key, curr - 1);
+  }
+
+  function resetCounter(key) {
+    const cfg = COUNTER_CONFIG[key];
+    if (!cfg) return;
+    if ((state.counters[key] || 0) === 0) return;
+    if ((state.counters[key] || 0) >= 2) {
+      const ok = window.confirm(`هل تريد تصفير عداد "${cfg.label}"؟`);
+      if (!ok) return;
+    }
+    state.counters[key] = 0;
+    triggerVibrate('tap');
+    renderAllCounters();
+    saveState();
+    showToast(`تم تصفير عداد ${cfg.label}`);
+  }
+
+  function renderAllCounters() {
+    Object.keys(COUNTER_CONFIG).forEach((key) => {
+      const val = state.counters[key] || 0;
+      const max = COUNTER_CONFIG[key].max;
+
+      document.querySelectorAll(`[data-sync="${key}"]`).forEach((el) => {
+        el.textContent = toArabicDigits(val);
+      });
+
+      document.querySelectorAll(`[data-dots="${key}"]`).forEach((container) => {
+        container.querySelectorAll('.lap-dot').forEach((dot) => {
+          const idx = Number(dot.dataset.dotIndex);
+          dot.classList.toggle('done', idx <= val);
+          dot.classList.toggle('current', idx === val + 1 && val < max);
+        });
+      });
+
+      ['widget-' + key, 'hub-' + key].forEach((wid) => {
+        const el = document.getElementById(wid);
+        if (el && max > 0) {
+          el.classList.toggle('counter-done', val >= max);
+        }
+      });
+    });
+
+    renderTawafContext();
+    renderSaiContext();
+  }
+
+  function renderTawafContext() {
+    const val = state.counters.tawaf || 0;
+    const banner = document.getElementById('tawafContextBanner');
+    const hubHint = document.getElementById('hubTawafHint');
+    const hajarTitle = document.getElementById('tawafHajarTitle');
+    const hajarText = document.getElementById('tawafHajarText');
+    const tapBtn = document.getElementById('btnTapTawaf');
+
+    const isFemale = state.gender === 'female';
+    let title = '';
+    let desc = '';
+    let cls = 'context-banner';
+
+    if (val === 0) {
+      cls += ' gold-banner';
+      title = '🟢 الشوط ١ (البداية من الحجر الأسود / الضوء الأخضر)';
+      desc = isFemale
+        ? 'اجعلي الكعبة عن يسارك، واستقبلي الحجر الأسود بالذكر الكامل، ثم ابدئي الشوط الأول.'
+        : 'اجعل الكعبة عن يسارك، كبّر بالذكر الكامل عند الحجر الأسود. تذكّر للرجل: الاضطباع (إظهار الكتف الأيمن) وسُنة الرمل (الإسراع مع تقارب الخطى) في الأشواط ١، ٢، ٣.';
+      if (tapBtn) tapBtn.textContent = '+ أتممت الشوط ١';
+    } else if (val >= 1 && val <= 2) {
+      cls += ' gold-banner';
+      const lap = val + 1;
+      title = isFemale
+        ? `🕋 أنتِ في الشوط ${toArabicDigits(lap)} من ٧`
+        : `🏃 أنت في الشوط ${toArabicDigits(lap)} من ٧ — سُنة الرمل + الاضطباع`;
+      desc = 'عند محاذاة الحجر الأسود: «بسم الله والله أكبر». وبين الركن اليماني والحجر الأسود: «ربنا آتنا في الدنيا حسنة وفي الآخرة حسنة وقنا عذاب النار».';
+      if (tapBtn) tapBtn.textContent = `+ أتممت الشوط ${toArabicDigits(lap)}`;
+    } else if (val >= 3 && val <= 6) {
+      const lap = val + 1;
+      title = isFemale
+        ? `🕋 أنتِ في الشوط ${toArabicDigits(lap)} من ٧`
+        : `🚶 أنت في الشوط ${toArabicDigits(lap)} من ٧ — مشي عادي (مع الاضطباع)`;
+      desc =
+        lap === 7
+          ? 'هذا هو الشوط السابع والأخير! أكثر من الدعاء والباقيات الصالحات، وعند الحجر الأسود كبّر «الله أكبر».'
+          : 'انتهت أشواط الرمل الثلاثة؛ امشِ مشياً عادياً وأكثر من الدعاء والقرآن والذكر.';
+      if (tapBtn) tapBtn.textContent = `+ أتممت الشوط ${toArabicDigits(lap)}`;
+    } else {
+      cls += ' success-banner';
+      title = '✅ أتممت الأشواط السبعة بحمد الله!';
+      desc = isFemale
+        ? 'توجّهي الآن لصلاة ركعتي الطواف خلف مقام إبراهيم أو في أي مكان بالمسجد الحرام.'
+        : 'فك الاضطباع وغطِّ كتفيك الآن، ثم توجه لصلاة ركعتي الطواف خلف مقام إبراهيم أو في أي مكان بالمسجد الحرام.';
+      if (tapBtn) tapBtn.textContent = '✓ اكتمل الطواف (٧ / ٧)';
+    }
+
+    if (banner) {
+      banner.className = cls;
+      banner.innerHTML = `<div class="context-banner-title">${title}</div><div>${desc}</div>`;
+    }
+    if (hubHint) hubHint.textContent = title;
+
+    if (hajarTitle && hajarText) {
+      if (val === 0) {
+        hajarTitle.textContent = 'عند محاذاة الحجر الأسود (في الشوط الأول)';
+        hajarText.textContent = '«بسم الله والله أكبر، اللهم إيماناً بك ووفاءً بعهدك وتصديقاً بكتابك واتباعاً لسنة نبيك محمد صلى الله عليه وسلم»';
+      } else {
+        hajarTitle.textContent = `عند محاذاة الحجر الأسود (الشوط ${toArabicDigits(Math.min(val + 1, 7))})`;
+        hajarText.textContent = '«بسم الله والله أكبر» (أو «الله أكبر»)';
+      }
+    }
+  }
+
+  function renderSaiContext() {
+    const val = state.counters.sai || 0;
+    const dirBox = document.getElementById('saiDirectionBox');
+    const banner = document.getElementById('saiContextBanner');
+    const hubHint = document.getElementById('hubSaiHint');
+    const tapBtn = document.getElementById('btnTapSai');
+    const ayahCard = document.getElementById('saiFirstLapAyah');
+
+    const isFemale = state.gender === 'female';
+    let cls = 'context-banner';
+    let title = '';
+    let desc = '';
+
+    if (val < 7) {
+      const lap = val + 1;
+      const isOdd = lap % 2 === 1;
+      const from = isOdd ? 'الصفا' : 'المروة';
+      const to = isOdd ? 'المروة' : 'الصفا';
+
+      if (dirBox) {
+        dirBox.innerHTML = `<span>الشوط ${toArabicDigits(lap)} من ٧:</span> <strong>${from}</strong> <span class="sai-arrow">⟵</span> <strong>${to}</strong>`;
+      }
+      if (tapBtn) tapBtn.textContent = `+ وصلت إلى ${to} (أتممت الشوط ${toArabicDigits(lap)})`;
+
+      if (lap === 1) {
+        cls += ' gold-banner';
+        title = '🟢 الشوط الأول: اقرأ آية الصفا والمروة (في هذا الشوط فقط)';
+        desc = 'قل «نبدأ بما بدأ الله به»، ثم اصعد الصفا واستقبل القبلة وكرر التكبير والذكر والدعاء ٣ مرات، ثم اتجه نحو المروة.';
+      } else if (lap === 7) {
+        cls += ' gold-banner';
+        title = '🏁 الشوط السابع والأخير (الصفا ⟵ المروة)';
+        desc = 'عند وصولك إلى المروة تكون قد أتممت السعي كاملاً بحمد الله! تذكّر دعاء بين العلمين الأخضرين.';
+      } else {
+        title = `⛰️ الشوط ${toArabicDigits(lap)} (${from} ⟵ ${to})`;
+        desc = isFemale
+          ? `استقبلي القبلة على ${from} وكرري الذكر والدعاء ٣ مرات (دون قراءة الآية)، ثم سيري نحو ${to} واذكري الله.`
+          : `استقبل القبلة على ${from} وكرر الذكر والدعاء ٣ مرات (دون قراءة الآية)، وأسرع (هرولة) بين العلمين الأخضرين مع دعاء ابن مسعود.`;
+      }
+
+      if (hubHint) hubHint.textContent = `الشوط ${toArabicDigits(lap)}: ${from} ⟵ ${to}`;
+    } else {
+      cls += ' success-banner';
+      if (dirBox) {
+        dirBox.innerHTML = `<span>✅ أتممت السعي كاملاً عند <strong>المروة</strong> (٧ / ٧)</span>`;
+      }
+      title = '✅ أتممت أشواط السعي السبعة بحمد الله!';
+      desc = 'توجه الآن للخطوة الأخيرة: التحلل من الإحرام (الحلق أو التقصير).';
+      if (tapBtn) tapBtn.textContent = '✓ اكتمل السعي (٧ / ٧)';
+      if (hubHint) hubHint.textContent = '✅ اكتمل السعي عند المروة (٧ / ٧)';
+    }
+
+    if (banner) {
+      banner.className = cls;
+      banner.innerHTML = `<div class="context-banner-title">${title}</div><div>${desc}</div>`;
+    }
+    if (ayahCard) {
+      ayahCard.style.opacity = val === 0 ? '1' : '0.72';
+    }
+  }
+
+  // ---------------- Intention Selector ----------------
+  function renderIntention() {
+    const mode = state.intention.mode || 'self';
+    const name = (state.intention.behalfName || '').trim();
+    const wrap = document.getElementById('behalfInputWrap');
+    const input = document.getElementById('behalfNameInput');
+    const label = document.getElementById('intentionLabel');
+    const text = document.getElementById('intentionDhikrText');
+    const note = document.getElementById('intentionNote');
+
+    document.querySelectorAll('[data-intention]').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.intention === mode);
+    });
+
+    if (wrap) wrap.style.display = mode === 'other' ? 'block' : 'none';
+    if (input && input.value !== state.intention.behalfName) {
+      input.value = state.intention.behalfName || '';
+    }
+
+    if (mode === 'self') {
+      if (label) label.textContent = 'ذكر عقد النية عند الميقات (عن النفس)';
+      if (text) text.textContent = '«لبيك اللهم عمرة عن نفسي لا رياء فيها ولا سمعة، فإن حبسني حابس فمحِلِّي حيث حبستني»';
+      if (note) note.textContent = 'ينوي بقلبه ويتلفظ بهذا عند الميقات أو عند محاذاته في الطائرة.';
+    } else {
+      const displayName = name || 'فلان / فلانة';
+      if (label) label.textContent = 'ذكر عقد النية عند الميقات (عن الغير: ميت أو عاجز عجزاً مزمناً)';
+      if (text) text.textContent = `«لبيك اللهم بعمرة عن ${displayName}»`;
+      if (note) note.textContent = 'تُجزئ العمرة عن الغير للميت أو للعاجز عجزاً مزمناً لا يُرجى برؤه (ولا يُجمع بين نيتين لميتين في عمرة واحدة).';
+    }
+  }
+
+  // ---------------- Free Tasbih ----------------
+  function renderTasbih() {
+    const presetsEl = document.getElementById('tasbihPresets');
+    if (presetsEl && presetsEl.children.length === 0) {
+      TASBIH_PRESETS.forEach((p, idx) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'preset-chip';
+        b.dataset.presetIdx = String(idx);
+        b.textContent = p.name;
+        b.addEventListener('click', () => {
+          state.tasbih.presetIndex = idx;
+          state.tasbih.count = 0;
+          renderTasbih();
+          saveState();
+        });
+        presetsEl.appendChild(b);
+      });
+    }
+
+    document.querySelectorAll('[data-preset-idx]').forEach((b) => {
+      b.classList.toggle('active', Number(b.dataset.presetIdx) === state.tasbih.presetIndex);
+    });
+
+    document.querySelectorAll('[data-tasbih-target]').forEach((b) => {
+      b.classList.toggle('active', Number(b.dataset.tasbihTarget) === state.tasbih.target);
+    });
+
+    const preset = TASBIH_PRESETS[state.tasbih.presetIndex] || TASBIH_PRESETS[0];
+    const txt = document.getElementById('activeTasbihText');
+    const countVal = document.getElementById('tasbihCountVal');
+    const targetVal = document.getElementById('tasbihTargetVal');
+    const totalVal = document.getElementById('tasbihTotalVal');
+
+    if (txt) txt.textContent = `«${preset.text}»`;
+    if (countVal) countVal.textContent = toArabicDigits(state.tasbih.count);
+    if (targetVal) {
+      targetVal.textContent = state.tasbih.target > 0 ? `من ${toArabicDigits(state.tasbih.target)}` : 'عدّ مفتوح';
+    }
+    if (totalVal) totalVal.textContent = toArabicDigits(state.tasbih.total);
+  }
+
+  function tapTasbih() {
+    state.tasbih.count += 1;
+    state.tasbih.total += 1;
+    state.lastActiveCounter = 'tasbih';
+
+    if (state.tasbih.target > 0 && state.tasbih.count === state.tasbih.target) {
+      triggerVibrate('complete');
+      showToast(`✨ تقبّل الله! أتممت ${toArabicDigits(state.tasbih.target)} من الذكر`);
+    } else {
+      triggerVibrate('tap');
+    }
+    renderTasbih();
+    saveState();
+  }
+
+  // ---------------- Personal Dua Lists & Curated Duas ----------------
+  function renderPersonalLists() {
+    renderList('people', 'peopleList', 'peopleStats', 'لم تُضف أسماء بعد — أضف من تحب الدعاء لهم حتى لا تنساهم.');
+    renderList('wishes', 'wishesList', 'wishesStats', 'لم تُضف دعوات بعد — اكتب حاجاتك من خيري الدنيا والآخرة.');
+  }
+
+  function renderList(listKey, containerId, statsId, emptyText) {
+    const items = state[listKey] || [];
+    const container = document.getElementById(containerId);
+    const stats = document.getElementById(statsId);
+    if (!container) return;
+
+    const prayedCount = items.filter((i) => i.prayed).length;
+    if (stats) stats.textContent = `دُعي لـ ${toArabicDigits(prayedCount)} / ${toArabicDigits(items.length)}`;
+
+    if (items.length === 0) {
+      container.innerHTML = `<p style="margin:6px 0 0;font-size:0.84rem;color:var(--text-muted);text-align:center;">${emptyText}</p>`;
+      return;
+    }
+
+    container.innerHTML = '';
+    items.forEach((item) => {
+      const row = document.createElement('div');
+      row.className = 'personal-item' + (item.prayed ? ' prayed' : '');
+
+      const cb = document.createElement('input');
+      cb.type = 'checkbox';
+      cb.checked = !!item.prayed;
+      cb.addEventListener('change', () => {
+        item.prayed = cb.checked;
+        triggerVibrate('tap');
+        renderPersonalLists();
+        saveState();
+      });
+
+      const span = document.createElement('span');
+      span.className = 'personal-text';
+      span.textContent = item.text;
+
+      const del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'del-btn';
+      del.textContent = '✕';
+      del.title = 'حذف';
+      del.addEventListener('click', () => {
+        state[listKey] = state[listKey].filter((x) => x.id !== item.id);
+        renderPersonalLists();
+        saveState();
+      });
+
+      row.appendChild(cb);
+      row.appendChild(span);
+      row.appendChild(del);
+      container.appendChild(row);
+    });
+  }
+
+  function addPersonalItem(listKey, rawText) {
+    const text = (rawText || '').trim();
+    if (!text) return;
+    const exists = (state[listKey] || []).some((x) => x.text === text);
+    if (exists) {
+      showToast('موجود بالفعل في القائمة');
+      return;
+    }
+    state[listKey].push({ id: Date.now() + Math.random(), text, prayed: false });
+    triggerVibrate('tap');
+    renderPersonalLists();
+    saveState();
+  }
+
+  function renderCuratedDuas() {
+    const container = document.getElementById('curatedDuasContainer');
+    if (!container) return;
+    container.innerHTML = '';
+
+    CURATED_DUAS.forEach((dua) => {
+      const count = state.curatedCounts[dua.id] || 0;
+      const card = document.createElement('div');
+      card.className = 'dhikr-card emerald-dhikr';
+      card.innerHTML = `
+        <div class="dhikr-label">
+          <span>${dua.category}</span>
+          <div style="display:flex;gap:5px;">
+            <button type="button" class="copy-mini-btn" data-add-dua-wish="${dua.id}">+ لقائمتي</button>
+            <button type="button" class="copy-mini-btn" data-copy-text="${escapeAttr(dua.text)}">نسخ</button>
+          </div>
+        </div>
+        <p class="dhikr-text">${dua.text}</p>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;padding-top:8px;border-top:1px dashed rgba(14,90,69,0.2);">
+          <button type="button" class="btn btn-primary" style="padding:6px 14px;font-size:0.82rem;" data-curated-inc="${dua.id}">
+            + تكرار الدعاء (${toArabicDigits(count)})
+          </button>
+          ${count > 0 ? `<button type="button" class="copy-mini-btn" data-curated-reset="${dua.id}">تصفير ↺</button>` : ''}
+        </div>
+      `;
+      container.appendChild(card);
+    });
+  }
+
+  function renderCustomResources() {
+    const container = document.getElementById('customResourcesList');
+    if (!container) return;
+    container.innerHTML = '';
+
+    (state.customResources || []).forEach((res) => {
+      const wrap = document.createElement('div');
+      wrap.style.display = 'flex';
+      wrap.style.alignItems = 'center';
+      wrap.style.gap = '6px';
+      wrap.style.marginBottom = '10px';
+
+      const link = document.createElement('a');
+      link.className = 'resource-card external-link';
+      link.style.flex = '1';
+      link.style.marginBottom = '0';
+      link.href = res.url;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.innerHTML = `
+        <div class="resource-icon book">🔗</div>
+        <div class="resource-info">
+          <strong>${escapeHtml(res.title)}</strong>
+          <span>${escapeHtml(res.url)}</span>
+        </div>
+        <span style="color:var(--emerald);font-weight:800;">↗</span>
+      `;
+
+      const del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'del-btn';
+      del.textContent = '✕';
+      del.title = 'حذف الرابط';
+      del.addEventListener('click', () => {
+        state.customResources = state.customResources.filter((r) => r.id !== res.id);
+        renderCustomResources();
+        saveState();
+      });
+
+      wrap.appendChild(link);
+      wrap.appendChild(del);
+      container.appendChild(wrap);
+    });
+  }
+
+  // ---------------- Checkboxes ----------------
+  function initCheckboxes() {
+    document.querySelectorAll('input[data-check]').forEach((cb) => {
+      const key = cb.dataset.check;
+      cb.checked = !!state.checks[key];
+      const item = cb.closest('.check-item');
+      if (item) item.classList.toggle('checked', cb.checked);
+
+      cb.addEventListener('change', () => {
+        state.checks[key] = cb.checked;
+        if (item) item.classList.toggle('checked', cb.checked);
+        triggerVibrate('tap');
+        saveState();
+      });
+    });
+  }
+
+  // ---------------- Modals & Lightbox ----------------
+  function openModal(id) {
+    const el = document.getElementById(id);
+    if (el) el.classList.add('open');
+  }
+
+  function closeModal(id) {
+    const el = document.getElementById(id);
+    if (el) el.classList.remove('open');
+  }
+
+  function closeAnyOpenModal() {
+    const open = document.querySelector('.modal-backdrop.open');
+    if (open) {
+      open.classList.remove('open');
+      return true;
+    }
+    return false;
+  }
+
+  // ---------------- Copy Utility ----------------
+  async function copyToClipboard(text) {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      }
+      showToast('✓ تم النسخ');
+    } catch (e) {
+      showToast('تعذّر النسخ تلقائياً');
+    }
+  }
+
+  // ---------------- Reset Umrah Journey ----------------
+  function resetUmrahJourney() {
+    const ok = window.confirm('هل تريد بدء عمرة جديدة وتصفير المناسك والعدادات؟ (سيتم الاحتفاظ بقوائم دعواتك وروابطك)');
+    if (!ok) return;
+
+    state.completedSteps = {};
+    state.checks = {};
+    state.activeStep = 1;
+    Object.keys(COUNTER_CONFIG).forEach((k) => {
+      state.counters[k] = 0;
+    });
+    document.querySelectorAll('input[data-check]').forEach((cb) => {
+      cb.checked = false;
+      const item = cb.closest('.check-item');
+      if (item) item.classList.remove('checked');
+    });
+
+    closeModal('settingsModal');
+    renderAllCounters();
+    renderStepStates();
+    jumpToStep(1);
+    saveState();
+    showToast('🔄 تم تصفير رحلة العمرة — تقبّل الله منك مقدماً!');
+  }
+
+  // ---------------- Helpers ----------------
+  function toArabicDigits(n) {
+    return String(n).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[Number(d)]);
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function escapeAttr(str) {
+    return escapeHtml(str).replace(/'/g, '&#39;');
+  }
+
+  // ---------------- Event Wiring ----------------
+  function bindEvents() {
+    // Header buttons
+    document.getElementById('btnThemeToggle')?.addEventListener('click', () => {
+      applyTheme(state.theme === 'dark' ? 'light' : 'dark');
+      showToast(state.theme === 'dark' ? '🌙 تم تفعيل الوضع الليلي للحرم' : '☀️ تم تفعيل الوضع النهاري');
+    });
+
+    document.getElementById('btnFontCycle')?.addEventListener('click', () => {
+      const order = ['font-sm', 'font-md', 'font-lg', 'font-xl'];
+      const next = order[(order.indexOf(state.fontSize) + 1) % order.length];
+      applyFontSize(next);
+      const names = { 'font-sm': 'صغير', 'font-md': 'عادي', 'font-lg': 'كبير', 'font-xl': 'أكبر' };
+      showToast(`حجم الخط: ${names[next]}`);
+    });
+
+    document.getElementById('btnKeepScreen')?.addEventListener('click', () => {
+      applyKeepScreenOn(!state.keepScreenOn, true);
+    });
+
+    document.getElementById('btnSettings')?.addEventListener('click', () => openModal('settingsModal'));
+    document.getElementById('ihramStatusBadge')?.addEventListener('click', () => openModal('muharramatModal'));
+    document.getElementById('btnOpenMuharramat')?.addEventListener('click', () => openModal('muharramatModal'));
+
+    // Gender switch
+    document.querySelectorAll('.gender-btn').forEach((btn) => {
+      btn.addEventListener('click', () => applyGender(btn.dataset.gender));
+    });
+
+    // Bottom navigation
+    document.querySelectorAll('.nav-item').forEach((btn) => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    // Quick jump chips & switch-tab buttons
+    document.addEventListener('click', (e) => {
+      const jumpBtn = e.target.closest('[data-jump-step]');
+      if (jumpBtn) {
+        jumpToStep(Number(jumpBtn.dataset.jumpStep));
+        return;
+      }
+
+      const switchBtn = e.target.closest('[data-switch-tab]');
+      if (switchBtn) {
+        switchTab(switchBtn.dataset.switchTab);
+        return;
+      }
+
+      const toggleStepEl = e.target.closest('[data-toggle-step]');
+      if (toggleStepEl) {
+        const stepId = Number(toggleStepEl.dataset.toggleStep);
+        const card = document.getElementById('step-' + stepId);
+        if (card && card.classList.contains('expanded')) {
+          card.classList.remove('expanded');
+        } else {
+          expandStep(stepId, false);
+        }
+        return;
+      }
+
+      const completeBtn = e.target.closest('[data-complete-step]');
+      if (completeBtn) {
+        toggleCompleteStep(Number(completeBtn.dataset.completeStep));
+        return;
+      }
+
+      const nextBtn = e.target.closest('[data-next-step]');
+      if (nextBtn) {
+        const nextId = Number(nextBtn.dataset.nextStep);
+        if (nextId > 1) state.completedSteps[nextId - 1] = true;
+        expandStep(nextId, true);
+        return;
+      }
+
+      // Counter controls
+      const incBtn = e.target.closest('[data-inc]');
+      if (incBtn) {
+        incBtn.classList.remove('pulse');
+        void incBtn.offsetWidth;
+        incBtn.classList.add('pulse');
+        incrementCounter(incBtn.dataset.inc);
+        return;
+      }
+
+      const decBtn = e.target.closest('[data-dec]');
+      if (decBtn) {
+        decrementCounter(decBtn.dataset.dec);
+        return;
+      }
+
+      const resetBtn = e.target.closest('[data-reset]');
+      if (resetBtn) {
+        resetCounter(resetBtn.dataset.reset);
+        return;
+      }
+
+      // Copy buttons
+      const copyTextBtn = e.target.closest('[data-copy-text]');
+      if (copyTextBtn) {
+        copyToClipboard(copyTextBtn.dataset.copyText);
+        return;
+      }
+
+      const copyTargetBtn = e.target.closest('[data-copy-target]');
+      if (copyTargetBtn) {
+        const target = document.getElementById(copyTargetBtn.dataset.copyTarget);
+        if (target) copyToClipboard(target.textContent.trim());
+        return;
+      }
+
+      // Curated duas counters & add to wishes
+      const curInc = e.target.closest('[data-curated-inc]');
+      if (curInc) {
+        const id = curInc.dataset.curatedInc;
+        state.curatedCounts[id] = (state.curatedCounts[id] || 0) + 1;
+        triggerVibrate('tap');
+        renderCuratedDuas();
+        saveState();
+        return;
+      }
+
+      const curReset = e.target.closest('[data-curated-reset]');
+      if (curReset) {
+        const id = curReset.dataset.curatedReset;
+        state.curatedCounts[id] = 0;
+        renderCuratedDuas();
+        saveState();
+        return;
+      }
+
+      const addDuaWish = e.target.closest('[data-add-dua-wish]');
+      if (addDuaWish) {
+        const found = CURATED_DUAS.find((d) => d.id === addDuaWish.dataset.addDuaWish);
+        if (found) {
+          addPersonalItem('wishes', found.text);
+          showToast('✓ أُضيف الدعاء إلى قائمة "بماذا أدعو"');
+        }
+        return;
+      }
+
+      // Close modal buttons
+      const closeBtn = e.target.closest('[data-close-modal]');
+      if (closeBtn) {
+        closeModal(closeBtn.dataset.closeModal);
+        return;
+      }
+
+      // External links in Android WebView -> open natively
+      const extLink = e.target.closest('a.external-link');
+      if (extLink && hasAndroidBridge() && typeof window.AndroidBridge.openExternalUrl === 'function') {
+        e.preventDefault();
+        window.AndroidBridge.openExternalUrl(extLink.href);
+        return;
+      }
+    });
+
+    // Backdrop click closes modal
+    document.querySelectorAll('.modal-backdrop').forEach((bd) => {
+      bd.addEventListener('click', (e) => {
+        if (e.target === bd) bd.classList.remove('open');
+      });
+    });
+
+    // Intention buttons & input
+    document.querySelectorAll('[data-intention]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.intention.mode = btn.dataset.intention;
+        renderIntention();
+        saveState();
+      });
+    });
+
+    document.getElementById('behalfNameInput')?.addEventListener('input', (e) => {
+      state.intention.behalfName = e.target.value;
+      renderIntention();
+      saveState();
+    });
+
+    // Free Tasbih controls
+    document.getElementById('tasbihCircleBtn')?.addEventListener('click', tapTasbih);
+    document.getElementById('tasbihDecBtn')?.addEventListener('click', () => {
+      if (state.tasbih.count > 0) {
+        state.tasbih.count -= 1;
+        state.tasbih.total = Math.max(0, state.tasbih.total - 1);
+        renderTasbih();
+        saveState();
+      }
+    });
+    document.getElementById('tasbihResetBtn')?.addEventListener('click', () => {
+      state.tasbih.count = 0;
+      renderTasbih();
+      saveState();
+      showToast('تم تصفير دورة المسبحة');
+    });
+    document.querySelectorAll('[data-tasbih-target]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.tasbih.target = Number(btn.dataset.tasbihTarget);
+        renderTasbih();
+        saveState();
+      });
+    });
+
+    // Personal lists inputs & quick chips
+    const inpPerson = document.getElementById('inputPerson');
+    document.getElementById('btnAddPerson')?.addEventListener('click', () => {
+      addPersonalItem('people', inpPerson.value);
+      inpPerson.value = '';
+    });
+    inpPerson?.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        addPersonalItem('people', inpPerson.value);
+        inpPerson.value = '';
+      }
+    });
+    document.querySelectorAll('[data-quick-person]').forEach((btn) => {
+      btn.addEventListener('click', () => addPersonalItem('people', btn.dataset.quickPerson));
+    });
+
+    const inpWish = document.getElementById('inputWish');
+    document.getElementById('btnAddWish')?.addEventListener('click', () => {
+      addPersonalItem('wishes', inpWish.value);
+      inpWish.value = '';
+    });
+    inpWish?.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        addPersonalItem('wishes', inpWish.value);
+        inpWish.value = '';
+      }
+    });
+    document.querySelectorAll('[data-quick-wish]').forEach((btn) => {
+      btn.addEventListener('click', () => addPersonalItem('wishes', btn.dataset.quickWish));
+    });
+
+    // Custom resources
+    document.getElementById('btnAddResource')?.addEventListener('click', () => {
+      const titleEl = document.getElementById('resTitleInput');
+      const urlEl = document.getElementById('resUrlInput');
+      const title = (titleEl.value || '').trim();
+      let url = (urlEl.value || '').trim();
+      if (!title || !url) {
+        showToast('أدخل العنوان والرابط معاً');
+        return;
+      }
+      if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
+      state.customResources.push({ id: Date.now(), title, url });
+      titleEl.value = '';
+      urlEl.value = '';
+      renderCustomResources();
+      saveState();
+      showToast('✓ تم حفظ الرابط');
+    });
+
+    // Diagram Lightbox & Zoom
+    const lbImg = document.getElementById('lightboxImg');
+    document.getElementById('openDiagramBtn')?.addEventListener('click', () => {
+      diagramScale = 1;
+      const srcImg = document.querySelector('#openDiagramBtn img');
+      if (lbImg) {
+        if (srcImg && !lbImg.getAttribute('src')) lbImg.src = srcImg.src;
+        lbImg.style.transform = 'scale(1)';
+      }
+      openModal('diagramModal');
+    });
+    document.getElementById('btnZoomIn')?.addEventListener('click', () => {
+      diagramScale = Math.min(2.6, diagramScale + 0.35);
+      if (lbImg) lbImg.style.transform = `scale(${diagramScale})`;
+    });
+    document.getElementById('btnZoomOut')?.addEventListener('click', () => {
+      diagramScale = Math.max(1, diagramScale - 0.35);
+      if (lbImg) lbImg.style.transform = `scale(${diagramScale})`;
+    });
+    document.getElementById('btnZoomReset')?.addEventListener('click', () => {
+      diagramScale = 1;
+      if (lbImg) lbImg.style.transform = 'scale(1)';
+    });
+
+    // Settings Modal Toggles
+    document.getElementById('optDarkMode')?.addEventListener('change', (e) => {
+      applyTheme(e.target.checked ? 'dark' : 'light');
+    });
+    document.getElementById('optKeepScreen')?.addEventListener('change', (e) => {
+      applyKeepScreenOn(e.target.checked, true);
+    });
+    const optVib = document.getElementById('optVibrate');
+    if (optVib) {
+      optVib.checked = !!state.vibrate;
+      optVib.addEventListener('change', (e) => {
+        state.vibrate = e.target.checked;
+        saveState();
+      });
+    }
+
+    const optSound = document.getElementById('optSoundClick');
+    if (optSound) {
+      optSound.checked = !!state.soundClick;
+      optSound.addEventListener('change', (e) => {
+        state.soundClick = e.target.checked;
+        saveState();
+        if (state.soundClick) playSoftClick('step');
+        showToast(state.soundClick ? '🔊 تم تفعيل صوت النقرة الخفيفة' : 'تم إيقاف صوت النقرة');
+      });
+    }
+
+    // Install banner & iOS guide buttons
+    document.getElementById('btnIosGuide')?.addEventListener('click', () => openModal('iosInstallModal'));
+    document.getElementById('btnSettingsIosGuide')?.addEventListener('click', () => {
+      closeModal('settingsModal');
+      openModal('iosInstallModal');
+    });
+    document.getElementById('btnDismissInstall')?.addEventListener('click', () => {
+      state.installBannerDismissed = true;
+      document.getElementById('installBanner')?.classList.remove('visible');
+      saveState();
+    });
+
+    const triggerPwaInstall = async () => {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      try {
+        const choice = await deferredInstallPrompt.userChoice;
+        if (choice && choice.outcome === 'accepted') {
+          showToast('✅ جاري تثبيت «مناسك العمرة» على جهازك');
+          document.getElementById('installBanner')?.classList.remove('visible');
+        }
+      } catch (e) {}
+      deferredInstallPrompt = null;
+      const b1 = document.getElementById('btnPwaInstall');
+      const b2 = document.getElementById('btnSettingsPwaInstall');
+      if (b1) b1.style.display = 'none';
+      if (b2) b2.style.display = 'none';
+    };
+
+    document.getElementById('btnPwaInstall')?.addEventListener('click', triggerPwaInstall);
+    document.getElementById('btnSettingsPwaInstall')?.addEventListener('click', triggerPwaInstall);
+
+    const optVol = document.getElementById('optVolumeKey');
+    if (optVol) {
+      optVol.checked = !!state.volumeKeyCounter;
+      optVol.addEventListener('change', (e) => {
+        state.volumeKeyCounter = e.target.checked;
+        if (hasAndroidBridge() && typeof window.AndroidBridge.setVolumeKeyCounterEnabled === 'function') {
+          window.AndroidBridge.setVolumeKeyCounterEnabled(state.volumeKeyCounter);
+        }
+        saveState();
+        showToast(state.volumeKeyCounter ? '🔊 تم تفعيل العدّ بأزرار الصوت' : 'تم إيقاف العدّ بأزرار الصوت');
+      });
+    }
+
+    document.querySelectorAll('[data-set-font]').forEach((btn) => {
+      btn.addEventListener('click', () => applyFontSize(btn.dataset.setFont));
+    });
+
+    document.getElementById('btnExportDuas')?.addEventListener('click', () => {
+      const lines = ['=== قائمة دعواتي للعمرة ===', '', '• لمن أدعو:'];
+      if (state.people.length === 0) lines.push('(فارغة)');
+      else state.people.forEach((p, i) => lines.push(`${i + 1}. ${p.text}${p.prayed ? ' ✓' : ''}`));
+      lines.push('', '• بماذا أدعو:');
+      if (state.wishes.length === 0) lines.push('(فارغة)');
+      else state.wishes.forEach((w, i) => lines.push(`${i + 1}. ${w.text}${w.prayed ? ' ✓' : ''}`));
+      copyToClipboard(lines.join('\n'));
+    });
+
+    document.getElementById('btnResetAllJourney')?.addEventListener('click', resetUmrahJourney);
+    document.getElementById('btnStartNewUmrah')?.addEventListener('click', resetUmrahJourney);
+  }
+
+  // ---------------- Native Android Hardware Hooks ----------------
+  window.UmrahApp = {
+    handleVolumeKey: function (delta) {
+      let targetKey = state.lastActiveCounter || 'tawaf';
+      if (state.activeTab === 'rituals') {
+        const map = { 1: 'ihramPrayer', 3: 'talbiyah', 6: 'tawaf', 7: 'tawafPrayer', 8: 'zamzam', 9: 'sai' };
+        if (map[state.activeStep]) targetKey = map[state.activeStep];
+      }
+
+      if (targetKey === 'tasbih') {
+        if (delta > 0) tapTasbih();
+        else if (state.tasbih.count > 0) {
+          state.tasbih.count -= 1;
+          state.tasbih.total = Math.max(0, state.tasbih.total - 1);
+          renderTasbih();
+          saveState();
+        }
+        showToast(`المسبحة: ${toArabicDigits(state.tasbih.count)}`);
+        return;
+      }
+
+      if (delta > 0) incrementCounter(targetKey);
+      else decrementCounter(targetKey);
+
+      const cfg = COUNTER_CONFIG[targetKey];
+      const val = state.counters[targetKey] || 0;
+      const suffix = cfg.max > 0 ? ` / ${toArabicDigits(cfg.max)}` : '';
+      showToast(`${cfg.label}: ${toArabicDigits(val)}${suffix}`);
+    },
+
+    handleBackPress: function () {
+      if (closeAnyOpenModal()) return 'handled';
+      if (state.activeTab !== 'rituals') {
+        switchTab('rituals');
+        return 'handled';
+      }
+      return 'exit';
+    }
+  };
+
+  // ---------------- PWA Offline Service Worker & Install Banner ----------------
+  function registerServiceWorker() {
+    const isHttp = location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+    if (!isHttp || hasAndroidBridge() || !('serviceWorker' in navigator)) return;
+
+    window.addEventListener('load', () => {
+      navigator.serviceWorker
+        .register('./sw.js')
+        .then((reg) => {
+          reg.addEventListener('updatefound', () => {
+            const newWorker = reg.installing;
+            if (!newWorker) return;
+            newWorker.addEventListener('statechange', () => {
+              if (newWorker.state === 'installed' && !navigator.serviceWorker.controller) {
+                showToast('✅ تم حفظ الدليل للعمل بدون إنترنت داخل الحرم');
+              }
+            });
+          });
+        })
+        .catch(() => {});
+    });
+  }
+
+  function setupInstallExperience() {
+    const isStandalone =
+      (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+      window.navigator.standalone === true;
+
+    const settingsInstall = document.getElementById('settingsInstallSection');
+    if (hasAndroidBridge()) {
+      if (settingsInstall) settingsInstall.style.display = 'none';
+      return;
+    }
+
+    const ua = navigator.userAgent || '';
+    const isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const isAndroid = /Android/i.test(ua);
+
+    const banner = document.getElementById('installBanner');
+    const titleEl = document.getElementById('installBannerTitle');
+    const subEl = document.getElementById('installBannerSub');
+    const btnIos = document.getElementById('btnIosGuide');
+    const btnApk = document.getElementById('btnApkDownload');
+    const btnPwa = document.getElementById('btnPwaInstall');
+    const btnSettingsPwa = document.getElementById('btnSettingsPwaInstall');
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      if (btnPwa) btnPwa.style.display = 'inline-flex';
+      if (btnSettingsPwa) btnSettingsPwa.style.display = 'inline-flex';
+      if (banner && !isStandalone && !state.installBannerDismissed) {
+        banner.classList.add('visible');
+      }
+    });
+
+    if (isStandalone || state.installBannerDismissed || !banner) return;
+
+    if (isIOS) {
+      if (titleEl) titleEl.textContent = '🍏 ثبّت «مناسك العمرة» على الآيفون بدون App Store';
+      if (subEl) subEl.textContent = 'اضغط زر المشاركة (⬆️) في Safari ثم «إضافة إلى الشاشة الرئيسية» للعمل بدون إنترنت';
+      if (btnIos) btnIos.style.display = 'inline-flex';
+      if (btnApk) btnApk.style.display = 'none';
+      banner.classList.add('visible');
+    } else if (isAndroid) {
+      if (titleEl) titleEl.textContent = '🤖 متاح كتطبيق أندرويد مستقل (APK) أو PWA';
+      if (subEl) subEl.textContent = 'تطبيق APK يضيف الاهتزاز، إبقاء الشاشة مضاءة، والعدّ بأزرار الصوت';
+      if (btnApk) btnApk.style.display = 'inline-flex';
+      banner.classList.add('visible');
+    } else {
+      if (titleEl) titleEl.textContent = '📱 يعمل على الآيفون والأندرويد بدون إنترنت';
+      if (subEl) subEl.textContent = 'افتحه على الآيفون وأضفه للشاشة الرئيسية، أو حمّل ملف APK للأندرويد';
+      if (btnIos) btnIos.style.display = 'inline-flex';
+      if (btnApk) btnApk.style.display = 'inline-flex';
+      banner.classList.add('visible');
+    }
+  }
+
+  // ---------------- Initialization ----------------
+  function init() {
+    buildStepperStrip();
+    initLapDots();
+    initCheckboxes();
+    bindEvents();
+    registerServiceWorker();
+    setupInstallExperience();
+
+    // Show Android-only Volume Key setting when inside native Android app
+    if (hasAndroidBridge()) {
+      const volRow = document.getElementById('rowVolumeCounter');
+      if (volRow) volRow.style.display = 'flex';
+      if (typeof window.AndroidBridge.setVolumeKeyCounterEnabled === 'function') {
+        window.AndroidBridge.setVolumeKeyCounterEnabled(!!state.volumeKeyCounter);
+      }
+    }
+
+    applyTheme(state.theme);
+    applyFontSize(state.fontSize);
+    applyGender(state.gender);
+    applyKeepScreenOn(state.keepScreenOn, false);
+    renderIntention();
+    renderAllCounters();
+    renderTasbih();
+    renderPersonalLists();
+    renderCuratedDuas();
+    renderCustomResources();
+    expandStep(state.activeStep || 1, false);
+    switchTab(state.activeTab || 'rituals');
+  }
+
+  document.addEventListener('DOMContentLoaded', init);
+})();

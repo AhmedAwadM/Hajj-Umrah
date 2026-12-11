@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Subtle outer gold halo -->
+    <path
+        android:strokeColor="#DFBA63"
+        android:strokeWidth="1.6"
+        android:strokeAlpha="0.45"
+        android:pathData="M54,23 A31,31 0 1,1 53.99,23 Z" />
+    <!-- Kaaba body -->
+    <path
+        android:fillColor="#111917"
+        android:strokeColor="#F0CF82"
+        android:strokeWidth="2.4"
+        android:pathData="M35,38 L73,38 C74.6,38 76,39.4 76,41 L76,74 C76,75.6 74.6,77 73,77 L35,77 C33.4,77 32,75.6 32,74 L32,41 C32,39.4 33.4,38 35,38 Z" />
+    <!-- Kiswah Gold Band (Hizam) -->
+    <path
+        android:fillColor="#DFBA63"
+        android:pathData="M33,47 L75,47 L75,53 L33,53 Z" />
+    <!-- Kaaba Door -->
+    <path
+        android:fillColor="#F0CF82"
+        android:pathData="M57,59 L66,59 L66,72 L57,72 Z" />
+    <!-- Small Gold Crescent/Star accent above -->
+    <path
+        android:fillColor="#F4D78B"
+        android:pathData="M54,26 L56,30.5 L60.5,32.5 L56,34.5 L54,39 L52,34.5 L47.5,32.5 L52,30.5 Z" />
+</vector>

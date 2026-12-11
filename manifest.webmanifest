@@ -1,0 +1,27 @@
+{
+  "name": "مناسك العمرة — رفيقك خطوة بخطوة",
+  "short_name": "مناسك العمرة",
+  "description": "دليل تفاعلي لمناسك العمرة بالترتيب مع الأذكار والعدادات وقائمة الدعوات — يعمل بدون إنترنت",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#083B2C",
+  "background_color": "#F6F2E9",
+  "icons": [
+    {
+      "src": "./assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
