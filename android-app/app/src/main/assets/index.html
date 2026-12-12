@@ -22,7 +22,7 @@
   <!-- ================= Top Header ================= -->
   <header class="app-header">
     <div class="header-inner">
-      <div class="brand">
+      <button type="button" class="brand" data-switch-tab="home" aria-label="العودة إلى الصفحة الرئيسية">
         <div class="brand-icon" aria-hidden="true">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
             <rect x="4" y="6" width="16" height="14" rx="2" stroke="currentColor" stroke-width="1.8" fill="rgba(244,213,135,0.14)"/>
@@ -33,9 +33,9 @@
         </div>
         <div class="brand-text">
           <h1>مناسك العمرة</h1>
-          <p>دليلك التفاعلي بالترتيب والذكر والعداد</p>
+          <p>إعداد م. أحمد عوض • دليلك خطوة بخطوة</p>
         </div>
-      </div>
+      </button>
 
       <div class="header-actions">
         <button class="icon-btn" id="btnKeepScreen" type="button" title="إبقاء الشاشة مضاءة" aria-label="إبقاء الشاشة مضاءة">
@@ -62,9 +62,9 @@
 
   <main class="app-main">
     <!-- ======================================================
-         TAB 1: المناسك بالترتيب (10 Steps)
+         TAB 0: الصفحة الرئيسية (Home Dashboard)
          ====================================================== -->
-    <section id="tab-rituals" class="tab-panel active" aria-label="مناسك العمرة بالترتيب">
+    <section id="tab-home" class="tab-panel active" aria-label="الصفحة الرئيسية">
       <!-- Smart PWA / APK Install Banner (Browser Only) -->
       <div class="install-banner" id="installBanner" role="region" aria-label="تثبيت التطبيق">
         <div class="install-banner-info">
@@ -77,6 +77,93 @@
           <a class="btn btn-gold" id="btnApkDownload" href="downloads/UmrahGuide.apk" download="UmrahGuide.apk" style="display:none;padding:7px 12px;font-size:0.82rem;text-decoration:none;">📥 تحميل APK للأندرويد</a>
           <button type="button" class="modal-close" id="btnDismissInstall" title="إخفاء" style="width:30px;height:30px;font-size:0.9rem;">✕</button>
         </div>
+      </div>
+
+      <!-- Welcome Header -->
+      <div class="home-welcome-card">
+        <h2 class="home-welcome-title">🕋 رفيق العمرة والحج</h2>
+        <p class="home-welcome-sub">اختر القسم المطلوب للانتقال المباشر — يعمل 100% بدون إنترنت</p>
+      </div>
+
+      <!-- Spiritual Heart Reminder -->
+      <div class="spiritual-reminder-card" role="note" aria-label="تنبيه إيماني">
+        <span class="spiritual-reminder-badge">💛 تذكير قبل أن تبدأ</span>
+        <p class="spiritual-reminder-text">
+          هذا البرنامج هو مجرد أداة تساعدك على التذكر والترتيب، ولكن الأهم استحضار القلب والمعاني، فلرب ذكر واحد بقلب خاشع صادق سبق ألف بقلب غافل، فاستحضر المعاني وتذكر عظمة من تناجي، تقبل الله منا ومنك.
+        </p>
+        <p class="spiritual-reminder-dua">🤲 ولا تنساني ووالدي من صالح دعائكم</p>
+      </div>
+
+      <!-- Rounded Tiles Grid for All Sections -->
+      <div class="home-tiles-grid" role="navigation" aria-label="أقسام التطبيق">
+        <button type="button" class="home-tile tile-featured" data-switch-tab="rituals">
+          <div class="home-tile-icon">🕋</div>
+          <h3 class="home-tile-title">مناسك العمرة</h3>
+          <p class="home-tile-sub">10 مناسك بالترتيب + فيديوهات + عدادات</p>
+          <span class="home-tile-badge" id="homeUmrahBadge">0 / 10</span>
+        </button>
+
+        <button type="button" class="home-tile" data-switch-tab="schedule">
+          <div class="home-tile-icon">🗓️</div>
+          <h3 class="home-tile-title">جدول اليوم</h3>
+          <p class="home-tile-sub">الجدول المقترح + عداد القرآن بالربع والذكر</p>
+          <span class="home-tile-badge" id="homeDailyBadge">0 / 5</span>
+        </button>
+
+        <button type="button" class="home-tile" data-switch-tab="counters">
+          <div class="home-tile-icon">🔢</div>
+          <h3 class="home-tile-title">العدادات والمسبحة</h3>
+          <p class="home-tile-sub">الطواف 7 • السعي 7 • التلبية • زمزم • المسبحة</p>
+          <span class="home-tile-badge" id="homeCountersBadge">0/7 • 0/7</span>
+        </button>
+
+        <button type="button" class="home-tile" data-switch-tab="duas">
+          <div class="home-tile-icon">🤲</div>
+          <h3 class="home-tile-title">الأدعية والمكتبة</h3>
+          <p class="home-tile-sub">قائمة دعواتي + جوامع الدعاء + كتب ومحاضرات</p>
+          <span class="home-tile-badge" id="homeDuasBadge" style="direction:rtl;">دعواتي: 0</span>
+        </button>
+
+        <button type="button" class="home-tile" data-switch-tab="virtues">
+          <div class="home-tile-icon">💛</div>
+          <h3 class="home-tile-title">الفضل والمقاصد</h3>
+          <p class="home-tile-sub">فضل العمرة • القواعد القلبية • آداب الحرم</p>
+          <span class="home-tile-badge" style="direction:rtl;">تأملات وآداب</span>
+        </button>
+
+        <button type="button" class="home-tile tile-gold" data-switch-tab="hajj">
+          <div class="home-tile-icon">🕌</div>
+          <h3 class="home-tile-title">مناسك الحج</h3>
+          <p class="home-tile-sub">الدليل التفاعلي لمناسك الحج</p>
+          <span class="home-tile-badge badge-gold">قريباً بإذن الله</span>
+        </button>
+
+        <button type="button" class="home-tile tile-wide" data-switch-tab="about">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div class="home-tile-icon" style="width:50px;height:50px;font-size:1.4rem;">👤</div>
+            <div>
+              <h3 class="home-tile-title">عني — م. أحمد عوض</h3>
+              <p class="home-tile-sub">تيليجرام • لينكدإن • واتساب • GitHub</p>
+            </div>
+          </div>
+          <span style="color:var(--emerald);font-weight:900;font-size:1.1rem;">⟵</span>
+        </button>
+      </div>
+
+      <!-- Developer Signature Footer -->
+      <footer class="signature-footer">
+        <div class="signature-name">تطوير وإعداد: م. أحمد عوض</div>
+        <div class="signature-sub">لا تنساني ووالدي من صالح دعائكم • تقبل الله منا ومنكم</div>
+      </footer>
+    </section>
+
+    <!-- ======================================================
+         TAB 1: المناسك بالترتيب (10 Steps)
+         ====================================================== -->
+    <section id="tab-rituals" class="tab-panel" aria-label="مناسك العمرة بالترتيب">
+      <div class="back-home-bar">
+        <button type="button" class="back-home-btn" data-switch-tab="home">→ الرئيسية</button>
+        <span style="font-size:0.82rem;font-weight:800;color:var(--text-muted);">مناسك العمرة</span>
       </div>
 
       <!-- Hero Progress Dashboard -->
@@ -895,6 +982,10 @@
          TAB 2: العدادات والمسبحة
          ====================================================== -->
     <section id="tab-counters" class="tab-panel" aria-label="العدادات والمسبحة">
+      <div class="back-home-bar">
+        <button type="button" class="back-home-btn" data-switch-tab="home">→ الرئيسية</button>
+        <span style="font-size:0.82rem;font-weight:800;color:var(--text-muted);">العدادات والمسبحة</span>
+      </div>
       <h2 class="section-heading">🔢 جميع عدادات العمرة في شاشة واحدة</h2>
       <p style="margin:-4px 0 14px;font-size:0.88rem;color:var(--text-muted);">
         جميع العدادات هنا متزامنة لحظياً مع خطوات المناسك وتُحفظ تلقائياً على جهازك.
@@ -1004,6 +1095,10 @@
          TAB 3: الأدعية والمحاضرات والكتب
          ====================================================== -->
     <section id="tab-duas" class="tab-panel" aria-label="الأدعية والمحاضرات والكتب">
+      <div class="back-home-bar">
+        <button type="button" class="back-home-btn" data-switch-tab="home">→ الرئيسية</button>
+        <span style="font-size:0.82rem;font-weight:800;color:var(--text-muted);">الأدعية والمكتبة</span>
+      </div>
       <h2 class="section-heading">🤲 قائمتا دعواتي الخاصة</h2>
       <p style="margin:-4px 0 12px;font-size:0.88rem;color:var(--text-muted);">
         «ويُستحب إعداد قائمتين مسبقاً: لمن تدعو وبماذا تدعو حتى لا تنسى» — جهّزهما قبل العمرة وعلّم بعلامة (✓) أثناء الطواف والسعي.
@@ -1127,6 +1222,10 @@
          TAB 4: فضل العمرة والمقاصد القلبية وآداب الحرم
          ====================================================== -->
     <section id="tab-virtues" class="tab-panel" aria-label="فضل العمرة والمقاصد القلبية">
+      <div class="back-home-bar">
+        <button type="button" class="back-home-btn" data-switch-tab="home">→ الرئيسية</button>
+        <span style="font-size:0.82rem;font-weight:800;color:var(--text-muted);">الفضل والمقاصد</span>
+      </div>
       <h2 class="section-heading">🌟 أولاً: فضل العمرة</h2>
       <div class="card">
         <p style="margin:0 0 10px;font-size:calc(0.95rem * var(--fs-scale));color:var(--text-secondary);">
@@ -1220,6 +1319,10 @@
          TAB 5: جدول مقترح لاستغلال اليوم
          ====================================================== -->
     <section id="tab-schedule" class="tab-panel" aria-label="جدول مقترح لاستغلال اليوم">
+      <div class="back-home-bar">
+        <button type="button" class="back-home-btn" data-switch-tab="home">→ الرئيسية</button>
+        <span style="font-size:0.82rem;font-weight:800;color:var(--text-muted);">جدول استغلال اليوم</span>
+      </div>
       <!-- Daily Progress Header Card -->
       <div class="hero-card">
         <div class="hero-top">
@@ -1481,6 +1584,10 @@
          TAB 6: مناسك الحج (قريباً بإذن الله)
          ====================================================== -->
     <section id="tab-hajj" class="tab-panel" aria-label="مناسك الحج">
+      <div class="back-home-bar">
+        <button type="button" class="back-home-btn" data-switch-tab="home">→ الرئيسية</button>
+        <span style="font-size:0.82rem;font-weight:800;color:var(--text-muted);">مناسك الحج</span>
+      </div>
       <div class="hajj-coming-card">
         <div class="hajj-emblem" aria-hidden="true">
           <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
@@ -1508,12 +1615,98 @@
         </div>
       </div>
     </section>
+
+    <!-- ======================================================
+         TAB 7: عني — م. أحمد عوض
+         ====================================================== -->
+    <section id="tab-about" class="tab-panel" aria-label="عن المطور والتواصل">
+      <div class="back-home-bar">
+        <button type="button" class="back-home-btn" data-switch-tab="home">→ الرئيسية</button>
+        <span style="font-size:0.82rem;font-weight:800;color:var(--text-muted);">عن المطوّر</span>
+      </div>
+
+      <div class="about-profile-card">
+        <div class="about-avatar" aria-hidden="true">أع</div>
+        <h2 style="margin:0 0 4px;font-size:1.38rem;font-weight:900;color:#FFFFFF;">م. أحمد عوض</h2>
+        <p style="margin:0;font-size:0.88rem;color:rgba(250,246,236,0.88);">مطور ومُعدّ تطبيق «رفيق العمرة والحج»</p>
+        <p style="margin:12px auto 0;max-width:440px;font-size:0.88rem;color:#F4D587;font-weight:700;">
+          🤲 لا تنساني ووالدي من صالح دعائكم — تقبل الله منا ومنكم صالح الأعمال
+        </p>
+      </div>
+
+      <h3 class="section-heading">🌐 مواقع التواصل</h3>
+
+      <a class="social-card external-link" href="https://t.me/AhmedM_Awad" target="_blank" rel="noopener noreferrer">
+        <div class="social-icon telegram" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M21.93 3.63a1.25 1.25 0 0 0-1.33-.17L2.68 10.65a1.2 1.2 0 0 0 .06 2.25l4.46 1.48 1.72 5.45a1.05 1.05 0 0 0 1.73.44l2.53-2.46 4.74 3.49a1.25 1.25 0 0 0 1.96-.74l2.63-15.6a1.25 1.25 0 0 0-.58-1.33zM18.6 7.18l-8.46 7.56-.36 3.05-1.26-3.99 10.08-6.62z"/>
+          </svg>
+        </div>
+        <div class="resource-info">
+          <strong>تيليجرام (Telegram)</strong>
+          <span>@AhmedM_Awad — تواصل سريع عبر تيليجرام</span>
+        </div>
+        <span style="color:var(--emerald);font-weight:800;">↗</span>
+      </a>
+
+      <a class="social-card external-link" href="https://www.linkedin.com/in/ahmedmohawad/" target="_blank" rel="noopener noreferrer">
+        <div class="social-icon linkedin" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+          </svg>
+        </div>
+        <div class="resource-info">
+          <strong>لينكدإن (LinkedIn)</strong>
+          <span>الملف المهني والخبرات (ahmedmohawad)</span>
+        </div>
+        <span style="color:var(--emerald);font-weight:800;">↗</span>
+      </a>
+
+      <a class="social-card external-link" href="https://wa.me/Ahmed_Huzien" target="_blank" rel="noopener noreferrer">
+        <div class="social-icon whatsapp" aria-hidden="true">
+          <svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm5.79 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.1-1.82-.12-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.14-.2-1.18-1.57-1.18-2.99 0-1.43.74-2.13 1.01-2.42.26-.29.58-.36.77-.36.19 0 .38 0 .55.01.18.01.42-.07.65.49.24.58.82 2 .89 2.14.07.15.12.32.02.51-.1.2-.15.32-.29.49-.15.17-.3.38-.43.51-.14.15-.29.31-.12.6.17.29.74 1.22 1.59 1.98 1.09.97 2.02 1.28 2.31 1.42.29.15.46.12.63-.07.17-.2.72-.84.91-1.13.19-.29.38-.24.65-.14.27.1 1.7.8 1.99.95.29.15.48.22.55.34.07.12.07.7-.17 1.38z"/>
+          </svg>
+        </div>
+        <div class="resource-info">
+          <strong>واتساب (WhatsApp)</strong>
+          <span>@Ahmed_Huzien — مراسلة مباشرة عبر واتساب</span>
+        </div>
+        <span style="color:var(--emerald);font-weight:800;">↗</span>
+      </a>
+
+      <a class="social-card external-link" href="https://github.com/AhmedAwadM" target="_blank" rel="noopener noreferrer">
+        <div class="social-icon github" aria-hidden="true">
+          <svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/>
+          </svg>
+        </div>
+        <div class="resource-info">
+          <strong>GitHub</strong>
+          <span>المشاريع والتطبيقات المفتوحة (AhmedAwadM)</span>
+        </div>
+        <span style="color:var(--emerald);font-weight:800;">↗</span>
+      </a>
+
+      <div class="signature-footer" style="margin-top:16px;">
+        <div class="signature-name">م. أحمد عوض</div>
+        <div class="signature-sub">إن وجدت ملاحظة أو اقتراحاً لتطوير التطبيق، يسعدني تواصلك في أي وقت</div>
+      </div>
+    </section>
   </main>
 
   <!-- ================= Bottom Navigation ================= -->
   <nav class="bottom-nav" aria-label="التنقل الرئيسي">
     <div class="bottom-nav-inner">
-      <button type="button" class="nav-item active" data-tab="rituals">
+      <button type="button" class="nav-item active" data-tab="home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 10.5L12 3l9 7.5"/>
+          <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/>
+        </svg>
+        <span>الرئيسية</span>
+      </button>
+
+      <button type="button" class="nav-item" data-tab="rituals">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/>
           <rect x="9" y="3" width="6" height="4" rx="1"/>
@@ -1545,22 +1738,6 @@
           <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
         </svg>
         <span>الأدعية</span>
-      </button>
-
-      <button type="button" class="nav-item" data-tab="virtues">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M12 21s-7-4.35-9.33-8.28C.64 9.31 2.4 5 6.28 5c2.04 0 3.57 1.07 4.72 2.45C12.15 6.07 13.68 5 15.72 5c3.88 0 5.64 4.31 3.61 7.72C19 16.65 12 21 12 21z"/>
-        </svg>
-        <span>المقاصد</span>
-      </button>
-
-      <button type="button" class="nav-item" data-tab="hajj">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <rect x="4" y="6" width="16" height="14" rx="2"/>
-          <path d="M4 10.5H20"/>
-          <circle cx="12" cy="3.5" r="1.2" fill="currentColor" stroke="none"/>
-        </svg>
-        <span>الحج</span>
       </button>
     </div>
   </nav>

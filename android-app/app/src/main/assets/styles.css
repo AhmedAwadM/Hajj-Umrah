@@ -133,6 +133,13 @@ body.font-xl { --fs-scale: 1.3; }
   align-items: center;
   gap: 10px;
   min-width: 0;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: inherit;
+  text-align: right;
+  font-family: var(--font-ui);
 }
 
 .brand-icon {
@@ -1682,8 +1689,8 @@ body.mode-female .only-female {
   max-width: 880px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 2px;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 3px;
 }
 
 .nav-item {
@@ -1691,15 +1698,15 @@ body.mode-female .only-female {
   border: none;
   background: transparent;
   color: var(--text-muted);
-  padding: 6px 2px;
-  border-radius: 12px;
+  padding: 6px 3px;
+  border-radius: 13px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 3px;
   font-family: var(--font-ui);
-  font-size: 0.68rem;
+  font-size: 0.72rem;
   font-weight: 700;
   white-space: nowrap;
   cursor: pointer;
@@ -1708,8 +1715,8 @@ body.mode-female .only-female {
 }
 
 .nav-item svg {
-  width: 20px;
-  height: 20px;
+  width: 21px;
+  height: 21px;
 }
 
 .nav-item.active {
@@ -2110,10 +2117,340 @@ body.mode-female .only-female {
   box-shadow: 0 6px 16px rgba(182, 137, 43, 0.28);
 }
 
+/* ---------------- Home Dashboard, Reminder & About Me ---------------- */
+.home-welcome-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  padding: 20px 18px;
+  margin-bottom: 14px;
+  background: linear-gradient(145deg, #083B2C 0%, #0E5A45 55%, #157258 100%);
+  color: #FAF6EC;
+  box-shadow: var(--shadow-md);
+  border: 1.5px solid rgba(223, 186, 99, 0.42);
+  text-align: center;
+}
+
+[data-theme="dark"] .home-welcome-card {
+  background: linear-gradient(145deg, #0C251D 0%, #133B2F 58%, #17493A 100%);
+}
+
+.home-welcome-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.08;
+  pointer-events: none;
+  background-image: radial-gradient(circle at 20% 25%, #F2D287 1.3px, transparent 1.4px),
+                    radial-gradient(circle at 80% 75%, #F2D287 1.3px, transparent 1.4px);
+  background-size: 26px 26px;
+}
+
+.home-welcome-title {
+  position: relative;
+  margin: 0 0 6px;
+  font-size: 1.32rem;
+  font-weight: 900;
+  color: #FFFFFF;
+}
+
+.home-welcome-sub {
+  position: relative;
+  margin: 0;
+  font-size: 0.88rem;
+  color: rgba(250, 246, 236, 0.88);
+}
+
+.spiritual-reminder-card {
+  position: relative;
+  background: linear-gradient(135deg, var(--gold-soft) 0%, var(--surface) 75%);
+  border: 1.5px solid rgba(182, 137, 43, 0.45);
+  border-right: 5px solid var(--gold);
+  border-radius: var(--radius-lg);
+  padding: 16px 17px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.spiritual-reminder-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 11px;
+  border-radius: 999px;
+  background: var(--gold);
+  color: #FFFFFF;
+  font-size: 0.76rem;
+  font-weight: 800;
+  margin-bottom: 9px;
+}
+
+.spiritual-reminder-text {
+  margin: 0;
+  font-family: var(--font-quran);
+  font-size: calc(1.16rem * var(--fs-scale));
+  line-height: 1.95;
+  color: var(--text);
+  font-weight: 700;
+}
+
+.spiritual-reminder-dua {
+  margin: 10px 0 0;
+  padding-top: 9px;
+  border-top: 1px dashed rgba(182, 137, 43, 0.4);
+  font-size: calc(0.9rem * var(--fs-scale));
+  font-weight: 800;
+  color: var(--emerald);
+}
+
+.home-tiles-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+@media (min-width: 680px) {
+  .home-tiles-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+}
+
+.home-tile {
+  appearance: none;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 8px;
+  min-height: 158px;
+  padding: 18px 12px 15px;
+  border-radius: 26px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-ui);
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.14s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.home-tile:hover {
+  border-color: var(--emerald);
+  box-shadow: var(--shadow-md);
+}
+
+.home-tile:active {
+  transform: scale(0.96);
+}
+
+.home-tile.tile-featured {
+  background: linear-gradient(155deg, var(--emerald-soft) 0%, var(--surface) 72%);
+  border-color: rgba(14, 90, 69, 0.32);
+}
+
+.home-tile.tile-gold {
+  background: linear-gradient(155deg, var(--gold-soft) 0%, var(--surface) 75%);
+  border-color: rgba(182, 137, 43, 0.38);
+}
+
+.home-tile.tile-wide {
+  grid-column: 1 / -1;
+  min-height: 108px;
+  flex-direction: row;
+  justify-content: space-between;
+  text-align: right;
+  padding: 15px 18px;
+  gap: 14px;
+}
+
+.home-tile-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 20px;
+  background: var(--emerald-soft);
+  border: 1.5px solid rgba(14, 90, 69, 0.2);
+  color: var(--emerald);
+  display: grid;
+  place-items: center;
+  font-size: 1.65rem;
+  flex-shrink: 0;
+}
+
+.home-tile.tile-gold .home-tile-icon {
+  background: var(--gold-soft);
+  border-color: rgba(182, 137, 43, 0.4);
+  color: var(--gold);
+}
+
+.home-tile-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 900;
+  color: var(--text);
+  line-height: 1.3;
+}
+
+.home-tile-sub {
+  margin: 0;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.home-tile-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--bg-elevated);
+  color: var(--emerald);
+  font-size: 0.74rem;
+  font-weight: 800;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.home-tile-badge.badge-gold {
+  background: var(--gold);
+  color: #FFFFFF;
+  direction: rtl;
+}
+
+.back-home-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.back-home-btn {
+  appearance: none;
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--emerald);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: var(--shadow-sm);
+}
+
+.back-home-btn:active {
+  transform: scale(0.96);
+}
+
+.signature-footer {
+  text-align: center;
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px dashed var(--border-strong);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.signature-name {
+  font-size: 0.96rem;
+  font-weight: 900;
+  color: var(--emerald);
+}
+
+.signature-sub {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.about-profile-card {
+  text-align: center;
+  padding: 26px 18px 20px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(155deg, #083B2C 0%, #0E5A45 60%, #156F56 100%);
+  color: #FAF6EC;
+  border: 1.5px solid rgba(223, 186, 99, 0.45);
+  box-shadow: var(--shadow-md);
+  margin-bottom: 16px;
+}
+
+[data-theme="dark"] .about-profile-card {
+  background: linear-gradient(155deg, #0B231B 0%, #12382C 60%, #17493A 100%);
+}
+
+.about-avatar {
+  width: 78px;
+  height: 78px;
+  margin: 0 auto 12px;
+  border-radius: 24px;
+  background: rgba(223, 186, 99, 0.18);
+  border: 2px solid #F2D287;
+  display: grid;
+  place-items: center;
+  font-size: 1.9rem;
+  font-weight: 900;
+  color: #F4D587;
+}
+
+.social-card {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 14px 15px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  text-decoration: none;
+  color: var(--text);
+  margin-bottom: 10px;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.18s ease, transform 0.12s ease;
+}
+
+.social-card:hover {
+  border-color: var(--emerald);
+}
+
+.social-card:active {
+  transform: scale(0.985);
+}
+
+.social-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 15px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: #FFFFFF;
+}
+
+.social-icon.telegram { background: #229ED9; }
+.social-icon.linkedin { background: #0A66C2; }
+.social-icon.whatsapp { background: #25D366; }
+.social-icon.github { background: #24292F; }
+
+[data-theme="dark"] .social-icon.github {
+  background: #334155;
+}
+
 /* ---------------- Responsive Tweaks ---------------- */
 @media (max-width: 480px) {
   .brand-text p { display: none; }
   .counter-tap-btn { min-height: 60px; font-size: 1rem; }
   .lap-dot { height: 32px; font-size: 0.8rem; }
-  .nav-item { font-size: 0.64rem; }
+  .nav-item { font-size: 0.67rem; }
+  .home-tile { min-height: 146px; padding: 15px 10px 13px; border-radius: 22px; }
 }

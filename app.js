@@ -105,7 +105,7 @@
   ];
 
   const DEFAULT_STATE = {
-    activeTab: 'rituals',
+    activeTab: 'home',
     activeStep: 1,
     completedSteps: {},
     checks: {},
@@ -367,8 +367,8 @@
 
   // ---------------- Tabs & Navigation ----------------
   function switchTab(tabName) {
-    const validTabs = ['rituals', 'schedule', 'counters', 'duas', 'virtues', 'hajj'];
-    const targetTab = validTabs.includes(tabName) ? tabName : 'rituals';
+    const validTabs = ['home', 'rituals', 'schedule', 'counters', 'duas', 'virtues', 'hajj', 'about'];
+    const targetTab = validTabs.includes(tabName) ? tabName : 'home';
     state.activeTab = targetTab;
     document.querySelectorAll('.tab-panel').forEach((panel) => {
       panel.classList.toggle('active', panel.id === 'tab-' + targetTab);
@@ -376,8 +376,33 @@
     document.querySelectorAll('.nav-item').forEach((btn) => {
       btn.classList.toggle('active', btn.dataset.tab === targetTab);
     });
+    renderHomeBadges();
     window.scrollTo({ top: 0, behavior: 'smooth' });
     saveState();
+  }
+
+  function renderHomeBadges() {
+    let umrahDone = 0;
+    STEP_META.forEach((s) => {
+      if (state.completedSteps[s.id]) umrahDone++;
+    });
+    let dailyDone = 0;
+    for (let i = 1; i <= 5; i++) {
+      if (state.dailyBlocksDone[i]) dailyDone++;
+    }
+    const totalDuas = (state.people ? state.people.length : 0) + (state.wishes ? state.wishes.length : 0);
+    const tawaf = state.counters.tawaf || 0;
+    const sai = state.counters.sai || 0;
+
+    const uEl = document.getElementById('homeUmrahBadge');
+    const dEl = document.getElementById('homeDailyBadge');
+    const cEl = document.getElementById('homeCountersBadge');
+    const duaEl = document.getElementById('homeDuasBadge');
+
+    if (uEl) uEl.textContent = `${umrahDone} / 10`;
+    if (dEl) dEl.textContent = `${dailyDone} / 5`;
+    if (cEl) cEl.textContent = `${tawaf}/7 • ${sai}/7`;
+    if (duaEl) duaEl.textContent = `دعواتي: ${totalDuas}`;
   }
 
   // ---------------- Stepper & Ritual Cards ----------------
@@ -522,6 +547,7 @@
     // Celebration Banner in Step 10
     const cel = document.getElementById('umrahCelebration');
     if (cel) cel.style.display = state.completedSteps[10] ? 'block' : 'none';
+    renderHomeBadges();
   }
 
   // ---------------- Smart Counters ----------------
@@ -658,6 +684,7 @@
 
     renderTawafContext();
     renderSaiContext();
+    renderHomeBadges();
   }
 
   function renderTawafContext() {
@@ -876,6 +903,7 @@
   function renderPersonalLists() {
     renderList('people', 'peopleList', 'peopleStats', 'لم تُضف أسماء بعد — أضف من تحب الدعاء لهم حتى لا تنساهم.');
     renderList('wishes', 'wishesList', 'wishesStats', 'لم تُضف دعوات بعد — اكتب حاجاتك من خيري الدنيا والآخرة.');
+    renderHomeBadges();
   }
 
   function renderList(listKey, containerId, statsId, emptyText) {
@@ -1105,6 +1133,7 @@
       else if (doneCount >= 3) sum.textContent = 'همة عالية! واصل استغلال بقية يومك في الطاعة';
       else sum.textContent = 'ابدأ يومك ببركة الفجر والذكر والقرآن';
     }
+    renderHomeBadges();
   }
 
   function initDailyScheduleCheckboxes() {
@@ -1741,8 +1770,8 @@
 
     handleBackPress: function () {
       if (closeAnyOpenModal()) return 'handled';
-      if (state.activeTab !== 'rituals') {
-        switchTab('rituals');
+      if (state.activeTab !== 'home') {
+        switchTab('home');
         return 'handled';
       }
       return 'exit';
@@ -1869,7 +1898,8 @@
     renderCuratedDuas();
     renderCustomResources();
     expandStep(state.activeStep || 1, false);
-    switchTab(state.activeTab || 'rituals');
+    renderHomeBadges();
+    switchTab('home');
   }
 
   document.addEventListener('DOMContentLoaded', init);

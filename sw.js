@@ -1,7 +1,7 @@
 /* Service Worker for مناسك العمرة — 100% Offline PWA (iOS & Android)
    Network-First for HTML/CSS/JS so updates appear immediately when online,
    with instant cache fallback when offline inside the Haram. */
-const CACHE_NAME = 'umrah-guide-pwa-v6';
+const CACHE_NAME = 'umrah-guide-pwa-v7';
 
 const CORE_ASSETS = [
   './',
