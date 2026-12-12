@@ -7,16 +7,16 @@
   const STORAGE_KEY = 'umrah_guide_state_v1';
 
   const STEP_META = [
-    { id: 1, short: 'الاستعداد', title: '١. الاستعداد قبل الإحرام' },
-    { id: 2, short: 'الإحرام', title: '٢. الإحرام والنية من الميقات' },
-    { id: 3, short: 'التلبية', title: '٣. التلبية' },
-    { id: 4, short: 'دخول مكة', title: '٤. دخول مكة والاغتسال' },
-    { id: 5, short: 'المسجد الحرام', title: '٥. دخول المسجد الحرام ورؤية الكعبة' },
-    { id: 6, short: 'الطواف ٧', title: '٦. الطواف بالبيت العتيق (٧ أشواط)' },
-    { id: 7, short: 'الركعتان', title: '٧. صلاة ركعتي الطواف' },
-    { id: 8, short: 'زمزم', title: '٨. الشرب من ماء زمزم' },
-    { id: 9, short: 'السعي ٧', title: '٩. السعي بين الصفا والمروة (٧ أشواط)' },
-    { id: 10, short: 'التحلل', title: '١٠. التحلل (الحلق أو التقصير)' }
+    { id: 1, short: 'الاستعداد', title: '1. الاستعداد قبل الإحرام' },
+    { id: 2, short: 'الإحرام', title: '2. الإحرام والنية من الميقات' },
+    { id: 3, short: 'التلبية', title: '3. التلبية' },
+    { id: 4, short: 'دخول مكة', title: '4. دخول مكة والاغتسال' },
+    { id: 5, short: 'المسجد الحرام', title: '5. دخول المسجد الحرام ورؤية الكعبة' },
+    { id: 6, short: 'الطواف 7', title: '6. الطواف بالبيت العتيق (7 أشواط)' },
+    { id: 7, short: 'الركعتان', title: '7. صلاة ركعتي الطواف' },
+    { id: 8, short: 'زمزم', title: '8. الشرب من ماء زمزم' },
+    { id: 9, short: 'السعي 7', title: '9. السعي بين الصفا والمروة (7 أشواط)' },
+    { id: 10, short: 'التحلل', title: '10. التحلل (الحلق أو التقصير)' }
   ];
 
   const COUNTER_CONFIG = {
@@ -451,7 +451,7 @@
     }
 
     if (nextVal && stepId === 2) {
-      showToast('تم تفعيل حالة الإحرام — انتبه لمحظورات الإحرام الـ ٩');
+      showToast('تم تفعيل حالة الإحرام — انتبه لمحظورات الإحرام الـ 9');
     } else if (nextVal && stepId === 7) {
       showToast('🕌 تقبّل الله ركعتي الطواف!');
     } else if (nextVal && stepId === 10) {
@@ -495,7 +495,7 @@
     const progressText = document.getElementById('overallProgressText');
     const progressBar = document.getElementById('overallProgressBar');
     const stageTitle = document.getElementById('currentStageTitle');
-    if (progressText) progressText.textContent = `${toArabicDigits(doneCount)} / ١٠`;
+    if (progressText) progressText.textContent = `${toArabicDigits(doneCount)} / 10`;
     if (progressBar) progressBar.style.width = `${(doneCount / 10) * 100}%`;
 
     const activeMeta = STEP_META.find((s) => s.id === state.activeStep) || STEP_META[0];
@@ -513,7 +513,7 @@
         badgeText.textContent = 'أتممت العمرة وتحلّلت بحمد الله ✨';
       } else if (state.completedSteps[2] || state.counters.talbiyah > 0 || state.counters.tawaf > 0 || state.counters.sai > 0) {
         badge.classList.add('state-ihram');
-        badgeText.textContent = 'محرم الآن — اضغط لمراجعة المحظورات (٩)';
+        badgeText.textContent = 'محرم الآن — اضغط لمراجعة المحظورات (9)';
       } else {
         badgeText.textContent = 'قبل الإحرام — أنت حلال الآن';
       }
@@ -574,16 +574,16 @@
       triggerVibrate('complete');
       if (key === 'tawaf') {
         state.completedSteps[6] = true;
-        showToast('🕋 تقبّل الله! أتممت ٧ أشواط طواف — غطّ كتفيك وصلِّ الركعتين');
+        showToast('🕋 تقبّل الله! أتممت 7 أشواط طواف — غطّ كتفيك وصلِّ الركعتين');
       } else if (key === 'sai') {
         state.completedSteps[9] = true;
-        showToast('⛰️ تقبّل الله! أتممت ٧ أشواط سعي عند المروة — توجه للتحلل');
+        showToast('⛰️ تقبّل الله! أتممت 7 أشواط سعي عند المروة — توجه للتحلل');
       } else if (key === 'zamzam') {
         showToast('💧 هنيئاً مريئاً! لا تنسَ دعاء زمزم والسنة المنسية');
       } else if (key === 'safaMarwa') {
-        showToast('🤲 أتممت ٣ مرات من الذكر والدعاء — توكل على الله في الشوط');
+        showToast('🤲 أتممت 3 مرات من الذكر والدعاء — توكل على الله في الشوط');
       } else if (key === 'awwabin') {
-        showToast('✨ تقبّل الله صلاة الأوابين (٦ ركعات)!');
+        showToast('✨ تقبّل الله صلاة الأوابين (6 ركعات)!');
       }
     } else {
       triggerVibrate('tap');
@@ -675,24 +675,24 @@
 
     if (val === 0) {
       cls += ' gold-banner';
-      title = '🟢 الشوط ١ (البداية من الحجر الأسود / الضوء الأخضر)';
+      title = '🟢 الشوط 1 (البداية من الحجر الأسود / الضوء الأخضر)';
       desc = isFemale
         ? 'اجعلي الكعبة عن يسارك، واستقبلي الحجر الأسود بالذكر الكامل، ثم ابدئي الشوط الأول.'
-        : 'اجعل الكعبة عن يسارك، كبّر بالذكر الكامل عند الحجر الأسود. تذكّر للرجل: الاضطباع (إظهار الكتف الأيمن) وسُنة الرمل (الإسراع مع تقارب الخطى) في الأشواط ١، ٢، ٣.';
-      if (tapBtn) tapBtn.textContent = '+ أتممت الشوط ١';
+        : 'اجعل الكعبة عن يسارك، كبّر بالذكر الكامل عند الحجر الأسود. تذكّر للرجل: الاضطباع (إظهار الكتف الأيمن) وسُنة الرمل (الإسراع مع تقارب الخطى) في الأشواط 1، 2، 3.';
+      if (tapBtn) tapBtn.textContent = '+ أتممت الشوط 1';
     } else if (val >= 1 && val <= 2) {
       cls += ' gold-banner';
       const lap = val + 1;
       title = isFemale
-        ? `🕋 أنتِ في الشوط ${toArabicDigits(lap)} من ٧`
-        : `🏃 أنت في الشوط ${toArabicDigits(lap)} من ٧ — سُنة الرمل + الاضطباع`;
+        ? `🕋 أنتِ في الشوط ${toArabicDigits(lap)} من 7`
+        : `🏃 أنت في الشوط ${toArabicDigits(lap)} من 7 — سُنة الرمل + الاضطباع`;
       desc = 'عند محاذاة الحجر الأسود: «بسم الله والله أكبر». وبين الركن اليماني والحجر الأسود: «ربنا آتنا في الدنيا حسنة وفي الآخرة حسنة وقنا عذاب النار».';
       if (tapBtn) tapBtn.textContent = `+ أتممت الشوط ${toArabicDigits(lap)}`;
     } else if (val >= 3 && val <= 6) {
       const lap = val + 1;
       title = isFemale
-        ? `🕋 أنتِ في الشوط ${toArabicDigits(lap)} من ٧`
-        : `🚶 أنت في الشوط ${toArabicDigits(lap)} من ٧ — مشي عادي (مع الاضطباع)`;
+        ? `🕋 أنتِ في الشوط ${toArabicDigits(lap)} من 7`
+        : `🚶 أنت في الشوط ${toArabicDigits(lap)} من 7 — مشي عادي (مع الاضطباع)`;
       desc =
         lap === 7
           ? 'هذا هو الشوط السابع والأخير! أكثر من الدعاء والباقيات الصالحات، وعند الحجر الأسود كبّر «الله أكبر».'
@@ -704,7 +704,7 @@
       desc = isFemale
         ? 'توجّهي الآن لصلاة ركعتي الطواف خلف مقام إبراهيم أو في أي مكان بالمسجد الحرام.'
         : 'فك الاضطباع وغطِّ كتفيك الآن، ثم توجه لصلاة ركعتي الطواف خلف مقام إبراهيم أو في أي مكان بالمسجد الحرام.';
-      if (tapBtn) tapBtn.textContent = '✓ اكتمل الطواف (٧ / ٧)';
+      if (tapBtn) tapBtn.textContent = '✓ اكتمل الطواف (7 / 7)';
     }
 
     if (banner) {
@@ -744,14 +744,14 @@
       const to = isOdd ? 'المروة' : 'الصفا';
 
       if (dirBox) {
-        dirBox.innerHTML = `<span>الشوط ${toArabicDigits(lap)} من ٧:</span> <strong>${from}</strong> <span class="sai-arrow">⟵</span> <strong>${to}</strong>`;
+        dirBox.innerHTML = `<span>الشوط ${toArabicDigits(lap)} من 7:</span> <strong>${from}</strong> <span class="sai-arrow">⟵</span> <strong>${to}</strong>`;
       }
       if (tapBtn) tapBtn.textContent = `+ وصلت إلى ${to} (أتممت الشوط ${toArabicDigits(lap)})`;
 
       if (lap === 1) {
         cls += ' gold-banner';
         title = '🟢 الشوط الأول: اقرأ آية الصفا والمروة (في هذا الشوط فقط)';
-        desc = 'قل «نبدأ بما بدأ الله به»، ثم اصعد الصفا واستقبل القبلة وكرر التكبير والذكر والدعاء ٣ مرات، ثم اتجه نحو المروة.';
+        desc = 'قل «نبدأ بما بدأ الله به»، ثم اصعد الصفا واستقبل القبلة وكرر التكبير والذكر والدعاء 3 مرات، ثم اتجه نحو المروة.';
       } else if (lap === 7) {
         cls += ' gold-banner';
         title = '🏁 الشوط السابع والأخير (الصفا ⟵ المروة)';
@@ -759,20 +759,20 @@
       } else {
         title = `⛰️ الشوط ${toArabicDigits(lap)} (${from} ⟵ ${to})`;
         desc = isFemale
-          ? `استقبلي القبلة على ${from} وكرري الذكر والدعاء ٣ مرات (دون قراءة الآية)، ثم سيري نحو ${to} واذكري الله.`
-          : `استقبل القبلة على ${from} وكرر الذكر والدعاء ٣ مرات (دون قراءة الآية)، وأسرع (هرولة) بين العلمين الأخضرين مع دعاء ابن مسعود.`;
+          ? `استقبلي القبلة على ${from} وكرري الذكر والدعاء 3 مرات (دون قراءة الآية)، ثم سيري نحو ${to} واذكري الله.`
+          : `استقبل القبلة على ${from} وكرر الذكر والدعاء 3 مرات (دون قراءة الآية)، وأسرع (هرولة) بين العلمين الأخضرين مع دعاء ابن مسعود.`;
       }
 
       if (hubHint) hubHint.textContent = `الشوط ${toArabicDigits(lap)}: ${from} ⟵ ${to}`;
     } else {
       cls += ' success-banner';
       if (dirBox) {
-        dirBox.innerHTML = `<span>✅ أتممت السعي كاملاً عند <strong>المروة</strong> (٧ / ٧)</span>`;
+        dirBox.innerHTML = `<span>✅ أتممت السعي كاملاً عند <strong>المروة</strong> (7 / 7)</span>`;
       }
       title = '✅ أتممت أشواط السعي السبعة بحمد الله!';
       desc = 'توجه الآن للخطوة الأخيرة: التحلل من الإحرام (الحلق أو التقصير).';
-      if (tapBtn) tapBtn.textContent = '✓ اكتمل السعي (٧ / ٧)';
-      if (hubHint) hubHint.textContent = '✅ اكتمل السعي عند المروة (٧ / ٧)';
+      if (tapBtn) tapBtn.textContent = '✓ اكتمل السعي (7 / 7)';
+      if (hubHint) hubHint.textContent = '✅ اكتمل السعي عند المروة (7 / 7)';
     }
 
     if (banner) {
@@ -1020,7 +1020,7 @@
   // ---------------- Daily Schedule & Quran Quarter Counter ----------------
   function formatArabicDecimal(num) {
     const rounded = Math.round(num * 100) / 100;
-    return toArabicDigits(String(rounded)).replace('.', '٫');
+    return String(rounded);
   }
 
   function addQuranQuarters(delta) {
@@ -1037,7 +1037,7 @@
     const goal = state.quran.dailyGoal || 0;
     if (delta > 0 && oldKhatmah < 240 && nextKhatmah >= 240) {
       triggerVibrate('complete');
-      showToast('✨ مبارك! أتممت ختمة كاملة للقرآن الكريم (٢٤٠ ربع / ٣٠ جزءاً)!');
+      showToast('✨ مبارك! أتممت ختمة كاملة للقرآن الكريم (240 ربع / 30 جزءاً)!');
     } else if (delta > 0 && goal > 0 && oldToday < goal && nextToday >= goal) {
       triggerVibrate('complete');
       showToast(`📖 ما شاء الله! أتممت وردك القرآني اليومي (${toArabicDigits(goal)} أرباع)`);
@@ -1063,17 +1063,14 @@
     const widget = document.getElementById('widget-quranQuarter');
 
     if (fracEl) {
-      fracEl.textContent =
-        goal > 0
-          ? `${toArabicDigits(today)} / ${toArabicDigits(goal)} ربع`
-          : `${toArabicDigits(today)} ربع`;
+      fracEl.textContent = goal > 0 ? `${today} / ${goal}` : `${today}`;
     }
     if (qEl) qEl.textContent = toArabicDigits(today);
     if (hEl) hEl.textContent = formatArabicDecimal(today / 4);
     if (jEl) jEl.textContent = formatArabicDecimal(today / 8);
 
     if (kText) {
-      kText.textContent = `${toArabicDigits(khatmah)} / ٢٤٠ ربع (${formatArabicDecimal(khatmah / 8)} جزء)`;
+      kText.textContent = `${toArabicDigits(khatmah)} / 240 ربع (${formatArabicDecimal(khatmah / 8)} جزء)`;
     }
     if (kBar) {
       kBar.style.width = `${Math.min(100, (khatmah / 240) * 100)}%`;
@@ -1101,7 +1098,7 @@
     const txt = document.getElementById('dailyProgressText');
     const bar = document.getElementById('dailyProgressBar');
     const sum = document.getElementById('dailyScheduleSummary');
-    if (txt) txt.textContent = `${toArabicDigits(doneCount)} / ٥`;
+    if (txt) txt.textContent = `${toArabicDigits(doneCount)} / 5`;
     if (bar) bar.style.width = `${(doneCount / 5) * 100}%`;
     if (sum) {
       if (doneCount === 5) sum.textContent = 'ما شاء الله! أتممت جدول يومك كاملاً — تقبّل الله منك ✨';
@@ -1263,7 +1260,7 @@
 
   // ---------------- Helpers ----------------
   function toArabicDigits(n) {
-    return String(n).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[Number(d)]);
+    return String(n);
   }
 
   function escapeHtml(str) {
@@ -1675,7 +1672,7 @@
     });
     document.getElementById('btnQuranResetKhatmah')?.addEventListener('click', () => {
       if ((state.quran.khatmahQuarters || 0) === 0) return;
-      if (window.confirm('هل تريد تصفير عداد الختمة التراكمية (من ٢٤٠ ربع) للبدء بختمة جديدة؟')) {
+      if (window.confirm('هل تريد تصفير عداد الختمة التراكمية (من 240 ربع) للبدء بختمة جديدة؟')) {
         state.quran.khatmahQuarters = 0;
         renderQuranQuarter();
         saveState();
