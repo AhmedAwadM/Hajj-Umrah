@@ -1,5 +1,5 @@
 /* Service Worker for مناسك العمرة — 100% Offline PWA (iOS & Android) */
-const CACHE_NAME = 'umrah-guide-pwa-v1';
+const CACHE_NAME = 'umrah-guide-pwa-v2';
 
 const CORE_ASSETS = [
   './',

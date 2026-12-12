@@ -20,14 +20,19 @@
   ];
 
   const COUNTER_CONFIG = {
-    ihramPrayer: { max: 2, label: 'ركعتا الإحرام' },
-    talbiyah: { max: 0, label: 'التلبية' },
-    tawaf: { max: 7, label: 'أشواط الطواف' },
-    tawafDhikr: { max: 0, label: 'الذكر في الطواف' },
-    tawafPrayer: { max: 2, label: 'ركعتا الطواف' },
-    zamzam: { max: 3, label: 'شرب ماء زمزم' },
-    sai: { max: 7, label: 'أشواط السعي' },
-    safaMarwa: { max: 3, label: 'ذكر الصفا والمروة' }
+    ihramPrayer: { max: 2, step: 1, label: 'ركعتا الإحرام' },
+    talbiyah: { max: 0, step: 1, label: 'التلبية' },
+    tawaf: { max: 7, step: 1, label: 'أشواط الطواف' },
+    tawafDhikr: { max: 0, step: 1, label: 'الذكر في الطواف' },
+    tawafPrayer: { max: 2, step: 1, label: 'ركعتا الطواف' },
+    zamzam: { max: 3, step: 1, label: 'شرب ماء زمزم' },
+    sai: { max: 7, step: 1, label: 'أشواط السعي' },
+    safaMarwa: { max: 3, step: 1, label: 'ذكر الصفا والمروة' },
+    dailyDhikr: { max: 0, step: 1, label: 'الذكر اليومي' },
+    duhaPrayer: { max: 0, step: 2, label: 'صلاة الضحى' },
+    maghribBefore: { max: 2, step: 1, label: 'سنة قبل المغرب' },
+    awwabin: { max: 6, step: 2, label: 'صلاة الأوابين' },
+    qiyamPrayer: { max: 0, step: 2, label: 'ركعات القيام' }
   };
 
   const TASBIH_PRESETS = [
@@ -115,7 +120,19 @@
       tawafPrayer: 0,
       zamzam: 0,
       sai: 0,
-      safaMarwa: 0
+      safaMarwa: 0,
+      dailyDhikr: 0,
+      duhaPrayer: 0,
+      maghribBefore: 0,
+      awwabin: 0,
+      qiyamPrayer: 0
+    },
+    dailyBlocksDone: {},
+    dailyChecks: {},
+    quran: {
+      todayQuarters: 0,
+      khatmahQuarters: 0,
+      dailyGoal: 8
     },
     lastActiveCounter: 'tawaf',
     tasbih: {
@@ -553,6 +570,10 @@
         showToast('💧 هنيئاً مريئاً! لا تنسَ دعاء زمزم والسنة المنسية');
       } else if (key === 'safaMarwa') {
         showToast('🤲 أتممت ٣ مرات من الذكر والدعاء — توكل على الله في الشوط');
+      } else if (key === 'maghribBefore') {
+        showToast('🕌 تقبّل الله ركعتي سنة قبل المغرب!');
+      } else if (key === 'awwabin') {
+        showToast('✨ تقبّل الله صلاة الأوابين (٦ ركعات)!');
       }
     } else {
       triggerVibrate('tap');
@@ -566,19 +587,23 @@
   function incrementCounter(key) {
     const cfg = COUNTER_CONFIG[key];
     if (!cfg) return;
+    const step = cfg.step || 1;
     const curr = state.counters[key] || 0;
     if (cfg.max > 0 && curr >= cfg.max) {
       showToast(`أتممت ${cfg.label} (${toArabicDigits(cfg.max)}/${toArabicDigits(cfg.max)}) بحمد الله!`);
       triggerVibrate('step');
       return;
     }
-    setCounter(key, curr + 1);
+    setCounter(key, curr + step);
   }
 
   function decrementCounter(key) {
+    const cfg = COUNTER_CONFIG[key];
+    if (!cfg) return;
+    const step = cfg.step || 1;
     const curr = state.counters[key] || 0;
     if (curr <= 0) return;
-    setCounter(key, curr - 1);
+    setCounter(key, Math.max(0, curr - step));
   }
 
   function resetCounter(key) {
@@ -982,6 +1007,162 @@
     });
   }
 
+  // ---------------- Daily Schedule & Quran Quarter Counter ----------------
+  function formatArabicDecimal(num) {
+    const rounded = Math.round(num * 100) / 100;
+    return toArabicDigits(String(rounded)).replace('.', '٫');
+  }
+
+  function addQuranQuarters(delta) {
+    const oldToday = state.quran.todayQuarters || 0;
+    const oldKhatmah = state.quran.khatmahQuarters || 0;
+    const nextToday = Math.max(0, oldToday + delta);
+    const actualDelta = nextToday - oldToday;
+    const nextKhatmah = Math.max(0, Math.min(240, oldKhatmah + actualDelta));
+
+    state.quran.todayQuarters = nextToday;
+    state.quran.khatmahQuarters = nextKhatmah;
+    state.lastActiveCounter = 'quran';
+
+    const goal = state.quran.dailyGoal || 0;
+    if (delta > 0 && oldKhatmah < 240 && nextKhatmah >= 240) {
+      triggerVibrate('complete');
+      showToast('✨ مبارك! أتممت ختمة كاملة للقرآن الكريم (٢٤٠ ربع / ٣٠ جزءاً)!');
+    } else if (delta > 0 && goal > 0 && oldToday < goal && nextToday >= goal) {
+      triggerVibrate('complete');
+      showToast(`📖 ما شاء الله! أتممت وردك القرآني اليومي (${toArabicDigits(goal)} أرباع)`);
+    } else {
+      triggerVibrate('tap');
+    }
+
+    renderQuranQuarter();
+    saveState();
+  }
+
+  function renderQuranQuarter() {
+    const today = state.quran.todayQuarters || 0;
+    const khatmah = state.quran.khatmahQuarters || 0;
+    const goal = state.quran.dailyGoal || 0;
+
+    const fracEl = document.getElementById('quranTodayFraction');
+    const qEl = document.getElementById('quranTodayQuarters');
+    const hEl = document.getElementById('quranTodayHizb');
+    const jEl = document.getElementById('quranTodayJuz');
+    const kText = document.getElementById('quranKhatmahText');
+    const kBar = document.getElementById('quranKhatmahBar');
+    const widget = document.getElementById('widget-quranQuarter');
+
+    if (fracEl) {
+      fracEl.textContent =
+        goal > 0
+          ? `${toArabicDigits(today)} / ${toArabicDigits(goal)} ربع`
+          : `${toArabicDigits(today)} ربع`;
+    }
+    if (qEl) qEl.textContent = toArabicDigits(today);
+    if (hEl) hEl.textContent = formatArabicDecimal(today / 4);
+    if (jEl) jEl.textContent = formatArabicDecimal(today / 8);
+
+    if (kText) {
+      kText.textContent = `${toArabicDigits(khatmah)} / ٢٤٠ ربع (${formatArabicDecimal(khatmah / 8)} جزء)`;
+    }
+    if (kBar) {
+      kBar.style.width = `${Math.min(100, (khatmah / 240) * 100)}%`;
+    }
+    if (widget) {
+      widget.classList.toggle('counter-done', goal > 0 && today >= goal);
+    }
+
+    document.querySelectorAll('[data-quran-goal]').forEach((btn) => {
+      btn.classList.toggle('active', Number(btn.dataset.quranGoal) === goal);
+    });
+  }
+
+  function renderDailySchedule() {
+    let doneCount = 0;
+    for (let i = 1; i <= 5; i++) {
+      const done = !!state.dailyBlocksDone[i];
+      if (done) doneCount++;
+      const card = document.querySelector(`[data-schedule-block="${i}"]`);
+      if (card) card.classList.toggle('schedule-done', done);
+      const cb = document.querySelector(`input[data-schedule-done="${i}"]`);
+      if (cb) cb.checked = done;
+    }
+
+    const txt = document.getElementById('dailyProgressText');
+    const bar = document.getElementById('dailyProgressBar');
+    const sum = document.getElementById('dailyScheduleSummary');
+    if (txt) txt.textContent = `${toArabicDigits(doneCount)} / ٥`;
+    if (bar) bar.style.width = `${(doneCount / 5) * 100}%`;
+    if (sum) {
+      if (doneCount === 5) sum.textContent = 'ما شاء الله! أتممت جدول يومك كاملاً — تقبّل الله منك ✨';
+      else if (doneCount >= 3) sum.textContent = 'همة عالية! واصل استغلال بقية يومك في الطاعة';
+      else sum.textContent = 'ابدأ يومك ببركة الفجر والذكر والقرآن';
+    }
+  }
+
+  function initDailyScheduleCheckboxes() {
+    document.querySelectorAll('input[data-daily-check]').forEach((cb) => {
+      const key = cb.dataset.dailyCheck;
+      cb.checked = !!state.dailyChecks[key];
+      const item = cb.closest('.check-item');
+      if (item) item.classList.toggle('checked', cb.checked);
+
+      cb.addEventListener('change', () => {
+        state.dailyChecks[key] = cb.checked;
+        if (item) item.classList.toggle('checked', cb.checked);
+        triggerVibrate('tap');
+
+        // Auto-mark period complete if all its sub-checkboxes are checked
+        const card = cb.closest('[data-schedule-block]');
+        if (card) {
+          const blockId = Number(card.dataset.scheduleBlock);
+          const allSubs = Array.from(card.querySelectorAll('input[data-daily-check]'));
+          if (allSubs.length > 0 && allSubs.every((x) => x.checked)) {
+            state.dailyBlocksDone[blockId] = true;
+            renderDailySchedule();
+          }
+        }
+        saveState();
+      });
+    });
+
+    document.querySelectorAll('input[data-schedule-done]').forEach((cb) => {
+      const blockId = Number(cb.dataset.scheduleDone);
+      cb.addEventListener('change', () => {
+        state.dailyBlocksDone[blockId] = cb.checked;
+        triggerVibrate(cb.checked ? 'step' : 'tap');
+        renderDailySchedule();
+        saveState();
+      });
+    });
+  }
+
+  function resetDailySchedule() {
+    const ok = window.confirm('هل تريد بدء يوم جديد وتصفير جدول اليوم وعداد الذكر وأرباع اليوم؟ (سيُحتفظ بالختمة التراكمية ومناسك العمرة وقائمة الدعوات)');
+    if (!ok) return;
+
+    state.dailyBlocksDone = {};
+    state.dailyChecks = {};
+    state.quran.todayQuarters = 0;
+    state.counters.dailyDhikr = 0;
+    state.counters.duhaPrayer = 0;
+    state.counters.maghribBefore = 0;
+    state.counters.awwabin = 0;
+    state.counters.qiyamPrayer = 0;
+
+    document.querySelectorAll('input[data-daily-check]').forEach((cb) => {
+      cb.checked = false;
+      const item = cb.closest('.check-item');
+      if (item) item.classList.remove('checked');
+    });
+
+    renderDailySchedule();
+    renderQuranQuarter();
+    renderAllCounters();
+    saveState();
+    showToast('🌅 تم تصفير جدول اليوم — بارك الله في يومك الجديد!');
+  }
+
   // ---------------- Checkboxes ----------------
   function initCheckboxes() {
     document.querySelectorAll('input[data-check]').forEach((cb) => {
@@ -1048,7 +1229,8 @@
     state.completedSteps = {};
     state.checks = {};
     state.activeStep = 1;
-    Object.keys(COUNTER_CONFIG).forEach((k) => {
+    const umrahCounters = ['ihramPrayer', 'talbiyah', 'tawaf', 'tawafDhikr', 'tawafPrayer', 'zamzam', 'sai', 'safaMarwa'];
+    umrahCounters.forEach((k) => {
       state.counters[k] = 0;
     });
     document.querySelectorAll('input[data-check]').forEach((cb) => {
@@ -1446,6 +1628,45 @@
 
     document.getElementById('btnResetAllJourney')?.addEventListener('click', resetUmrahJourney);
     document.getElementById('btnStartNewUmrah')?.addEventListener('click', resetUmrahJourney);
+
+    // Daily Schedule & Quran Quarter controls
+    document.getElementById('btnResetDailySchedule')?.addEventListener('click', resetDailySchedule);
+    document.getElementById('btnQuranInc')?.addEventListener('click', () => addQuranQuarters(1));
+    document.getElementById('btnQuranDec')?.addEventListener('click', () => addQuranQuarters(-1));
+    document.getElementById('btnQuranResetToday')?.addEventListener('click', () => {
+      if ((state.quran.todayQuarters || 0) === 0) return;
+      if (window.confirm('هل تريد تصفير أرباع اليوم فقط؟ (ستبقى الختمة التراكمية محفوظة)')) {
+        state.quran.todayQuarters = 0;
+        renderQuranQuarter();
+        saveState();
+        showToast('تم تصفير أرباع اليوم');
+      }
+    });
+    document.getElementById('btnQuranResetKhatmah')?.addEventListener('click', () => {
+      if ((state.quran.khatmahQuarters || 0) === 0) return;
+      if (window.confirm('هل تريد تصفير عداد الختمة التراكمية (من ٢٤٠ ربع) للبدء بختمة جديدة؟')) {
+        state.quran.khatmahQuarters = 0;
+        renderQuranQuarter();
+        saveState();
+        showToast('✨ تم تصفير الختمة — تقبّل الله تلاوتك!');
+      }
+    });
+    document.querySelectorAll('[data-quran-goal]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.quran.dailyGoal = Number(btn.dataset.quranGoal);
+        renderQuranQuarter();
+        saveState();
+      });
+    });
+    document.querySelectorAll('[data-quran-add]').forEach((btn) => {
+      btn.addEventListener('click', () => addQuranQuarters(Number(btn.dataset.quranAdd)));
+    });
+    document.querySelectorAll('[data-daily-dhikr-add]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const delta = Number(btn.dataset.dailyDhikrAdd);
+        setCounter('dailyDhikr', (state.counters.dailyDhikr || 0) + delta);
+      });
+    });
   }
 
   // ---------------- Native Android Hardware Hooks ----------------
@@ -1455,6 +1676,14 @@
       if (state.activeTab === 'rituals') {
         const map = { 1: 'ihramPrayer', 3: 'talbiyah', 6: 'tawaf', 7: 'tawafPrayer', 8: 'zamzam', 9: 'sai' };
         if (map[state.activeStep]) targetKey = map[state.activeStep];
+      } else if (state.activeTab === 'schedule') {
+        targetKey = state.lastActiveCounter === 'quran' ? 'quran' : 'dailyDhikr';
+      }
+
+      if (targetKey === 'quran') {
+        addQuranQuarters(delta > 0 ? 1 : -1);
+        showToast(`أرباع اليوم: ${toArabicDigits(state.quran.todayQuarters)} ربع`);
+        return;
       }
 
       if (targetKey === 'tasbih') {
@@ -1571,6 +1800,7 @@
     buildStepperStrip();
     initLapDots();
     initCheckboxes();
+    initDailyScheduleCheckboxes();
     bindEvents();
     registerServiceWorker();
     setupInstallExperience();
@@ -1590,6 +1820,8 @@
     applyKeepScreenOn(state.keepScreenOn, false);
     renderIntention();
     renderAllCounters();
+    renderQuranQuarter();
+    renderDailySchedule();
     renderTasbih();
     renderPersonalLists();
     renderCuratedDuas();

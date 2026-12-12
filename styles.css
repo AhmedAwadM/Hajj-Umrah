@@ -1676,8 +1676,8 @@ body.mode-female .only-female {
   max-width: 880px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 4px;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 2px;
 }
 
 .nav-item {
@@ -1685,24 +1685,25 @@ body.mode-female .only-female {
   border: none;
   background: transparent;
   color: var(--text-muted);
-  padding: 7px 4px;
-  border-radius: 14px;
+  padding: 6px 2px;
+  border-radius: 12px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 3px;
   font-family: var(--font-ui);
-  font-size: 0.74rem;
+  font-size: 0.68rem;
   font-weight: 700;
+  white-space: nowrap;
   cursor: pointer;
   touch-action: manipulation;
   transition: all 0.16s ease;
 }
 
 .nav-item svg {
-  width: 22px;
-  height: 22px;
+  width: 20px;
+  height: 20px;
 }
 
 .nav-item.active {
@@ -1956,9 +1957,157 @@ body.mode-female .only-female {
   flex-shrink: 0;
 }
 
+/* ---------------- Daily Schedule & Hajj Coming Soon ---------------- */
+.schedule-card {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-right: 5px solid var(--emerald);
+  border-radius: var(--radius-lg);
+  padding: 15px 16px;
+  margin-bottom: 13px;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.schedule-card.schedule-done {
+  border-color: rgba(21, 128, 61, 0.45);
+  border-right-color: var(--green-marker);
+  background: linear-gradient(180deg, var(--green-marker-soft) 0%, var(--surface) 45%);
+}
+
+.schedule-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.schedule-time-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--emerald-soft);
+  color: var(--emerald);
+  font-size: 0.88rem;
+  font-weight: 800;
+}
+
+.schedule-card.schedule-done .schedule-time-pill {
+  background: var(--green-marker);
+  color: #FFFFFF;
+}
+
+.schedule-desc {
+  margin: 0 0 10px;
+  font-size: calc(0.94rem * var(--fs-scale));
+  color: var(--text-secondary);
+}
+
+.mini-counter-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+
+.mini-counter-label {
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.mini-counter-btns {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.quran-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+  margin: 10px 0 12px;
+}
+
+.quran-meta-box {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 8px 6px;
+  text-align: center;
+}
+
+.quran-meta-box strong {
+  display: block;
+  font-size: 1.05rem;
+  color: var(--emerald);
+  font-weight: 900;
+}
+
+.quran-meta-box span {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.quick-inc-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 9px;
+}
+
+.hajj-coming-card {
+  text-align: center;
+  padding: 36px 22px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(155deg, var(--surface) 0%, var(--emerald-soft) 55%, var(--gold-soft) 100%);
+  border: 2px solid rgba(182, 137, 43, 0.45);
+  box-shadow: var(--shadow-md);
+  margin-top: 12px;
+}
+
+.hajj-emblem {
+  width: 92px;
+  height: 92px;
+  margin: 0 auto 16px;
+  border-radius: 26px;
+  background: linear-gradient(145deg, #083B2C 0%, #0E5A45 100%);
+  border: 2px solid var(--gold-light);
+  display: grid;
+  place-items: center;
+  color: #F4D587;
+  box-shadow: 0 10px 26px rgba(8, 59, 44, 0.25);
+}
+
+.coming-soon-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 20px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #966D1D 0%, #C79936 100%);
+  color: #FFFFFF;
+  font-size: 1.06rem;
+  font-weight: 900;
+  margin: 12px 0 14px;
+  box-shadow: 0 6px 16px rgba(182, 137, 43, 0.28);
+}
+
 /* ---------------- Responsive Tweaks ---------------- */
 @media (max-width: 480px) {
   .brand-text p { display: none; }
   .counter-tap-btn { min-height: 60px; font-size: 1rem; }
   .lap-dot { height: 32px; font-size: 0.8rem; }
+  .nav-item { font-size: 0.64rem; }
 }
