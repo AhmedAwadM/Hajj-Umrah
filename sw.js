@@ -1,5 +1,7 @@
-/* Service Worker for مناسك العمرة — 100% Offline PWA (iOS & Android) */
-const CACHE_NAME = 'umrah-guide-pwa-v4';
+/* Service Worker for مناسك العمرة — 100% Offline PWA (iOS & Android)
+   Network-First for HTML/CSS/JS so updates appear immediately when online,
+   with instant cache fallback when offline inside the Haram. */
+const CACHE_NAME = 'umrah-guide-pwa-v5';
 
 const CORE_ASSETS = [
   './',
@@ -43,8 +45,35 @@ self.addEventListener('fetch', (event) => {
   // Never cache APK downloads in SW cache
   if (url.pathname.endsWith('.apk')) return;
 
-  // Same-origin app shell & assets: cache-first with background refresh
+  // Same-origin requests
   if (url.origin === self.location.origin) {
+    const isCodeAsset =
+      req.mode === 'navigate' ||
+      url.pathname.endsWith('/') ||
+      url.pathname.endsWith('.html') ||
+      url.pathname.endsWith('.js') ||
+      url.pathname.endsWith('.css') ||
+      url.pathname.endsWith('.webmanifest');
+
+    if (isCodeAsset) {
+      // Network-First: always get latest version when online; instant offline fallback
+      event.respondWith(
+        fetch(req, { cache: 'no-cache' })
+          .then((resp) => {
+            if (resp && resp.status === 200) {
+              const copy = resp.clone();
+              caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+            }
+            return resp;
+          })
+          .catch(() =>
+            caches.match(req).then((cached) => cached || caches.match('./index.html'))
+          )
+      );
+      return;
+    }
+
+    // Images & icons: Cache-First with background refresh
     event.respondWith(
       caches.match(req).then((cached) => {
         const networkFetch = fetch(req)
@@ -55,7 +84,7 @@ self.addEventListener('fetch', (event) => {
             }
             return resp;
           })
-          .catch(() => cached || caches.match('./index.html'));
+          .catch(() => cached);
 
         return cached || networkFetch;
       })

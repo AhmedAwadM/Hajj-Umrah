@@ -547,6 +547,7 @@ body.font-xl { --fs-scale: 1.3; }
 .pillar-card ol {
   margin: 0;
   padding-right: 20px;
+  list-style-type: decimal;
   font-size: calc(0.88rem * var(--fs-scale));
   color: var(--text-secondary);
 }
@@ -1210,6 +1211,7 @@ body.mode-female .only-female {
 .numbered-list {
   margin: 10px 0 0;
   padding-right: 20px;
+  list-style-type: decimal;
 }
 
 .numbered-list li {
