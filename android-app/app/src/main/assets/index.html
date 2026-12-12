@@ -176,7 +176,7 @@
           <div class="ritual-head-info">
             <div class="ritual-tags">
               <span class="tag tag-sunnah">سنن الاستعداد</span>
-              <span class="tag tag-counter">عداد الركعتين</span>
+              <span class="tag tag-counter">قائمة تحقق</span>
             </div>
             <h2 class="ritual-title">الاستعداد قبل الإحرام (في الفندق أو قبل الميقات)</h2>
             <p class="ritual-subtitle">التنظف، التطيب، ملابس الإحرام، وصلاة ركعتين</p>
@@ -213,21 +213,14 @@
                 ترتدي المرأة ملابسها العادية الساترة لجميع بدنها بأي لون تشاء دون تبرج بزينة، وتخلع النقاب والقفازين. وإذا مرّت بموضع فيه رجال أجانب، فإنها تسدل طرحتها من فوق رأسها على وجهها دون شدٍّ كالنقاب.
               </div>
             </label>
-          </div>
 
-          <!-- Counter: صلاة الإحرام (0/2) -->
-          <div class="counter-widget sub-counter" id="widget-ihramPrayer">
-            <div class="counter-top">
-              <div class="counter-name">🕌 صلاة الإحرام (أو فريضة / ضحى / سنة وضوء)</div>
-              <div class="counter-fraction"><span data-sync="ihramPrayer">٠</span> / ٢</div>
-            </div>
-            <p class="dhikr-note" style="margin:0 0 8px;">إذا وافق وقت ارتداء ملابس الإحرام وقت صلاة فريضة صلاها، وإلا يُسن أن يصلي الرجل والمرأة ركعتين ينوي بهما ما يناسب الحال كصلاة الضحى أو سنة الوضوء.</p>
-            <div class="lap-dots cols-2" data-dots="ihramPrayer" data-max="2"></div>
-            <div class="counter-controls">
-              <button type="button" class="counter-tap-btn" data-inc="ihramPrayer">+ إتمام ركعة</button>
-              <button type="button" class="counter-sec-btn" data-dec="ihramPrayer">−</button>
-              <button type="button" class="counter-sec-btn" data-reset="ihramPrayer" title="تصفير">↺</button>
-            </div>
+            <label class="check-item">
+              <input type="checkbox" data-check="prep_ihram_prayer">
+              <div class="check-content">
+                <strong>٤. صلاة الإحرام (فريضة أو ركعتان)</strong>
+                إذا وافق وقت ارتداء ملابس الإحرام وقت صلاة فريضة صلاها، وإلا يُسن أن يصلي الرجل والمرأة ركعتين ينوي بهما ما يناسب الحال كصلاة الضحى أو سنة الوضوء.
+              </div>
+            </label>
           </div>
 
           <div class="callout tip">
@@ -599,7 +592,7 @@
           <div class="ritual-head-info">
             <div class="ritual-tags">
               <span class="tag tag-sunnah">سنة عند الجمهور (واجبة عند المالكية)</span>
-              <span class="tag tag-counter">الركعات: <span data-sync="tawafPrayer">٠</span> / ٢</span>
+              <span class="tag tag-counter">ركعتان</span>
             </div>
             <h2 class="ritual-title">صلاة ركعتي الطواف</h2>
             <p class="ritual-subtitle">تغطية الكتفين، والتوجه إلى خلف مقام إبراهيم</p>
@@ -622,18 +615,14 @@
             ليصلي ركعتين إن تيسر دون مزاحمة، وإلا تراجع إلى الخلف أو صلاهما في أي مكان من المسجد الحرام. ويُسن أن يقرأ فيهما بسورتي التوحيد: في الركعة الأولى بعد الفاتحة <strong>سورة الكافرون</strong>، وفي الركعة الثانية <strong>سورة الإخلاص</strong> (أو ما تيسر من القرآن).
           </p>
 
-          <!-- Counter: ركعتي الطواف (0/2) -->
-          <div class="counter-widget sub-counter" id="widget-tawafPrayer">
-            <div class="counter-top">
-              <div class="counter-name">🕌 عداد ركعتي الطواف</div>
-              <div class="counter-fraction"><span data-sync="tawafPrayer">٠</span> / ٢</div>
-            </div>
-            <div class="lap-dots cols-2" data-dots="tawafPrayer" data-max="2"></div>
-            <div class="counter-controls">
-              <button type="button" class="counter-tap-btn" data-inc="tawafPrayer">+ إتمام ركعة</button>
-              <button type="button" class="counter-sec-btn" data-dec="tawafPrayer">−</button>
-              <button type="button" class="counter-sec-btn" data-reset="tawafPrayer" title="تصفير">↺</button>
-            </div>
+          <div class="checklist">
+            <label class="check-item">
+              <input type="checkbox" data-check="tawaf_two_rakahs">
+              <div class="check-content">
+                <strong>🕌 أتممت صلاة ركعتي الطواف</strong>
+                الركعة الأولى بعد الفاتحة: سورة الكافرون — الركعة الثانية بعد الفاتحة: سورة الإخلاص (أو ما تيسر من القرآن).
+              </div>
+            </label>
           </div>
 
           <details class="sub-accordion">
@@ -916,7 +905,7 @@
         <div class="counter-widget" id="hub-tawaf">
           <div class="counter-top">
             <div class="counter-name">🕋 أشواط الطواف</div>
-            <div class="counter-fraction"><span data-sync="tawaf">0</span> / 7</div>
+            <div class="counter-fraction"><span data-sync="tawaf">٠</span> / ٧</div>
           </div>
           <div class="lap-dots" data-dots="tawaf" data-max="7"></div>
           <div class="dhikr-note" id="hubTawafHint" style="margin:0 0 10px;font-weight:700;"></div>
@@ -931,7 +920,7 @@
         <div class="counter-widget" id="hub-sai">
           <div class="counter-top">
             <div class="counter-name">⛰️ أشواط السعي</div>
-            <div class="counter-fraction"><span data-sync="sai">0</span> / 7</div>
+            <div class="counter-fraction"><span data-sync="sai">٠</span> / ٧</div>
           </div>
           <div class="lap-dots" data-dots="sai" data-max="7"></div>
           <div class="dhikr-note" id="hubSaiHint" style="margin:0 0 10px;font-weight:700;"></div>
@@ -946,7 +935,7 @@
         <div class="counter-widget sub-counter" id="hub-safaMarwa">
           <div class="counter-top">
             <div class="counter-name">🤲 ذكر ودعاء الصفا والمروة</div>
-            <div class="counter-fraction"><span data-sync="safaMarwa">0</span> / 3</div>
+            <div class="counter-fraction"><span data-sync="safaMarwa">٠</span> / ٣</div>
           </div>
           <div class="lap-dots cols-3" data-dots="safaMarwa" data-max="3"></div>
           <div class="counter-controls">
@@ -960,7 +949,7 @@
         <div class="counter-widget sub-counter" id="hub-talbiyah">
           <div class="counter-top">
             <div class="counter-name">📣 عداد التلبية</div>
-            <div class="counter-fraction" data-sync="talbiyah">0</div>
+            <div class="counter-fraction" data-sync="talbiyah">٠</div>
           </div>
           <div class="counter-controls">
             <button type="button" class="counter-tap-btn" data-inc="talbiyah">+ لبيك اللهم لبيك</button>
@@ -973,36 +962,13 @@
         <div class="counter-widget sub-counter" id="hub-zamzam">
           <div class="counter-top">
             <div class="counter-name">💧 الشرب من ماء زمزم</div>
-            <div class="counter-fraction"><span data-sync="zamzam">0</span> / 3</div>
+            <div class="counter-fraction"><span data-sync="zamzam">٠</span> / ٣</div>
           </div>
           <div class="lap-dots cols-3" data-dots="zamzam" data-max="3"></div>
           <div class="counter-controls">
             <button type="button" class="counter-tap-btn" data-inc="zamzam">+ نفس (بسم الله)</button>
             <button type="button" class="counter-sec-btn" data-dec="zamzam">−</button>
             <button type="button" class="counter-sec-btn" data-reset="zamzam">↺</button>
-          </div>
-        </div>
-
-        <!-- Hub Prayers -->
-        <div class="counter-widget sub-counter">
-          <div class="counter-top">
-            <div class="counter-name">🕌 ركعتا الإحرام / الطواف</div>
-          </div>
-          <div style="display:grid;gap:10px;">
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-              <strong>ركعتا الإحرام: <span data-sync="ihramPrayer">٠</span> / ٢</strong>
-              <div style="display:flex;gap:6px;">
-                <button type="button" class="btn btn-primary" style="padding:7px 14px;" data-inc="ihramPrayer">+1</button>
-                <button type="button" class="btn btn-outline" style="padding:7px 10px;" data-reset="ihramPrayer">↺</button>
-              </div>
-            </div>
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:8px;border-top:1px solid var(--border);">
-              <strong>ركعتا الطواف: <span data-sync="tawafPrayer">٠</span> / ٢</strong>
-              <div style="display:flex;gap:6px;">
-                <button type="button" class="btn btn-primary" style="padding:7px 14px;" data-inc="tawafPrayer">+1</button>
-                <button type="button" class="btn btn-outline" style="padding:7px 10px;" data-reset="tawafPrayer">↺</button>
-              </div>
-            </div>
           </div>
         </div>
       </div>
@@ -1362,7 +1328,7 @@
         <div class="mini-counter-row">
           <span class="mini-counter-label">☀️ صلاة الضحى: <span data-sync="duhaPrayer">٠</span> ركعة</span>
           <div class="mini-counter-btns">
-            <button type="button" class="btn btn-primary" style="padding:6px 12px;font-size:0.82rem;" data-inc="duhaPrayer">+٢ ركعة</button>
+            <button type="button" class="btn btn-primary" style="padding:6px 12px;font-size:0.82rem;" data-inc="duhaPrayer">+٢ (تسليمة)</button>
             <button type="button" class="btn btn-outline" style="padding:6px 10px;font-size:0.82rem;" data-reset="duhaPrayer">↺</button>
           </div>
         </div>
@@ -1447,6 +1413,10 @@
         </p>
         <div class="checklist" style="margin-bottom:6px;">
           <label class="check-item">
+            <input type="checkbox" data-daily-check="maghrib_before_sunnah">
+            <div class="check-content"><strong>صلاة سنة قبل المغرب (ركعتان)</strong></div>
+          </label>
+          <label class="check-item">
             <input type="checkbox" data-daily-check="maghrib_isha_fard">
             <div class="check-content"><strong>صلاة الفريضتين (المغرب والعشاء)</strong></div>
           </label>
@@ -1461,17 +1431,9 @@
         </div>
 
         <div class="mini-counter-row">
-          <span class="mini-counter-label">🕌 سنة قبل المغرب: <span data-sync="maghribBefore">٠</span> / ٢</span>
-          <div class="mini-counter-btns">
-            <button type="button" class="btn btn-primary" style="padding:6px 12px;font-size:0.82rem;" data-inc="maghribBefore">+١</button>
-            <button type="button" class="btn btn-outline" style="padding:6px 10px;font-size:0.82rem;" data-reset="maghribBefore">↺</button>
-          </div>
-        </div>
-
-        <div class="mini-counter-row">
           <span class="mini-counter-label">✨ صلاة الأوابين (بعد المغرب): <span data-sync="awwabin">٠</span> / ٦</span>
           <div class="mini-counter-btns">
-            <button type="button" class="btn btn-primary" style="padding:6px 12px;font-size:0.82rem;" data-inc="awwabin">+٢ ركعة</button>
+            <button type="button" class="btn btn-primary" style="padding:6px 12px;font-size:0.82rem;" data-inc="awwabin">+٢ (تسليمة)</button>
             <button type="button" class="btn btn-outline" style="padding:6px 10px;font-size:0.82rem;" data-reset="awwabin">↺</button>
           </div>
         </div>
@@ -1479,7 +1441,7 @@
         <div class="mini-counter-row">
           <span class="mini-counter-label">🌙 ركعات القيام حتى الفجر: <span data-sync="qiyamPrayer">٠</span> ركعة</span>
           <div class="mini-counter-btns">
-            <button type="button" class="btn btn-primary" style="padding:6px 12px;font-size:0.82rem;" data-inc="qiyamPrayer">+٢ ركعة</button>
+            <button type="button" class="btn btn-primary" style="padding:6px 12px;font-size:0.82rem;" data-inc="qiyamPrayer">+٢ (تسليمة)</button>
             <button type="button" class="btn btn-outline" style="padding:6px 10px;font-size:0.82rem;" data-reset="qiyamPrayer">↺</button>
           </div>
         </div>

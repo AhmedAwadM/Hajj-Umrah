@@ -20,17 +20,14 @@
   ];
 
   const COUNTER_CONFIG = {
-    ihramPrayer: { max: 2, step: 1, label: 'ركعتا الإحرام' },
     talbiyah: { max: 0, step: 1, label: 'التلبية' },
     tawaf: { max: 7, step: 1, label: 'أشواط الطواف' },
     tawafDhikr: { max: 0, step: 1, label: 'الذكر في الطواف' },
-    tawafPrayer: { max: 2, step: 1, label: 'ركعتا الطواف' },
     zamzam: { max: 3, step: 1, label: 'شرب ماء زمزم' },
     sai: { max: 7, step: 1, label: 'أشواط السعي' },
     safaMarwa: { max: 3, step: 1, label: 'ذكر الصفا والمروة' },
     dailyDhikr: { max: 0, step: 1, label: 'الذكر اليومي' },
     duhaPrayer: { max: 0, step: 2, label: 'صلاة الضحى' },
-    maghribBefore: { max: 2, step: 1, label: 'سنة قبل المغرب' },
     awwabin: { max: 6, step: 2, label: 'صلاة الأوابين' },
     qiyamPrayer: { max: 0, step: 2, label: 'ركعات القيام' }
   };
@@ -113,17 +110,14 @@
     completedSteps: {},
     checks: {},
     counters: {
-      ihramPrayer: 0,
       talbiyah: 0,
       tawaf: 0,
       tawafDhikr: 0,
-      tawafPrayer: 0,
       zamzam: 0,
       sai: 0,
       safaMarwa: 0,
       dailyDhikr: 0,
       duhaPrayer: 0,
-      maghribBefore: 0,
       awwabin: 0,
       qiyamPrayer: 0
     },
@@ -373,12 +367,14 @@
 
   // ---------------- Tabs & Navigation ----------------
   function switchTab(tabName) {
-    state.activeTab = tabName;
+    const validTabs = ['rituals', 'schedule', 'counters', 'duas', 'virtues', 'hajj'];
+    const targetTab = validTabs.includes(tabName) ? tabName : 'rituals';
+    state.activeTab = targetTab;
     document.querySelectorAll('.tab-panel').forEach((panel) => {
-      panel.classList.toggle('active', panel.id === 'tab-' + tabName);
+      panel.classList.toggle('active', panel.id === 'tab-' + targetTab);
     });
     document.querySelectorAll('.nav-item').forEach((btn) => {
-      btn.classList.toggle('active', btn.dataset.tab === tabName);
+      btn.classList.toggle('active', btn.dataset.tab === targetTab);
     });
     window.scrollTo({ top: 0, behavior: 'smooth' });
     saveState();
@@ -410,7 +406,7 @@
     });
 
     // Update smart active counter based on step
-    const stepToCounter = { 1: 'ihramPrayer', 3: 'talbiyah', 6: 'tawaf', 7: 'tawafPrayer', 8: 'zamzam', 9: 'sai' };
+    const stepToCounter = { 3: 'talbiyah', 6: 'tawaf', 8: 'zamzam', 9: 'sai' };
     if (stepToCounter[stepId]) {
       state.lastActiveCounter = stepToCounter[stepId];
     }
@@ -443,8 +439,21 @@
     state.completedSteps[stepId] = nextVal;
     triggerVibrate(nextVal ? 'step' : 'tap');
 
+    // Keep Step 7 two-rakah checkbox in sync with step completion button
+    if (stepId === 7) {
+      state.checks.tawaf_two_rakahs = nextVal;
+      const cb = document.querySelector('input[data-check="tawaf_two_rakahs"]');
+      if (cb) {
+        cb.checked = nextVal;
+        const item = cb.closest('.check-item');
+        if (item) item.classList.toggle('checked', nextVal);
+      }
+    }
+
     if (nextVal && stepId === 2) {
       showToast('تم تفعيل حالة الإحرام — انتبه لمحظورات الإحرام الـ ٩');
+    } else if (nextVal && stepId === 7) {
+      showToast('🕌 تقبّل الله ركعتي الطواف!');
     } else if (nextVal && stepId === 10) {
       triggerVibrate('complete');
       showToast('🕋 تقبّل الله عمرتك وغفر ذنبك!');
@@ -552,6 +561,14 @@
       state.counters.safaMarwa = 0;
     }
 
+    // Undo step auto-completion if user decrements Tawaf/Sa'i back below 7
+    if (key === 'tawaf' && val < 7 && oldVal === 7) {
+      state.completedSteps[6] = false;
+    }
+    if (key === 'sai' && val < 7 && oldVal === 7) {
+      state.completedSteps[9] = false;
+    }
+
     // Celebrations & auto step completion
     if (cfg.max > 0 && val === cfg.max) {
       triggerVibrate('complete');
@@ -561,17 +578,10 @@
       } else if (key === 'sai') {
         state.completedSteps[9] = true;
         showToast('⛰️ تقبّل الله! أتممت ٧ أشواط سعي عند المروة — توجه للتحلل');
-      } else if (key === 'tawafPrayer') {
-        state.completedSteps[7] = true;
-        showToast('🕌 تقبّل الله ركعتي الطواف!');
-      } else if (key === 'ihramPrayer') {
-        showToast('🕌 تقبّل الله ركعتي الإحرام!');
       } else if (key === 'zamzam') {
         showToast('💧 هنيئاً مريئاً! لا تنسَ دعاء زمزم والسنة المنسية');
       } else if (key === 'safaMarwa') {
         showToast('🤲 أتممت ٣ مرات من الذكر والدعاء — توكل على الله في الشوط');
-      } else if (key === 'maghribBefore') {
-        showToast('🕌 تقبّل الله ركعتي سنة قبل المغرب!');
       } else if (key === 'awwabin') {
         showToast('✨ تقبّل الله صلاة الأوابين (٦ ركعات)!');
       }
@@ -1146,7 +1156,6 @@
     state.quran.todayQuarters = 0;
     state.counters.dailyDhikr = 0;
     state.counters.duhaPrayer = 0;
-    state.counters.maghribBefore = 0;
     state.counters.awwabin = 0;
     state.counters.qiyamPrayer = 0;
 
@@ -1174,6 +1183,11 @@
       cb.addEventListener('change', () => {
         state.checks[key] = cb.checked;
         if (item) item.classList.toggle('checked', cb.checked);
+        if (key === 'tawaf_two_rakahs') {
+          state.completedSteps[7] = cb.checked;
+          renderStepStates();
+          if (cb.checked) showToast('🕌 تقبّل الله ركعتي الطواف!');
+        }
         triggerVibrate('tap');
         saveState();
       });
@@ -1229,7 +1243,7 @@
     state.completedSteps = {};
     state.checks = {};
     state.activeStep = 1;
-    const umrahCounters = ['ihramPrayer', 'talbiyah', 'tawaf', 'tawafDhikr', 'tawafPrayer', 'zamzam', 'sai', 'safaMarwa'];
+    const umrahCounters = ['talbiyah', 'tawaf', 'tawafDhikr', 'zamzam', 'sai', 'safaMarwa'];
     umrahCounters.forEach((k) => {
       state.counters[k] = 0;
     });
@@ -1497,6 +1511,11 @@
       btn.addEventListener('click', () => addPersonalItem('wishes', btn.dataset.quickWish));
     });
 
+    // Escape key closes any open modal/lightbox
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeAnyOpenModal();
+    });
+
     // Custom resources
     document.getElementById('btnAddResource')?.addEventListener('click', () => {
       const titleEl = document.getElementById('resTitleInput');
@@ -1507,7 +1526,19 @@
         showToast('أدخل العنوان والرابط معاً');
         return;
       }
+      if (/^(javascript|data|vbscript):/i.test(url)) {
+        showToast('الرجاء إدخال رابط ويب صحيح يبدأ بـ https://');
+        return;
+      }
       if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
+      try {
+        const parsed = new URL(url);
+        if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') throw new Error('invalid');
+        url = parsed.href;
+      } catch (err) {
+        showToast('صيغة الرابط غير صحيحة');
+        return;
+      }
       state.customResources.push({ id: Date.now(), title, url });
       titleEl.value = '';
       urlEl.value = '';
@@ -1674,7 +1705,7 @@
     handleVolumeKey: function (delta) {
       let targetKey = state.lastActiveCounter || 'tawaf';
       if (state.activeTab === 'rituals') {
-        const map = { 1: 'ihramPrayer', 3: 'talbiyah', 6: 'tawaf', 7: 'tawafPrayer', 8: 'zamzam', 9: 'sai' };
+        const map = { 3: 'talbiyah', 6: 'tawaf', 8: 'zamzam', 9: 'sai' };
         if (map[state.activeStep]) targetKey = map[state.activeStep];
       } else if (state.activeTab === 'schedule') {
         targetKey = state.lastActiveCounter === 'quran' ? 'quran' : 'dailyDhikr';
@@ -1696,6 +1727,10 @@
         }
         showToast(`المسبحة: ${toArabicDigits(state.tasbih.count)}`);
         return;
+      }
+
+      if (!COUNTER_CONFIG[targetKey]) {
+        targetKey = 'tawaf';
       }
 
       if (delta > 0) incrementCounter(targetKey);
