@@ -2149,7 +2149,7 @@
       navigator.serviceWorker
         .register('./sw.js', { updateViaCache: 'none' })
         .then((reg) => {
-          try { reg.update(); } catch (e) {}
+          try { Promise.resolve(reg.update()).catch(() => {}); } catch (e) {}
           reg.addEventListener('updatefound', () => {
             const newWorker = reg.installing;
             if (!newWorker) return;
