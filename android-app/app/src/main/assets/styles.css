@@ -1065,7 +1065,8 @@ body.font-xl { --fs-scale: 1.3; }
 }
 
 .check-item input[type="checkbox"],
-.personal-item input[type="checkbox"] {
+.personal-item input[type="checkbox"],
+.custom-deed-item input[type="checkbox"] {
   appearance: none;
   width: 24px;
   height: 24px;
@@ -1080,13 +1081,15 @@ body.font-xl { --fs-scale: 1.3; }
 }
 
 .check-item input[type="checkbox"]:checked,
-.personal-item input[type="checkbox"]:checked {
+.personal-item input[type="checkbox"]:checked,
+.custom-deed-item input[type="checkbox"]:checked {
   background: var(--green-marker);
   border-color: var(--green-marker);
 }
 
 .check-item input[type="checkbox"]:checked::after,
-.personal-item input[type="checkbox"]:checked::after {
+.personal-item input[type="checkbox"]:checked::after,
+.custom-deed-item input[type="checkbox"]:checked::after {
   content: "✓";
   position: absolute;
   inset: 0;
@@ -2163,44 +2166,257 @@ body.mode-female .only-female {
 
 .spiritual-reminder-card {
   position: relative;
-  background: linear-gradient(135deg, var(--gold-soft) 0%, var(--surface) 75%);
-  border: 1.5px solid rgba(182, 137, 43, 0.45);
-  border-right: 5px solid var(--gold);
+  overflow: hidden;
+  background: var(--surface);
+  border: 2px solid rgba(182, 137, 43, 0.55);
   border-radius: var(--radius-lg);
-  padding: 16px 17px;
   margin-bottom: 16px;
+  box-shadow: 0 10px 28px rgba(14, 90, 69, 0.12), 0 0 0 3px rgba(223, 186, 99, 0.14);
+}
+
+.spiritual-reminder-head {
+  background: linear-gradient(135deg, #083B2C 0%, #0E5A45 62%, #966D1D 100%);
+  color: #FFF8E7;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: 1.5px solid rgba(223, 186, 99, 0.55);
+}
+
+[data-theme="dark"] .spiritual-reminder-head {
+  background: linear-gradient(135deg, #092119 0%, #113C2F 62%, #6E5014 100%);
+}
+
+.spiritual-reminder-head h3 {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 900;
+  color: #FFF8E7;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.spiritual-reminder-body {
+  padding: 14px 15px 15px;
+  background: linear-gradient(180deg, var(--gold-soft) 0%, var(--surface) 45%);
+}
+
+.tips-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tips-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid rgba(182, 137, 43, 0.28);
   box-shadow: var(--shadow-sm);
 }
 
-.spiritual-reminder-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 3px 11px;
-  border-radius: 999px;
-  background: var(--gold);
-  color: #FFFFFF;
-  font-size: 0.76rem;
-  font-weight: 800;
-  margin-bottom: 9px;
+.tips-item.tips-closing {
+  background: linear-gradient(135deg, var(--emerald-soft) 0%, var(--gold-soft) 100%);
+  border-color: rgba(14, 90, 69, 0.35);
 }
 
-.spiritual-reminder-text {
+.tips-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #966D1D 0%, #C79936 100%);
+  color: #FFFFFF;
+  display: grid;
+  place-items: center;
+  font-size: 0.85rem;
+  font-weight: 900;
+  flex-shrink: 0;
+  margin-top: 2px;
+  box-shadow: 0 2px 6px rgba(182, 137, 43, 0.3);
+}
+
+.tips-item.tips-closing .tips-num {
+  background: var(--emerald);
+}
+
+.tips-text {
   margin: 0;
-  font-family: var(--font-quran);
-  font-size: calc(1.16rem * var(--fs-scale));
-  line-height: 1.95;
+  font-size: calc(0.95rem * var(--fs-scale));
+  line-height: 1.75;
   color: var(--text);
   font-weight: 700;
 }
 
-.spiritual-reminder-dua {
-  margin: 10px 0 0;
-  padding-top: 9px;
-  border-top: 1px dashed rgba(182, 137, 43, 0.4);
-  font-size: calc(0.9rem * var(--fs-scale));
-  font-weight: 800;
+.tips-item.tips-closing .tips-text {
   color: var(--emerald);
+  font-weight: 800;
+}
+
+/* ---------------- Daily Essentials, Rawatib, Sadaqah & Custom Deeds ---------------- */
+.daily-feature-card {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 15px 16px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow-sm);
+}
+
+.daily-feature-card.essentials-card {
+  border-color: rgba(14, 90, 69, 0.38);
+  border-right: 5px solid var(--emerald);
+  background: linear-gradient(180deg, var(--emerald-soft) 0%, var(--surface) 28%);
+}
+
+.daily-feature-card.sadaqah-card {
+  border-color: rgba(182, 137, 43, 0.45);
+  border-right: 5px solid var(--gold);
+  background: linear-gradient(180deg, var(--gold-soft) 0%, var(--surface) 38%);
+}
+
+.daily-feature-card.rawatib-card {
+  border-color: rgba(14, 90, 69, 0.32);
+  border-right: 5px solid var(--emerald-mid);
+}
+
+.daily-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.daily-card-head h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 900;
+  color: var(--emerald);
+}
+
+.daily-feature-card.sadaqah-card .daily-card-head h3 {
+  color: var(--gold);
+}
+
+.jamaah-pills {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 5px;
+  margin-top: 8px;
+}
+
+.jamaah-pill {
+  appearance: none;
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text-secondary);
+  border-radius: 10px;
+  padding: 6px 4px;
+  font-family: var(--font-ui);
+  font-size: 0.74rem;
+  font-weight: 800;
+  cursor: pointer;
+  touch-action: manipulation;
+  text-align: center;
+  transition: all 0.15s ease;
+}
+
+.jamaah-pill.done {
+  background: var(--green-marker);
+  border-color: var(--green-marker);
+  color: #FFFFFF;
+}
+
+.custom-deed-form {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  border-radius: var(--radius-md);
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  margin-bottom: 12px;
+}
+
+.custom-deed-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.custom-deed-row input {
+  flex: 1;
+  min-width: 140px;
+  padding: 9px 12px;
+  border-radius: 11px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+}
+
+.custom-deed-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 11px 13px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border);
+  background: var(--surface-soft);
+}
+
+.custom-deed-item.done {
+  background: var(--green-marker-soft);
+  border-color: var(--green-marker-border);
+}
+
+.custom-deed-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.custom-deed-item.done .custom-deed-name {
+  text-decoration: line-through;
+  opacity: 0.82;
+}
+
+.custom-deed-name {
+  flex: 1;
+  font-size: calc(0.93rem * var(--fs-scale));
+  font-weight: 800;
+  color: var(--text);
+}
+
+.custom-deed-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 7px;
+  border-top: 1px dashed var(--border);
+}
+
+.custom-deed-badge {
+  font-size: 0.85rem;
+  font-weight: 900;
+  color: var(--emerald);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 3px 10px;
+  direction: ltr;
+  unicode-bidi: isolate;
 }
 
 .home-tiles-grid {

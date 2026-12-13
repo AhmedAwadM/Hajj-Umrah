@@ -27,8 +27,8 @@
     sai: { max: 7, step: 1, label: 'أشواط السعي' },
     safaMarwa: { max: 3, step: 1, label: 'ذكر الصفا والمروة' },
     dailyDhikr: { max: 0, step: 1, label: 'الذكر اليومي' },
-    duhaPrayer: { max: 0, step: 2, label: 'صلاة الضحى' },
-    awwabin: { max: 6, step: 2, label: 'صلاة الأوابين' },
+    dailySalawat: { max: 0, step: 1, label: 'الصلاة على النبي ﷺ' },
+    duhaPrayer: { max: 8, step: 2, label: 'صلاة الضحى' },
     qiyamPrayer: { max: 0, step: 2, label: 'ركعات القيام' }
   };
 
@@ -117,12 +117,27 @@
       sai: 0,
       safaMarwa: 0,
       dailyDhikr: 0,
+      dailySalawat: 0,
       duhaPrayer: 0,
-      awwabin: 0,
       qiyamPrayer: 0
     },
     dailyBlocksDone: {},
     dailyChecks: {},
+    jamaahPrayers: {
+      fajr: false,
+      dhuhr: false,
+      asr: false,
+      maghrib: false,
+      isha: false
+    },
+    rawatib: {
+      fajr_before: false,
+      dhuhr_before: false,
+      dhuhr_after: false,
+      maghrib_after: false,
+      isha_after: false
+    },
+    customDeeds: [],
     quran: {
       todayQuarters: 0,
       khatmahQuarters: 0,
@@ -596,6 +611,10 @@
     }
 
     // Celebrations & auto step completion
+    if (key === 'dailySalawat' && val > 0 && !state.dailyChecks.core_salawat) {
+      setDailyCheckSynced('core_salawat', true);
+    }
+
     if (cfg.max > 0 && val === cfg.max) {
       triggerVibrate('complete');
       if (key === 'tawaf') {
@@ -608,8 +627,8 @@
         showToast('💧 هنيئاً مريئاً! لا تنسَ دعاء زمزم والسنة المنسية');
       } else if (key === 'safaMarwa') {
         showToast('🤲 أتممت 3 مرات من الذكر والدعاء — توكل على الله في الشوط');
-      } else if (key === 'awwabin') {
-        showToast('✨ تقبّل الله صلاة الأوابين (6 ركعات)!');
+      } else if (key === 'duhaPrayer') {
+        showToast('☀️ ما شاء الله! أتممت 8 ركعات من صلاة الضحى!');
       }
     } else {
       triggerVibrate('tap');
@@ -1062,6 +1081,10 @@
     state.quran.khatmahQuarters = nextKhatmah;
     state.lastActiveCounter = 'quran';
 
+    if (nextToday > 0 && !state.dailyChecks.core_quran_page) {
+      setDailyCheckSynced('core_quran_page', true);
+    }
+
     const goal = state.quran.dailyGoal || 0;
     if (delta > 0 && oldKhatmah < 240 && nextKhatmah >= 240) {
       triggerVibrate('complete');
@@ -1136,6 +1159,222 @@
     renderHomeBadges();
   }
 
+  function setDailyCheckSynced(key, checked) {
+    state.dailyChecks[key] = !!checked;
+    const cb = document.querySelector(`input[data-daily-check="${key}"]`);
+    if (cb) {
+      cb.checked = !!checked;
+      const item = cb.closest('.check-item');
+      if (item) item.classList.toggle('checked', !!checked);
+    }
+    renderDailyExtras();
+  }
+
+  function renderDailyExtras() {
+    // 1. Jamaah 5 prayers
+    const jKeys = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'];
+    let jCount = 0;
+    jKeys.forEach((k) => {
+      const done = !!(state.jamaahPrayers && state.jamaahPrayers[k]);
+      if (done) jCount++;
+      const btn = document.querySelector(`[data-jamaah="${k}"]`);
+      if (btn) btn.classList.toggle('done', done);
+    });
+    const jBadge = document.getElementById('jamaahCountBadge');
+    if (jBadge) jBadge.textContent = `${jCount} / 5`;
+    const jWrap = document.getElementById('jamaahWrap');
+    if (jWrap) jWrap.classList.toggle('checked', jCount === 5);
+
+    // 2. Essentials 3 core goals
+    let essDone = 0;
+    if (jCount === 5) essDone++;
+    if (state.dailyChecks.core_salawat) essDone++;
+    if (state.dailyChecks.core_quran_page) essDone++;
+    const essBadge = document.getElementById('essentialsProgressBadge');
+    if (essBadge) essBadge.textContent = `${essDone} / 3`;
+
+    // 3. Sadaqah Makkah & Madinah
+    let sadDone = 0;
+    if (state.dailyChecks.sadaqah_makkah) sadDone++;
+    if (state.dailyChecks.sadaqah_madinah) sadDone++;
+    const sadBadge = document.getElementById('sadaqahBadge');
+    if (sadBadge) sadBadge.textContent = `${sadDone} / 2`;
+
+    // 4. 12 Rawatib rak'ahs
+    const rawatibMap = {
+      fajr_before: 2,
+      dhuhr_before: 4,
+      dhuhr_after: 2,
+      maghrib_after: 2,
+      isha_after: 2
+    };
+    let rawatibRakahs = 0;
+    Object.keys(rawatibMap).forEach((k) => {
+      const done = !!(state.rawatib && state.rawatib[k]);
+      if (done) rawatibRakahs += rawatibMap[k];
+      const cb = document.querySelector(`input[data-rawatib="${k}"]`);
+      if (cb) {
+        cb.checked = done;
+        const item = cb.closest('.check-item');
+        if (item) item.classList.toggle('checked', done);
+      }
+    });
+    const rawBadge = document.getElementById('rawatibCountBadge');
+    if (rawBadge) rawBadge.textContent = `${rawatibRakahs} / 12`;
+  }
+
+  function renderCustomDeeds() {
+    const list = state.customDeeds || [];
+    const container = document.getElementById('customDeedsList');
+    const stats = document.getElementById('customDeedsStats');
+    if (!container) return;
+
+    const doneCount = list.filter((d) => d.done).length;
+    if (stats) stats.textContent = `${doneCount} / ${list.length}`;
+
+    if (list.length === 0) {
+      container.innerHTML = '<p style="margin:6px 0 0;font-size:0.84rem;color:var(--text-muted);text-align:center;">لم تُضف طاعات خاصة بعد — أضف أي طاعة بالاسم أو اختر من القوالب السريعة أعلاه.</p>';
+      return;
+    }
+
+    container.innerHTML = '';
+    list.forEach((deed) => {
+      const card = document.createElement('div');
+      card.className = 'custom-deed-item' + (deed.done ? ' done' : '');
+
+      const top = document.createElement('div');
+      top.className = 'custom-deed-top';
+
+      const cb = document.createElement('input');
+      cb.type = 'checkbox';
+      cb.checked = !!deed.done;
+      cb.addEventListener('change', () => {
+        deed.done = cb.checked;
+        triggerVibrate(deed.done ? 'step' : 'tap');
+        renderCustomDeeds();
+        saveState();
+      });
+
+      const nameEl = document.createElement('span');
+      nameEl.className = 'custom-deed-name';
+      nameEl.textContent = deed.name;
+
+      const delBtn = document.createElement('button');
+      delBtn.type = 'button';
+      delBtn.className = 'del-btn';
+      delBtn.textContent = '✕';
+      delBtn.title = 'حذف الطاعة';
+      delBtn.addEventListener('click', () => {
+        state.customDeeds = state.customDeeds.filter((x) => x.id !== deed.id);
+        renderCustomDeeds();
+        saveState();
+      });
+
+      top.appendChild(cb);
+      top.appendChild(nameEl);
+      top.appendChild(delBtn);
+      card.appendChild(top);
+
+      if (deed.type === 'counter') {
+        const ctrl = document.createElement('div');
+        ctrl.className = 'custom-deed-controls';
+
+        const badge = document.createElement('span');
+        badge.className = 'custom-deed-badge';
+        badge.textContent = deed.target > 0 ? `${deed.count} / ${deed.target}` : `${deed.count}`;
+
+        const btns = document.createElement('div');
+        btns.className = 'mini-counter-btns';
+
+        const incBtn = document.createElement('button');
+        incBtn.type = 'button';
+        incBtn.className = 'btn btn-primary';
+        incBtn.style.padding = '5px 12px';
+        incBtn.style.fontSize = '0.82rem';
+        incBtn.textContent = '+1';
+        incBtn.addEventListener('click', () => {
+          deed.count = (deed.count || 0) + 1;
+          if (deed.target > 0 && deed.count === deed.target) {
+            deed.done = true;
+            triggerVibrate('complete');
+            showToast(`✨ تقبّل الله! أتممت "${deed.name}" (${deed.target})`);
+          } else {
+            triggerVibrate('tap');
+          }
+          renderCustomDeeds();
+          saveState();
+        });
+
+        const decBtn = document.createElement('button');
+        decBtn.type = 'button';
+        decBtn.className = 'btn btn-outline';
+        decBtn.style.padding = '5px 10px';
+        decBtn.style.fontSize = '0.82rem';
+        decBtn.textContent = '−';
+        decBtn.addEventListener('click', () => {
+          if ((deed.count || 0) <= 0) return;
+          deed.count -= 1;
+          if (deed.target > 0 && deed.count < deed.target) deed.done = false;
+          triggerVibrate('tap');
+          renderCustomDeeds();
+          saveState();
+        });
+
+        const resetBtn = document.createElement('button');
+        resetBtn.type = 'button';
+        resetBtn.className = 'btn btn-outline';
+        resetBtn.style.padding = '5px 9px';
+        resetBtn.style.fontSize = '0.82rem';
+        resetBtn.textContent = '↺';
+        resetBtn.title = 'تصفير';
+        resetBtn.addEventListener('click', () => {
+          deed.count = 0;
+          deed.done = false;
+          triggerVibrate('tap');
+          renderCustomDeeds();
+          saveState();
+        });
+
+        btns.appendChild(incBtn);
+        btns.appendChild(decBtn);
+        btns.appendChild(resetBtn);
+        ctrl.appendChild(badge);
+        ctrl.appendChild(btns);
+        card.appendChild(ctrl);
+      }
+
+      container.appendChild(card);
+    });
+  }
+
+  function addCustomDeed(rawName, type, rawTarget) {
+    const name = (rawName || '').trim();
+    if (!name) {
+      showToast('اكتب اسم الطاعة أولاً');
+      return false;
+    }
+    const exists = (state.customDeeds || []).some((d) => d.name === name);
+    if (exists) {
+      showToast('هذه الطاعة موجودة بالفعل في جدولك');
+      return false;
+    }
+    const mode = type === 'counter' ? 'counter' : 'check';
+    const parsedTarget = Math.max(0, parseInt(rawTarget, 10) || 0);
+    state.customDeeds.push({
+      id: Date.now() + Math.random(),
+      name,
+      type: mode,
+      target: mode === 'counter' ? parsedTarget : 0,
+      count: 0,
+      done: false
+    });
+    triggerVibrate('step');
+    renderCustomDeeds();
+    saveState();
+    showToast(`✓ أُضيفت طاعة "${name}" إلى جدولك`);
+    return true;
+  }
+
   function initDailyScheduleCheckboxes() {
     document.querySelectorAll('input[data-daily-check]').forEach((cb) => {
       const key = cb.dataset.dailyCheck;
@@ -1148,6 +1387,10 @@
         if (item) item.classList.toggle('checked', cb.checked);
         triggerVibrate('tap');
 
+        // Keep Period 5 Maghrib/Isha sunnah synced with the 12 Rawatib card
+        if (key === 'maghrib_after_sunnah') state.rawatib.maghrib_after = cb.checked;
+        if (key === 'isha_sunnah') state.rawatib.isha_after = cb.checked;
+
         // Auto-mark period complete if all its sub-checkboxes are checked
         const card = cb.closest('[data-schedule-block]');
         if (card) {
@@ -1158,6 +1401,46 @@
             renderDailySchedule();
           }
         }
+        renderDailyExtras();
+        saveState();
+      });
+    });
+
+    // Jamaah 5 prayer pills
+    document.querySelectorAll('[data-jamaah]').forEach((btn) => {
+      const k = btn.dataset.jamaah;
+      btn.addEventListener('click', () => {
+        state.jamaahPrayers[k] = !state.jamaahPrayers[k];
+        const allFive = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'].every((x) => state.jamaahPrayers[x]);
+        if (allFive) {
+          triggerVibrate('complete');
+          showToast('🕌 ما شاء الله! أتممت الصلوات الخمس في جماعة!');
+        } else {
+          triggerVibrate('tap');
+        }
+        renderDailyExtras();
+        saveState();
+      });
+    });
+
+    // 12 Rawatib checkboxes
+    document.querySelectorAll('input[data-rawatib]').forEach((cb) => {
+      const k = cb.dataset.rawatib;
+      cb.addEventListener('change', () => {
+        state.rawatib[k] = cb.checked;
+        if (k === 'maghrib_after') setDailyCheckSynced('maghrib_after_sunnah', cb.checked);
+        if (k === 'isha_after') setDailyCheckSynced('isha_sunnah', cb.checked);
+
+        const allDone = ['fajr_before', 'dhuhr_before', 'dhuhr_after', 'maghrib_after', 'isha_after'].every(
+          (x) => state.rawatib[x]
+        );
+        if (allDone && cb.checked) {
+          triggerVibrate('complete');
+          showToast('🏠 ما شاء الله! أتممت 12 ركعة من السنن الرواتب — بنى الله لك بيتاً في الجنة!');
+        } else {
+          triggerVibrate('tap');
+        }
+        renderDailyExtras();
         saveState();
       });
     });
@@ -1174,16 +1457,24 @@
   }
 
   function resetDailySchedule() {
-    const ok = window.confirm('هل تريد بدء يوم جديد وتصفير جدول اليوم وعداد الذكر وأرباع اليوم؟ (سيُحتفظ بالختمة التراكمية ومناسك العمرة وقائمة الدعوات)');
+    const ok = window.confirm('هل تريد بدء يوم جديد وتصفير جدول اليوم والأهداف والرواتب والعدادات اليومية؟ (سيُحتفظ بالختمة التراكمية وأسماء طاعاتك الخاصة ومناسك العمرة وقائمة الدعوات)');
     if (!ok) return;
 
     state.dailyBlocksDone = {};
     state.dailyChecks = {};
+    state.jamaahPrayers = { fajr: false, dhuhr: false, asr: false, maghrib: false, isha: false };
+    state.rawatib = { fajr_before: false, dhuhr_before: false, dhuhr_after: false, maghrib_after: false, isha_after: false };
     state.quran.todayQuarters = 0;
     state.counters.dailyDhikr = 0;
+    state.counters.dailySalawat = 0;
     state.counters.duhaPrayer = 0;
-    state.counters.awwabin = 0;
     state.counters.qiyamPrayer = 0;
+
+    // Keep user's custom deeds template intact, only reset today's progress
+    (state.customDeeds || []).forEach((d) => {
+      d.count = 0;
+      d.done = false;
+    });
 
     document.querySelectorAll('input[data-daily-check]').forEach((cb) => {
       cb.checked = false;
@@ -1192,6 +1483,8 @@
     });
 
     renderDailySchedule();
+    renderDailyExtras();
+    renderCustomDeeds();
     renderQuranQuarter();
     renderAllCounters();
     saveState();
@@ -1642,7 +1935,7 @@
       try {
         const choice = await deferredInstallPrompt.userChoice;
         if (choice && choice.outcome === 'accepted') {
-          showToast('✅ جاري تثبيت «مناسك العمرة» على جهازك');
+          showToast('✅ جاري تثبيت «رفيق الحج والعمرة» على جهازك');
           document.getElementById('installBanner')?.classList.remove('visible');
         }
       } catch (e) {}
@@ -1722,6 +2015,51 @@
       btn.addEventListener('click', () => {
         const delta = Number(btn.dataset.dailyDhikrAdd);
         setCounter('dailyDhikr', (state.counters.dailyDhikr || 0) + delta);
+      });
+    });
+    document.querySelectorAll('[data-salawat-add]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const delta = Number(btn.dataset.salawatAdd);
+        setCounter('dailySalawat', (state.counters.dailySalawat || 0) + delta);
+      });
+    });
+
+    // Custom Deeds (إضافة طاعة) form
+    let selectedDeedType = 'check';
+    const deedNameInput = document.getElementById('inputDeedName');
+    const deedTargetInput = document.getElementById('inputDeedTarget');
+    const deedTargetWrap = document.getElementById('deedTargetWrap');
+
+    document.querySelectorAll('[data-deed-type]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectedDeedType = btn.dataset.deedType;
+        document.querySelectorAll('[data-deed-type]').forEach((b) => {
+          b.classList.toggle('active', b.dataset.deedType === selectedDeedType);
+        });
+        if (deedTargetWrap) deedTargetWrap.style.display = selectedDeedType === 'counter' ? 'flex' : 'none';
+      });
+    });
+
+    const submitDeed = () => {
+      const ok = addCustomDeed(
+        deedNameInput ? deedNameInput.value : '',
+        selectedDeedType,
+        deedTargetInput ? deedTargetInput.value : 0
+      );
+      if (ok) {
+        if (deedNameInput) deedNameInput.value = '';
+        if (deedTargetInput) deedTargetInput.value = '';
+      }
+    };
+
+    document.getElementById('btnAddCustomDeed')?.addEventListener('click', submitDeed);
+    deedNameInput?.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') submitDeed();
+    });
+
+    document.querySelectorAll('[data-quick-deed-name]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        addCustomDeed(btn.dataset.quickDeedName, btn.dataset.quickDeedType, btn.dataset.quickDeedTarget);
       });
     });
   }
@@ -1847,7 +2185,7 @@
     if (isStandalone || state.installBannerDismissed || !banner) return;
 
     if (isIOS) {
-      if (titleEl) titleEl.textContent = '🍏 ثبّت «مناسك العمرة» على الآيفون بدون App Store';
+      if (titleEl) titleEl.textContent = '🍏 ثبّت «رفيق الحج والعمرة» على الآيفون بدون App Store';
       if (subEl) subEl.textContent = 'اضغط زر المشاركة (⬆️) في Safari ثم «إضافة إلى الشاشة الرئيسية» للعمل بدون إنترنت';
       if (btnIos) btnIos.style.display = 'inline-flex';
       if (btnApk) btnApk.style.display = 'none';
@@ -1893,6 +2231,8 @@
     renderAllCounters();
     renderQuranQuarter();
     renderDailySchedule();
+    renderDailyExtras();
+    renderCustomDeeds();
     renderTasbih();
     renderPersonalLists();
     renderCuratedDuas();

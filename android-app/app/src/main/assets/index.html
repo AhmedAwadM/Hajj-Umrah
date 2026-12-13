@@ -7,9 +7,9 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="مناسك العمرة">
-  <meta name="description" content="دليل مناسك العمرة التفاعلي خطوة بخطوة مع الأذكار والأدعية والعدادات وقائمة الدعوات — يعمل بدون إنترنت للآيفون والأندرويد">
-  <title>مناسك العمرة — رفيقك خطوة بخطوة</title>
+  <meta name="apple-mobile-web-app-title" content="رفيق الحج والعمرة">
+  <meta name="description" content="رفيق الحج والعمرة التفاعلي خطوة بخطوة مع الأذكار والأدعية والعدادات وقائمة الدعوات وجدول اليوم — يعمل بدون إنترنت للآيفون والأندرويد">
+  <title>رفيق الحج والعمرة — دليلك خطوة بخطوة</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
@@ -32,8 +32,8 @@
           </svg>
         </div>
         <div class="brand-text">
-          <h1>مناسك العمرة</h1>
-          <p>إعداد م. أحمد عوض • دليلك خطوة بخطوة</p>
+          <h1>رفيق الحج والعمرة</h1>
+          <p>دليلك التفاعلي بالترتيب والذكر والعداد</p>
         </div>
       </button>
 
@@ -81,17 +81,36 @@
 
       <!-- Welcome Header -->
       <div class="home-welcome-card">
-        <h2 class="home-welcome-title">🕋 رفيق العمرة والحج</h2>
+        <h2 class="home-welcome-title">🕋 رفيق الحج والعمرة</h2>
         <p class="home-welcome-sub">اختر القسم المطلوب للانتقال المباشر — يعمل 100% بدون إنترنت</p>
       </div>
 
-      <!-- Spiritual Heart Reminder -->
-      <div class="spiritual-reminder-card" role="note" aria-label="تنبيه إيماني">
-        <span class="spiritual-reminder-badge">💛 تذكير قبل أن تبدأ</span>
-        <p class="spiritual-reminder-text">
-          هذا البرنامج هو مجرد أداة تساعدك على التذكر والترتيب، ولكن الأهم استحضار القلب والمعاني، فلرب ذكر واحد بقلب خاشع صادق سبق ألف بقلب غافل، فاستحضر المعاني وتذكر عظمة من تناجي، تقبل الله منا ومنك.
-        </p>
-        <p class="spiritual-reminder-dua">🤲 ولا تنساني ووالدي من صالح دعائكم</p>
+      <!-- Striking Tips Before Starting Card -->
+      <div class="spiritual-reminder-card" role="note" aria-label="نصائح قبل البدء">
+        <div class="spiritual-reminder-head">
+          <h3>✨ نصائح قبل البدء</h3>
+          <span style="font-size:0.78rem;color:#F4D587;font-weight:800;">تذكرة للقلب</span>
+        </div>
+        <div class="spiritual-reminder-body">
+          <ol class="tips-list">
+            <li class="tips-item">
+              <span class="tips-num">1</span>
+              <p class="tips-text">تذكر أن الله أنعم عليك واصطفاك لزيارة بيته، فأحسن شكر نعمته واجتهد في الطاعات، وكن خير زائر لأعظم بيت.</p>
+            </li>
+            <li class="tips-item">
+              <span class="tips-num">2</span>
+              <p class="tips-text">جدد نيتك واجعلها خالصة لوجه الله، فالرياء والعجب يفسدان العمل كما يفسد الخل الماء، فلا تضيع عملك لأجل الدنيا.</p>
+            </li>
+            <li class="tips-item">
+              <span class="tips-num">3</span>
+              <p class="tips-text">هذا البرنامج هو مجرد أداة تساعدك على التذكر والترتيب، ولكن الأهم استحضار القلب والمعاني، ليس مجرد ترديد وعدّ، فلرب ذكر واحد بقلب خاشع صادق سبق ألف بقلب غافل، فاستحضر المعاني وتذكر عظمة من تناجي.</p>
+            </li>
+            <li class="tips-item tips-closing">
+              <span class="tips-num">4</span>
+              <p class="tips-text">أخيراً: تقبل الله منا ومنك، 🤲 ولا تنسني ووالدي من صالح دعائكم من فضلك.</p>
+            </li>
+          </ol>
+        </div>
       </div>
 
       <!-- Rounded Tiles Grid for All Sections -->
@@ -143,7 +162,7 @@
             <div class="home-tile-icon" style="width:50px;height:50px;font-size:1.4rem;">👤</div>
             <div>
               <h3 class="home-tile-title">عني — م. أحمد عوض</h3>
-              <p class="home-tile-sub">تيليجرام • لينكدإن • واتساب • GitHub</p>
+              <p class="home-tile-sub">تيليجرام • لينكدإن • واتساب</p>
             </div>
           </div>
           <span style="color:var(--emerald);font-weight:900;font-size:1.1rem;">⟵</span>
@@ -1346,6 +1365,110 @@
         </div>
       </div>
 
+      <!-- Essential Core Daily Goals (Fixed Must-Haves) -->
+      <div class="daily-feature-card essentials-card" id="dailyEssentialsCard">
+        <div class="daily-card-head">
+          <h3>🎯 أهداف أساسية ثابتة لا غنى عنها يومياً</h3>
+          <span class="tag tag-rukn" id="essentialsProgressBadge">0 / 3</span>
+        </div>
+
+        <div class="checklist" style="margin:0;">
+          <div class="check-item" id="jamaahWrap" style="flex-direction:column;align-items:stretch;gap:6px;cursor:default;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+              <strong style="font-size:0.94rem;color:var(--text);">🕌 الصلوات في جماعة في المسجد الحرام</strong>
+              <span class="custom-deed-badge" id="jamaahCountBadge">0 / 5</span>
+            </div>
+            <div class="jamaah-pills" role="group" aria-label="الصلوات الخمس في جماعة">
+              <button type="button" class="jamaah-pill" data-jamaah="fajr">الفجر</button>
+              <button type="button" class="jamaah-pill" data-jamaah="dhuhr">الظهر</button>
+              <button type="button" class="jamaah-pill" data-jamaah="asr">العصر</button>
+              <button type="button" class="jamaah-pill" data-jamaah="maghrib">المغرب</button>
+              <button type="button" class="jamaah-pill" data-jamaah="isha">العشاء</button>
+            </div>
+          </div>
+
+          <div class="check-item" id="salawatGoalItem" style="flex-direction:column;align-items:stretch;gap:8px;cursor:default;">
+            <label style="display:flex;align-items:center;gap:10px;cursor:pointer;">
+              <input type="checkbox" data-daily-check="core_salawat">
+              <div class="check-content"><strong>💚 الصلاة على النبي صلى الله عليه وسلم</strong></div>
+            </label>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:6px;border-top:1px dashed var(--border);">
+              <span class="custom-deed-badge">العدد: <span data-sync="dailySalawat">0</span></span>
+              <div class="mini-counter-btns">
+                <button type="button" class="btn btn-primary" style="padding:5px 11px;font-size:0.8rem;" data-inc="dailySalawat">+1</button>
+                <button type="button" class="btn btn-outline" style="padding:5px 10px;font-size:0.8rem;" data-salawat-add="10">+10</button>
+                <button type="button" class="btn btn-outline" style="padding:5px 9px;font-size:0.8rem;" data-reset="dailySalawat">↺</button>
+              </div>
+            </div>
+          </div>
+
+          <label class="check-item">
+            <input type="checkbox" data-daily-check="core_quran_page">
+            <div class="check-content">
+              <strong>📖 قراءة ورد قرآني ولو صفحة</strong>
+              يُحدّد تلقائياً عند إضافة ربع في عداد القرآن أو يمكنك تحديده مباشرة.
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <!-- Sadaqah in Makkah & Madinah -->
+      <div class="daily-feature-card sadaqah-card">
+        <div class="daily-card-head">
+          <h3>🪙 صدقة اليوم — «فرب درهم سبق ألف درهم»</h3>
+          <span class="tag tag-wajib" id="sadaqahBadge">0 / 2</span>
+        </div>
+        <div class="checklist" style="margin:0;">
+          <label class="check-item">
+            <input type="checkbox" data-daily-check="sadaqah_makkah">
+            <div class="check-content">
+              <strong>صدقة في مكة (ولو ريال)</strong>
+              «فرب درهم سبق ألف درهم» — ولو بشق تمرة أو سقيا ماء أو ريال.
+            </div>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-daily-check="sadaqah_madinah">
+            <div class="check-content">
+              <strong>صدقة في المدينة (ولو ريال)</strong>
+              «فرب درهم سبق ألف درهم» — ولو بشق تمرة أو سقيا ماء أو ريال.
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <!-- 12 Sunnah Rawatib Prayers -->
+      <div class="daily-feature-card rawatib-card">
+        <div class="daily-card-head">
+          <h3>🕌 النوافل الـ 12 (السنن الرواتب قبل وبعد كل صلاة)</h3>
+          <span class="custom-deed-badge" id="rawatibCountBadge">0 / 12</span>
+        </div>
+        <p style="margin:0 0 10px;font-size:0.82rem;color:var(--text-muted);">
+          «من صلى اثنتي عشرة ركعة في يوم وليلة بُني له بهن بيت في الجنة» (رواه مسلم)
+        </p>
+        <div class="checklist" style="margin:0;">
+          <label class="check-item">
+            <input type="checkbox" data-rawatib="fajr_before" data-rakahs="2">
+            <div class="check-content"><strong>ركعتان قبل الفجر (2)</strong></div>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-rawatib="dhuhr_before" data-rakahs="4">
+            <div class="check-content"><strong>أربع ركعات قبل الظهر (4)</strong></div>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-rawatib="dhuhr_after" data-rakahs="2">
+            <div class="check-content"><strong>ركعتان بعد الظهر (2)</strong></div>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-rawatib="maghrib_after" data-rakahs="2">
+            <div class="check-content"><strong>ركعتان بعد المغرب (2)</strong></div>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-rawatib="isha_after" data-rakahs="2">
+            <div class="check-content"><strong>ركعتان بعد العشاء (2)</strong></div>
+          </label>
+        </div>
+      </div>
+
       <!-- Daily Counters: Quran by Quarter + Daily Dhikr -->
       <div class="counters-hub-grid" style="margin-bottom:16px;">
         <!-- Quran Reading Counter by Quarter (الربع) -->
@@ -1456,7 +1579,7 @@
           </label>
         </div>
         <div class="mini-counter-row">
-          <span class="mini-counter-label">☀️ صلاة الضحى: <span data-sync="duhaPrayer">0</span> ركعة</span>
+          <span class="mini-counter-label">☀️ صلاة الضحى (من ركعتين ⟵ 8 ركعات): <span dir="ltr"><span data-sync="duhaPrayer">0</span> / 8</span></span>
           <div class="mini-counter-btns">
             <button type="button" class="btn btn-primary" style="padding:6px 12px;font-size:0.82rem;" data-inc="duhaPrayer">+2 (تسليمة)</button>
             <button type="button" class="btn btn-outline" style="padding:6px 10px;font-size:0.82rem;" data-reset="duhaPrayer">↺</button>
@@ -1539,33 +1662,29 @@
           </label>
         </div>
         <p class="schedule-desc">
-          صلاة الفريضتين + صلاة السنة للمغرب (2 قبل المغرب و6 بعدها «صلاة الأوابين») + ثم سنن العشاء + ثم القيام ما شاء الله حتى الفجر والذكر والدعاء، وخصوصاً في الثلث الأخير من الليل.
+          صلاة الفريضتين + سنة المغرب (ركعتان بعد المغرب) + سنن العشاء + القيام ما شاء الله حتى الفجر + الدعاء في السحر (الثلث الأخير من الليل) + صلاة الوتر.
         </p>
         <div class="checklist" style="margin-bottom:6px;">
-          <label class="check-item">
-            <input type="checkbox" data-daily-check="maghrib_before_sunnah">
-            <div class="check-content"><strong>صلاة سنة قبل المغرب (ركعتان)</strong></div>
-          </label>
           <label class="check-item">
             <input type="checkbox" data-daily-check="maghrib_isha_fard">
             <div class="check-content"><strong>صلاة الفريضتين (المغرب والعشاء)</strong></div>
           </label>
           <label class="check-item">
-            <input type="checkbox" data-daily-check="isha_sunnah">
-            <div class="check-content"><strong>سنن العشاء</strong></div>
+            <input type="checkbox" data-daily-check="maghrib_after_sunnah">
+            <div class="check-content"><strong>سنة المغرب (ركعتان بعد المغرب)</strong></div>
           </label>
           <label class="check-item">
-            <input type="checkbox" data-daily-check="last_third_dua">
-            <div class="check-content"><strong>الذكر والدعاء وخصوصاً في الثلث الأخير من الليل</strong></div>
+            <input type="checkbox" data-daily-check="isha_sunnah">
+            <div class="check-content"><strong>سنن العشاء (ركعتان بعد العشاء)</strong></div>
           </label>
-        </div>
-
-        <div class="mini-counter-row">
-          <span class="mini-counter-label">✨ صلاة الأوابين (بعد المغرب): <span data-sync="awwabin">0</span> / 6</span>
-          <div class="mini-counter-btns">
-            <button type="button" class="btn btn-primary" style="padding:6px 12px;font-size:0.82rem;" data-inc="awwabin">+2 (تسليمة)</button>
-            <button type="button" class="btn btn-outline" style="padding:6px 10px;font-size:0.82rem;" data-reset="awwabin">↺</button>
-          </div>
+          <label class="check-item">
+            <input type="checkbox" data-daily-check="sahar_dua">
+            <div class="check-content"><strong>الدعاء في السحر (الثلث الأخير من الليل)</strong></div>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-daily-check="witr_prayer">
+            <div class="check-content"><strong>صلاة الوتر</strong></div>
+          </label>
         </div>
 
         <div class="mini-counter-row">
@@ -1576,8 +1695,45 @@
           </div>
         </div>
 
-        <button type="button" class="btn btn-gold" data-switch-tab="duas" style="width:100%;margin-top:10px;font-size:0.84rem;">🤲 افتح قائمة دعواتي للثلث الأخير من الليل</button>
+        <button type="button" class="btn btn-gold" data-switch-tab="duas" style="width:100%;margin-top:10px;font-size:0.84rem;">🤲 افتح قائمة دعواتي للدعاء في السحر</button>
       </article>
+
+      <!-- Flexible Custom Worship / Obedience Tracker (إضافة طاعة) -->
+      <div class="daily-feature-card" style="margin-top:16px;">
+        <div class="daily-card-head">
+          <h3>➕ إضافة طاعة خاصة (قالب مرن لجدولك)</h3>
+          <span class="custom-deed-badge" id="customDeedsStats">0 / 0</span>
+        </div>
+        <p style="margin:0 0 10px;font-size:0.83rem;color:var(--text-muted);">
+          أضف أي طاعة تريد المواظبة عليها — سواء بخانة تحقق فقط (Checkbox) أو بعداد وهدف اختياري حسب اختيارك.
+        </p>
+
+        <div class="custom-deed-form">
+          <div class="custom-deed-row">
+            <input type="text" id="inputDeedName" placeholder="اسم الطاعة (مثال: سورة الملك، استغفار، بر الوالدين...)">
+          </div>
+
+          <div class="intention-tabs" style="margin:2px 0;">
+            <button type="button" class="pill-toggle active" data-deed-type="check">✓ خانة تحقق فقط</button>
+            <button type="button" class="pill-toggle" data-deed-type="counter">🔢 عداد + خانة تحقق</button>
+          </div>
+
+          <div class="custom-deed-row" id="deedTargetWrap" style="display:none;">
+            <input type="number" id="inputDeedTarget" min="0" step="1" placeholder="العدد المستهدف (اختياري، مثال: 100 أو اتركه فارغاً لمفتوح)">
+          </div>
+
+          <button type="button" class="btn btn-primary" id="btnAddCustomDeed" style="width:100%;">➕ إضافة الطاعة إلى جدولي</button>
+        </div>
+
+        <div class="quick-add-chips">
+          <button type="button" class="preset-chip" data-quick-deed-name="قراءة سورة الملك قبل النوم" data-quick-deed-type="check" data-quick-deed-target="0">➕ سورة الملك (✓)</button>
+          <button type="button" class="preset-chip" data-quick-deed-name="الاستغفار" data-quick-deed-type="counter" data-quick-deed-target="100">➕ استغفار (100)</button>
+          <button type="button" class="preset-chip" data-quick-deed-name="طواف تطوع" data-quick-deed-type="counter" data-quick-deed-target="7">➕ طواف تطوع (7)</button>
+          <button type="button" class="preset-chip" data-quick-deed-name="بر الوالدين وصلة الرحم" data-quick-deed-type="check" data-quick-deed-target="0">➕ بر الوالدين (✓)</button>
+        </div>
+
+        <div class="personal-list" id="customDeedsList"></div>
+      </div>
     </section>
 
     <!-- ======================================================
@@ -1628,9 +1784,9 @@
       <div class="about-profile-card">
         <div class="about-avatar" aria-hidden="true">أع</div>
         <h2 style="margin:0 0 4px;font-size:1.38rem;font-weight:900;color:#FFFFFF;">م. أحمد عوض</h2>
-        <p style="margin:0;font-size:0.88rem;color:rgba(250,246,236,0.88);">مطور ومُعدّ تطبيق «رفيق العمرة والحج»</p>
+        <p style="margin:0;font-size:0.88rem;color:rgba(250,246,236,0.88);">مطور ومُعدّ تطبيق «رفيق الحج والعمرة»</p>
         <p style="margin:12px auto 0;max-width:440px;font-size:0.88rem;color:#F4D587;font-weight:700;">
-          🤲 لا تنساني ووالدي من صالح دعائكم — تقبل الله منا ومنكم صالح الأعمال
+          🤲 ولا تنسني ووالدي من صالح دعائكم من فضلك — تقبل الله منا ومنكم صالح الأعمال
         </p>
       </div>
 
@@ -1671,19 +1827,6 @@
         <div class="resource-info">
           <strong>واتساب (WhatsApp)</strong>
           <span>@Ahmed_Huzien — مراسلة مباشرة عبر واتساب</span>
-        </div>
-        <span style="color:var(--emerald);font-weight:800;">↗</span>
-      </a>
-
-      <a class="social-card external-link" href="https://github.com/AhmedAwadM" target="_blank" rel="noopener noreferrer">
-        <div class="social-icon github" aria-hidden="true">
-          <svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/>
-          </svg>
-        </div>
-        <div class="resource-info">
-          <strong>GitHub</strong>
-          <span>المشاريع والتطبيقات المفتوحة (AhmedAwadM)</span>
         </div>
         <span style="color:var(--emerald);font-weight:800;">↗</span>
       </a>
@@ -1746,7 +1889,7 @@
   <div class="modal-backdrop" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
     <div class="modal-sheet">
       <div class="modal-head">
-        <h3 id="settingsModalTitle">⚙️ إعدادات رفيق العمرة</h3>
+        <h3 id="settingsModalTitle">⚙️ إعدادات رفيق الحج والعمرة</h3>
         <button type="button" class="modal-close" data-close-modal="settingsModal">✕</button>
       </div>
 
@@ -1878,11 +2021,11 @@
   <div class="modal-backdrop" id="iosInstallModal" role="dialog" aria-modal="true" aria-labelledby="iosInstallTitle">
     <div class="modal-sheet">
       <div class="modal-head">
-        <h3 id="iosInstallTitle">🍏 تثبيت «مناسك العمرة» على الآيفون</h3>
+        <h3 id="iosInstallTitle">🍏 تثبيت «رفيق الحج والعمرة» على الآيفون</h3>
         <button type="button" class="modal-close" data-close-modal="iosInstallModal">✕</button>
       </div>
       <p style="margin:0;font-size:0.88rem;color:var(--text-secondary);">
-        يمكنك تثبيت الدليل كتطبيق مستقل على شاشة الآيفون <strong>بدون App Store</strong> وسيعمل معك <strong>100٪ بدون إنترنت داخل الحرم</strong>:
+        يمكنك تثبيت الدليل كتطبيق مستقل على شاشة الآيفون <strong>بدون App Store</strong> وسيعمل معك <strong>100% بدون إنترنت داخل الحرم</strong>:
       </p>
       <ol class="install-step-list">
         <li>
