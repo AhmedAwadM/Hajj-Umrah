@@ -17,3 +17,27 @@ desktop.ini
 .vscode/
 __pycache__/
 *.pyc
+
+# PWA / Web
+node_modules/
+dist/
+build/
+.env
+playwright-report/
+test-results/
+
+# Flutter / Android APK
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+android/.gradle/
+android/local.properties
+*.apk
+*.aab
+
+# OS / Editor
+.DS_Store
+Thumbs.db
