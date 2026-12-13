@@ -37,37 +37,3 @@
 ### 🤖 على الأندرويد (خياران)
 1. **تطبيق APK الأصلي (الأفضل للأندرويد):** حمّل الملف مباشرة من [`downloads/UmrahGuide.apk`](./downloads/UmrahGuide.apk) وثبّته على هاتفك — يضيف مزايا أصلية: الاهتزاز اللمسي، إبقاء الشاشة مضاءة، والعدّ بأزرار رفع وخفض الصوت أثناء المشي.
 2. **أو كتطبيق ويب (PWA):** افتح الرابط في Chrome واضغط **«تثبيت كتطبيق»** أو «إضافة إلى الشاشة الرئيسية».
-
----
-
-## 🗂️ هيكل المشروع
-
-```text
-3mrah/
-├── index.html                 # الصفحة الرئيسية (GitHub Pages + PWA)
-├── styles.css                 # التصميم (الوضع النهاري والليلي للحرم)
-├── app.js                     # المنطق التفاعلي والعدادات وحفظ الحالة
-├── manifest.webmanifest       # ملف تعريف تطبيق الويب (PWA)
-├── sw.js                      # Service Worker للتشغيل الكامل بدون إنترنت
-├── assets/                    # خريطة الطواف والسعي + أيقونات iOS و PWA
-├── downloads/
-│   └── UmrahGuide.apk         # تطبيق الأندرويد الجاهز للتثبيت المباشر
-├── android-app/               # كود مشروع الأندرويد (Java + Gradle)
-└── scripts/
-    ├── generate_icons.py      # توليد أيقونات Android و iOS و PWA
-    └── sync_assets.py         # مزامنة ملفات الويب مع مشروع الأندرويد
-```
-
-## 🛠️ إعادة البناء بعد أي تعديل
-
-```powershell
-# 1. مزامنة تعديلات الويب داخل مشروع الأندرويد
-python scripts/sync_assets.py
-
-# 2. بناء ملف الـ APK المحدّث
-cd android-app
-.\gradlew.bat assembleDebug --no-daemon
-
-# 3. نسخ الـ APK إلى مجلد التحميلات
-Copy-Item app\build\outputs\apk\debug\app-debug.apk ..\downloads\UmrahGuide.apk -Force
-```
