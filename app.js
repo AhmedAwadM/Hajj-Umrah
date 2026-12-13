@@ -1,5 +1,5 @@
 /* ============================================================
-   مناسك العمرة — Interactive Logic, Smart Counters & Bridge
+   رفيق الحج والعمرة — Interactive Logic, Smart Counters & Bridge
    ============================================================ */
 (function () {
   'use strict';
@@ -16,7 +16,8 @@
     { id: 7, short: 'الركعتان', title: '7. صلاة ركعتي الطواف' },
     { id: 8, short: 'زمزم', title: '8. الشرب من ماء زمزم' },
     { id: 9, short: 'السعي 7', title: '9. السعي بين الصفا والمروة (7 أشواط)' },
-    { id: 10, short: 'التحلل', title: '10. التحلل (الحلق أو التقصير)' }
+    { id: 10, short: 'التحلل', title: '10. التحلل (الحلق أو التقصير)' },
+    { id: 11, short: 'صفحة جديدة', title: '11. بداية صفحة جديدة مع الله' }
   ];
 
   const COUNTER_CONFIG = {
@@ -414,7 +415,7 @@
     const cEl = document.getElementById('homeCountersBadge');
     const duaEl = document.getElementById('homeDuasBadge');
 
-    if (uEl) uEl.textContent = `${umrahDone} / 10`;
+    if (uEl) uEl.textContent = `${umrahDone} / ${STEP_META.length}`;
     if (dEl) dEl.textContent = `${dailyDone} / 5`;
     if (cEl) cEl.textContent = `${tawaf}/7 • ${sai}/7`;
     if (duaEl) duaEl.textContent = `دعواتي: ${totalDuas}`;
@@ -496,7 +497,10 @@
       showToast('🕌 تقبّل الله ركعتي الطواف!');
     } else if (nextVal && stepId === 10) {
       triggerVibrate('complete');
-      showToast('🕋 تقبّل الله عمرتك وغفر ذنبك!');
+      showToast('🕋 تقبّل الله عمرتك وغفر ذنبك — انتقل الآن لبداية صفحة جديدة!');
+    } else if (nextVal && stepId === 11) {
+      triggerVibrate('complete');
+      showToast('✨ تقبّل الله عمرتك وبارك لك في صفحتك الجديدة مع الله!');
     }
 
     renderStepStates();
@@ -517,8 +521,8 @@
 
         const doneBtn = card.querySelector(`[data-complete-step="${step.id}"]`);
         if (doneBtn) {
-          doneBtn.classList.toggle('btn-done', isDone);
-          doneBtn.classList.toggle('btn-outline', !isDone && step.id !== 10);
+          doneBtn.classList.toggle('btn-done', isDone || step.id === 11);
+          doneBtn.classList.toggle('btn-outline', !isDone && step.id !== 11);
         }
       }
 
@@ -532,15 +536,16 @@
     });
 
     // Overall Progress Bar
+    const totalSteps = STEP_META.length;
     const progressText = document.getElementById('overallProgressText');
     const progressBar = document.getElementById('overallProgressBar');
     const stageTitle = document.getElementById('currentStageTitle');
-    if (progressText) progressText.textContent = `${toArabicDigits(doneCount)} / 10`;
-    if (progressBar) progressBar.style.width = `${(doneCount / 10) * 100}%`;
+    if (progressText) progressText.textContent = `${toArabicDigits(doneCount)} / ${totalSteps}`;
+    if (progressBar) progressBar.style.width = `${(doneCount / totalSteps) * 100}%`;
 
     const activeMeta = STEP_META.find((s) => s.id === state.activeStep) || STEP_META[0];
     if (stageTitle) {
-      stageTitle.textContent = doneCount === 10 ? 'أتممت مناسك العمرة بحمد الله ✨' : activeMeta.title;
+      stageTitle.textContent = doneCount === totalSteps ? 'أتممت مناسك العمرة وبداية الصفحة الجديدة بحمد الله ✨' : activeMeta.title;
     }
 
     // Live Ihram Status Badge
@@ -724,7 +729,7 @@
       title = '🟢 الشوط 1 (البداية من الحجر الأسود / الضوء الأخضر)';
       desc = isFemale
         ? 'اجعلي الكعبة عن يسارك، واستقبلي الحجر الأسود بالذكر الكامل، ثم ابدئي الشوط الأول.'
-        : 'اجعل الكعبة عن يسارك، كبّر بالذكر الكامل عند الحجر الأسود. تذكّر للرجل: الاضطباع (إظهار الكتف الأيمن) وسُنة الرمل (الإسراع مع تقارب الخطى) في الأشواط 1، 2، 3.';
+        : 'اجعل الكعبة عن يسارك، وكبّر بالذكر الكامل عند الحجر الأسود. تذكّر للرجل: الاضطباع (إظهار الكتف الأيمن) وسُنة الرمل (الإسراع مع تقارب الخطى) في الأشواط 1، 2، 3.';
       if (tapBtn) tapBtn.textContent = '+ أتممت الشوط 1';
     } else if (val >= 1 && val <= 2) {
       cls += ' gold-banner';
@@ -749,7 +754,7 @@
       title = '✅ أتممت الأشواط السبعة بحمد الله!';
       desc = isFemale
         ? 'توجّهي الآن لصلاة ركعتي الطواف خلف مقام إبراهيم أو في أي مكان بالمسجد الحرام.'
-        : 'فك الاضطباع وغطِّ كتفيك الآن، ثم توجه لصلاة ركعتي الطواف خلف مقام إبراهيم أو في أي مكان بالمسجد الحرام.';
+        : 'فكّ الاضطباع وغطِّ كتفيك الآن، ثم توجه لصلاة ركعتي الطواف خلف مقام إبراهيم أو في أي مكان بالمسجد الحرام.';
       if (tapBtn) tapBtn.textContent = '✓ اكتمل الطواف (7 / 7)';
     }
 
@@ -816,7 +821,7 @@
         dirBox.innerHTML = `<span>✅ أتممت السعي كاملاً عند <strong>المروة</strong> (7 / 7)</span>`;
       }
       title = '✅ أتممت أشواط السعي السبعة بحمد الله!';
-      desc = 'توجه الآن للخطوة الأخيرة: التحلل من الإحرام (الحلق أو التقصير).';
+      desc = 'توجه الآن للخطوة التالية: التحلل من الإحرام (الحلق أو التقصير).';
       if (tapBtn) tapBtn.textContent = '✓ اكتمل السعي (7 / 7)';
       if (hubHint) hubHint.textContent = '✅ اكتمل السعي عند المروة (7 / 7)';
     }
@@ -1070,6 +1075,15 @@
     return String(rounded);
   }
 
+  function formatQuartersArabic(n) {
+    if (n === 1) return 'ربع واحد';
+    if (n === 2) return 'ربعان';
+    const mod100 = n % 100;
+    if (mod100 >= 3 && mod100 <= 10) return `${n} أرباع`;
+    if (mod100 >= 11 && mod100 <= 99) return `${n} ربعاً`;
+    return `${n} ربع`;
+  }
+
   function addQuranQuarters(delta) {
     const oldToday = state.quran.todayQuarters || 0;
     const oldKhatmah = state.quran.khatmahQuarters || 0;
@@ -1088,10 +1102,10 @@
     const goal = state.quran.dailyGoal || 0;
     if (delta > 0 && oldKhatmah < 240 && nextKhatmah >= 240) {
       triggerVibrate('complete');
-      showToast('✨ مبارك! أتممت ختمة كاملة للقرآن الكريم (240 ربع / 30 جزءاً)!');
+      showToast('✨ مبارك! أتممت ختمة كاملة للقرآن الكريم (240 ربعاً / 30 جزءاً)!');
     } else if (delta > 0 && goal > 0 && oldToday < goal && nextToday >= goal) {
       triggerVibrate('complete');
-      showToast(`📖 ما شاء الله! أتممت وردك القرآني اليومي (${toArabicDigits(goal)} أرباع)`);
+      showToast(`📖 ما شاء الله! أتممت وردك القرآني اليومي (${formatQuartersArabic(goal)})`);
     } else {
       triggerVibrate('tap');
     }
@@ -1121,7 +1135,7 @@
     if (jEl) jEl.textContent = formatArabicDecimal(today / 8);
 
     if (kText) {
-      kText.textContent = `${toArabicDigits(khatmah)} / 240 ربع (${formatArabicDecimal(khatmah / 8)} جزء)`;
+      kText.textContent = `${toArabicDigits(khatmah)} / 240 ربعاً (${formatArabicDecimal(khatmah / 8)} جزء)`;
     }
     if (kBar) {
       kBar.style.width = `${Math.min(100, (khatmah / 240) * 100)}%`;
@@ -1935,7 +1949,7 @@
       try {
         const choice = await deferredInstallPrompt.userChoice;
         if (choice && choice.outcome === 'accepted') {
-          showToast('✅ جاري تثبيت «رفيق الحج والعمرة» على جهازك');
+          showToast('✅ جارٍ تثبيت «رفيق الحج والعمرة» على جهازك');
           document.getElementById('installBanner')?.classList.remove('visible');
         }
       } catch (e) {}
@@ -1978,6 +1992,7 @@
 
     document.getElementById('btnResetAllJourney')?.addEventListener('click', resetUmrahJourney);
     document.getElementById('btnStartNewUmrah')?.addEventListener('click', resetUmrahJourney);
+    document.getElementById('btnStartNewUmrahFinal')?.addEventListener('click', resetUmrahJourney);
 
     // Daily Schedule & Quran Quarter controls
     document.getElementById('btnResetDailySchedule')?.addEventListener('click', resetDailySchedule);
@@ -1994,7 +2009,7 @@
     });
     document.getElementById('btnQuranResetKhatmah')?.addEventListener('click', () => {
       if ((state.quran.khatmahQuarters || 0) === 0) return;
-      if (window.confirm('هل تريد تصفير عداد الختمة التراكمية (من 240 ربع) للبدء بختمة جديدة؟')) {
+      if (window.confirm('هل تريد تصفير عداد الختمة التراكمية (من 240 ربعاً) للبدء بختمة جديدة؟')) {
         state.quran.khatmahQuarters = 0;
         renderQuranQuarter();
         saveState();
@@ -2077,7 +2092,7 @@
 
       if (targetKey === 'quran') {
         addQuranQuarters(delta > 0 ? 1 : -1);
-        showToast(`أرباع اليوم: ${toArabicDigits(state.quran.todayQuarters)} ربع`);
+        showToast(`أرباع اليوم: ${formatQuartersArabic(state.quran.todayQuarters)}`);
         return;
       }
 
