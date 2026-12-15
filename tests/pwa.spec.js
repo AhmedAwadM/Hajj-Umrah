@@ -162,6 +162,52 @@ test.describe('رفيق الحج والعمرة — PWA E2E Suite', () => {
     await expect(page.locator('#settingsModal')).not.toHaveClass(/open/);
   });
 
+  test('opens Virtues, Etiquette & Prohibitions (8 sections) with quick-jump pills and About Me Blog link', async ({ page }) => {
+    await page.goto('/');
+
+    // Navigate to Virtues, Etiquette & Prohibitions tab via home tile
+    await page.locator('.home-tile[data-switch-tab="virtues"]').click();
+    await expect(page.locator('#tab-virtues')).toHaveClass(/active/);
+
+    // Verify all 8 sections and 8 quick-jump pills exist
+    await expect(page.locator('#tab-virtues details.virtues-section-card')).toHaveCount(8);
+    await expect(page.locator('#tab-virtues [data-virtue-target]')).toHaveCount(8);
+
+    const targets = [
+      'v-hajj',
+      'v-umrah',
+      'v-makkah',
+      'v-madinah',
+      'v-haram-etiquette',
+      'v-nabawi-etiquette',
+      'v-haramain-prohibitions',
+      'v-ihram-prohibitions',
+    ];
+
+    for (const target of targets) {
+      const pill = page.locator(`#tab-virtues [data-virtue-target="${target}"]`);
+      await pill.click();
+      await expect(pill).toHaveClass(/active/);
+      await expect(page.locator(`#${target}`)).toHaveAttribute('open', '');
+    }
+
+    // Check no horizontal overflow on Virtues tab
+    const hasVirtuesOverflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1
+    );
+    expect(hasVirtuesOverflow).toBeFalsy();
+
+    // Return home and open About Me tab to verify Blog link
+    await page.locator('.nav-item[data-tab="home"]').click();
+    await page.locator('.home-tile[data-switch-tab="about"]').click();
+    await expect(page.locator('#tab-about')).toHaveClass(/active/);
+
+    const blogLink = page.locator('#tab-about a[href="https://ahmedawadm.github.io/Ahmed_Awad/"]');
+    await expect(blogLink).toBeVisible();
+    await expect(blogLink).toContainText('مدونتي الشخصية (Blog)');
+    await expect(blogLink).toHaveAttribute('target', '_blank');
+  });
+
   test('works 100% offline via Service Worker cache', async ({ page, context }) => {
     await page.goto('/');
 

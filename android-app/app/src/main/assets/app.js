@@ -1751,6 +1751,22 @@
         return;
       }
 
+      // Virtues section quick-jump pills
+      const virtueBtn = e.target.closest('[data-virtue-target]');
+      if (virtueBtn) {
+        const targetId = virtueBtn.dataset.virtueTarget;
+        document.querySelectorAll('[data-virtue-target]').forEach((b) => {
+          b.classList.toggle('active', b === virtueBtn);
+        });
+        const card = document.getElementById(targetId);
+        if (card) {
+          card.open = true;
+          const y = card.getBoundingClientRect().top + window.scrollY - 76;
+          window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+        }
+        return;
+      }
+
       // Close modal buttons
       const closeBtn = e.target.closest('[data-close-modal]');
       if (closeBtn) {
