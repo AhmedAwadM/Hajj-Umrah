@@ -1,7 +1,7 @@
 /* Service Worker for رفيق الحج والعمرة — 100% Offline PWA (iOS & Android)
    Network-First for HTML/CSS/JS so updates appear immediately when online,
    with instant cache fallback when offline inside the Haram. */
-const CACHE_NAME = 'hajj-umrah-rafiq-pwa-v2.0.0';
+const CACHE_NAME = 'hajj-umrah-rafiq-pwa-v2.0.1';
 
 const CORE_ASSETS = [
   './',

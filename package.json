@@ -1,6 +1,6 @@
 {
   "name": "hajj-umrah-rafiq",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "private": true,
   "description": "Hajj-Umrah_RafiQ — رفيق الحج والعمرة | Web PWA & Android APK automated checks and Playwright E2E tests",
   "scripts": {
