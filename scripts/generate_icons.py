@@ -57,15 +57,15 @@ def render_icon(size, shape="rounded"):
                             row.append((0, 0, 0, 0))
                             continue
 
-            # Rich Makkah emerald background with subtle diamond accent
-            r, g, b, a = 11, 71, 54, 255
+            # Rich Haram Midnight Navy background with subtle diamond accent
+            r, g, b, a = 19, 40, 68, 255
             if abs(nx - 0.5) + abs(ny - 0.5) < 0.40:
-                r, g, b = 15, 88, 67
+                r, g, b = 30, 58, 95
 
-            # Antique gold halo ring (sized safely inside maskable safe-zone)
+            # Kiswah champagne gold halo ring (sized safely inside maskable safe-zone)
             ring_d = abs(math.hypot(nx - 0.5, ny - 0.5) - 0.34)
             if ring_d < 0.011:
-                r, g, b = 223, 186, 99
+                r, g, b = 223, 192, 125
 
             # Kaaba silhouette
             if 0.30 <= nx <= 0.70 and 0.36 <= ny <= 0.73:

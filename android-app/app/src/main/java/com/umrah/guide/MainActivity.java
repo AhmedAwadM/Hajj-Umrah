@@ -51,15 +51,17 @@ public class MainActivity extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
+        boolean savedDark = isSavedDarkMode();
+
         rootLayout = new LinearLayout(this);
         rootLayout.setOrientation(LinearLayout.VERTICAL);
         rootLayout.setLayoutParams(new ViewGroup.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.MATCH_PARENT));
-        rootLayout.setBackgroundColor(Color.parseColor("#F6F2E9"));
+        rootLayout.setBackgroundColor(Color.parseColor(savedDark ? "#0B111B" : "#F6F7F9"));
 
         statusSpacer = new View(this);
-        statusSpacer.setBackgroundColor(Color.parseColor("#083B2C"));
+        statusSpacer.setBackgroundColor(Color.parseColor(savedDark ? "#09111E" : "#132844"));
         statusSpacer.setLayoutParams(new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, 0));
 
@@ -67,11 +69,11 @@ public class MainActivity extends Activity {
         LinearLayout.LayoutParams webParams = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f);
         webView.setLayoutParams(webParams);
-        webView.setBackgroundColor(Color.parseColor("#F6F2E9"));
+        webView.setBackgroundColor(Color.parseColor(savedDark ? "#0B111B" : "#F6F7F9"));
         webView.setOverScrollMode(View.OVER_SCROLL_NEVER);
 
         navSpacer = new View(this);
-        navSpacer.setBackgroundColor(Color.parseColor("#FFFFFF"));
+        navSpacer.setBackgroundColor(Color.parseColor(savedDark ? "#141E2F" : "#FFFFFF"));
         navSpacer.setLayoutParams(new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, 0));
 
@@ -81,7 +83,7 @@ public class MainActivity extends Activity {
         setContentView(rootLayout);
 
         setupEdgeToEdgeInsets();
-        applyNativeThemeColors(false);
+        applyNativeThemeColors(savedDark);
         setupWebView();
         setupBackNavigation();
 
@@ -221,10 +223,20 @@ public class MainActivity extends Activity {
         return super.dispatchKeyEvent(event);
     }
 
+    private boolean isSavedDarkMode() {
+        try {
+            SharedPreferences prefs = getSharedPreferences(PREFS_NAME, MODE_PRIVATE);
+            String raw = prefs.getString(KEY_STATE_BACKUP, "");
+            return raw != null && raw.contains("\"theme\":\"dark\"");
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
     private void applyNativeThemeColors(boolean isDark) {
-        int topColor = Color.parseColor(isDark ? "#071A14" : "#083B2C");
-        int navColor = Color.parseColor(isDark ? "#13231F" : "#FFFFFF");
-        int bgColor = Color.parseColor(isDark ? "#0A1311" : "#F6F2E9");
+        int topColor = Color.parseColor(isDark ? "#09111E" : "#132844");
+        int navColor = Color.parseColor(isDark ? "#141E2F" : "#FFFFFF");
+        int bgColor = Color.parseColor(isDark ? "#0B111B" : "#F6F7F9");
 
         if (statusSpacer != null) statusSpacer.setBackgroundColor(topColor);
         if (navSpacer != null) navSpacer.setBackgroundColor(navColor);

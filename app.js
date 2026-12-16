@@ -340,7 +340,7 @@
     const isDark = state.theme === 'dark';
     document.documentElement.setAttribute('data-theme', state.theme);
     const metaTheme = document.querySelector('meta[name="theme-color"]');
-    if (metaTheme) metaTheme.setAttribute('content', isDark ? '#071A14' : '#0E5A45');
+    if (metaTheme) metaTheme.setAttribute('content', isDark ? '#09111E' : '#132844');
 
     const opt = document.getElementById('optDarkMode');
     if (opt) opt.checked = isDark;
@@ -458,7 +458,7 @@
     });
 
     // Update smart active counter based on step
-    const stepToCounter = { 3: 'talbiyah', 6: 'tawaf', 8: 'zamzam', 9: 'sai' };
+    const stepToCounter = { 4: 'talbiyah', 7: 'tawaf', 9: 'zamzam', 10: 'sai' };
     if (stepToCounter[stepId]) {
       state.lastActiveCounter = stepToCounter[stepId];
     }
@@ -480,10 +480,13 @@
   }
 
   function jumpToStep(stepId) {
+    state.activeStep = stepId;
     if (state.activeTab !== 'rituals') {
       switchTab('rituals');
+      setTimeout(() => expandStep(stepId, true), 30);
+    } else {
+      expandStep(stepId, true);
     }
-    setTimeout(() => expandStep(stepId, true), 30);
   }
 
   function toggleCompleteStep(stepId, forceValue) {
@@ -679,8 +682,11 @@
       if (!ok) return;
     }
     state.counters[key] = 0;
+    if (key === 'tawaf') state.completedSteps[7] = false;
+    if (key === 'sai') state.completedSteps[10] = false;
     triggerVibrate('tap');
     renderAllCounters();
+    renderStepStates();
     saveState();
     showToast(`تم تصفير عداد ${cfg.label}`);
   }
@@ -1017,7 +1023,7 @@
           </div>
         </div>
         <p class="dhikr-text">${dua.text}</p>
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;padding-top:8px;border-top:1px dashed rgba(14,90,69,0.2);">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;padding-top:8px;border-top:1px dashed var(--border);">
           <button type="button" class="btn btn-primary" style="padding:6px 14px;font-size:0.82rem;" data-curated-inc="${dua.id}">
             + تكرار الدعاء (${toArabicDigits(count)})
           </button>
@@ -1817,7 +1823,14 @@
     });
 
     // Free Tasbih controls
-    document.getElementById('tasbihCircleBtn')?.addEventListener('click', tapTasbih);
+    const tasbihCircle = document.getElementById('tasbihCircleBtn');
+    tasbihCircle?.addEventListener('click', tapTasbih);
+    tasbihCircle?.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        tapTasbih();
+      }
+    });
     document.getElementById('tasbihDecBtn')?.addEventListener('click', () => {
       if (state.tasbih.count > 0) {
         state.tasbih.count -= 1;
@@ -1909,7 +1922,7 @@
 
     // Diagram Lightbox & Zoom
     const lbImg = document.getElementById('lightboxImg');
-    document.getElementById('openDiagramBtn')?.addEventListener('click', () => {
+    const openDiagram = () => {
       diagramScale = 1;
       const srcImg = document.querySelector('#openDiagramBtn img');
       if (lbImg) {
@@ -1917,6 +1930,14 @@
         lbImg.style.transform = 'scale(1)';
       }
       openModal('diagramModal');
+    };
+    const diagramBtn = document.getElementById('openDiagramBtn');
+    diagramBtn?.addEventListener('click', openDiagram);
+    diagramBtn?.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openDiagram();
+      }
     });
     document.getElementById('btnZoomIn')?.addEventListener('click', () => {
       diagramScale = Math.min(2.6, diagramScale + 0.35);
@@ -2150,6 +2171,13 @@
 
     handleBackPress: function () {
       if (closeAnyOpenModal()) return 'handled';
+      if (state.activeTab === 'haramain') {
+        const chooser = document.getElementById('haramainChooser');
+        if (chooser && !chooser.classList.contains('active')) {
+          showHaramainCity('chooser');
+          return 'handled';
+        }
+      }
       if (state.activeTab !== 'home') {
         switchTab('home');
         return 'handled';
@@ -2279,7 +2307,8 @@
     renderPersonalLists();
     renderCuratedDuas();
     renderCustomResources();
-    expandStep(state.activeStep || 1, false);
+    const initialStep = Math.min(STEP_META.length, Math.max(1, Number(state.activeStep) || 1));
+    expandStep(initialStep, false);
     renderHomeBadges();
     switchTab('home');
   }

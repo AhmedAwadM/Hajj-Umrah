@@ -1,25 +1,25 @@
 /* ============================================================
-   مناسك العمرة — رفيقك خطوة بخطوة
-   Elegant Haram Emerald, Marble Ivory & Antique Gold Design
+   Hajj-Umrah_RafiQ — رفيق الحج والعمرة
+   Haram Midnight Navy, Cool Marble & Kiswah Champagne Gold Design
    ============================================================ */
 
 :root {
-  --bg: #F6F2E9;
-  --bg-elevated: #EFE9DC;
+  --bg: #F6F7F9;
+  --bg-elevated: #ECEFF4;
   --surface: #FFFFFF;
-  --surface-soft: #FBF9F4;
-  --emerald: #0E5A45;
-  --emerald-dark: #083B2C;
-  --emerald-mid: #167358;
-  --emerald-soft: #E6F3EE;
-  --gold: #B6892B;
-  --gold-light: #DFBA63;
-  --gold-soft: #FBF3E0;
-  --text: #1B2420;
-  --text-secondary: #3C4D46;
-  --text-muted: #60726B;
-  --border: #E4DDD0;
-  --border-strong: #CFC4AF;
+  --surface-soft: #F9FAFC;
+  --emerald: #1E3A5F;
+  --emerald-dark: #132844;
+  --emerald-mid: #2C5282;
+  --emerald-soft: #EAF0F7;
+  --gold: #B38B45;
+  --gold-light: #DFC07D;
+  --gold-soft: #F9F3E6;
+  --text: #16202C;
+  --text-secondary: #3B4A5B;
+  --text-muted: #5F6F82;
+  --border: #E0E5EE;
+  --border-strong: #C5CFE0;
   --danger: #B33A3A;
   --danger-soft: #FDF0F0;
   --danger-border: #F2CACA;
@@ -28,9 +28,9 @@
   --green-marker-border: #A7DFBA;
   --info: #1D5E8A;
   --info-soft: #EBF4FB;
-  --shadow-sm: 0 2px 8px rgba(14, 59, 44, 0.06);
-  --shadow-md: 0 8px 24px rgba(14, 59, 44, 0.09);
-  --shadow-lg: 0 14px 36px rgba(14, 59, 44, 0.14);
+  --shadow-sm: 0 2px 8px rgba(19, 40, 68, 0.06);
+  --shadow-md: 0 8px 24px rgba(19, 40, 68, 0.09);
+  --shadow-lg: 0 14px 36px rgba(19, 40, 68, 0.14);
   --radius-sm: 12px;
   --radius-md: 18px;
   --radius-lg: 24px;
@@ -42,22 +42,22 @@
 
 [data-theme="dark"] {
   color-scheme: dark;
-  --bg: #0A1311;
-  --bg-elevated: #101E1A;
-  --surface: #13231F;
-  --surface-soft: #182C27;
-  --emerald: #2DB68C;
-  --emerald-dark: #104938;
-  --emerald-mid: #239673;
-  --emerald-soft: #16352B;
-  --gold: #DFB860;
-  --gold-light: #F2D287;
-  --gold-soft: #2B2415;
-  --text: #F2EDE2;
-  --text-secondary: #D4DFD9;
-  --text-muted: #98AEA5;
-  --border: #233A33;
-  --border-strong: #325046;
+  --bg: #0B111B;
+  --bg-elevated: #101928;
+  --surface: #141E2F;
+  --surface-soft: #1A263B;
+  --emerald: #6AA3E0;
+  --emerald-dark: #254670;
+  --emerald-mid: #4B83C2;
+  --emerald-soft: #192B44;
+  --gold: #DFBE7A;
+  --gold-light: #F2D89E;
+  --gold-soft: #272216;
+  --text: #EFF3F8;
+  --text-secondary: #D0DBE8;
+  --text-muted: #93A4BA;
+  --border: #23334B;
+  --border-strong: #324869;
   --danger: #F08080;
   --danger-soft: #311919;
   --danger-border: #5C2B2B;
@@ -66,9 +66,9 @@
   --green-marker-border: #216146;
   --info: #68B5E8;
   --info-soft: #142B3A;
-  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
-  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
-  --shadow-lg: 0 14px 36px rgba(0, 0, 0, 0.5);
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.38);
+  --shadow-lg: 0 14px 36px rgba(0, 0, 0, 0.52);
 }
 
 *, *::before, *::after {
@@ -107,16 +107,16 @@ body.font-xl { --fs-scale: 1.3; }
   position: sticky;
   top: 0;
   z-index: 90;
-  background: linear-gradient(135deg, #083B2C 0%, #0E5A45 60%, #116850 100%);
+  background: linear-gradient(135deg, #132844 0%, #1E3A5F 60%, #274B7A 100%);
   color: #FAF6EC;
   padding: calc(env(safe-area-inset-top, 0px) + 10px) 14px 12px;
-  box-shadow: 0 4px 18px rgba(8, 59, 44, 0.22);
-  border-bottom: 1.5px solid rgba(223, 186, 99, 0.35);
+  box-shadow: 0 4px 18px rgba(19, 40, 68, 0.22);
+  border-bottom: 1.5px solid rgba(223, 192, 125, 0.35);
 }
 
 [data-theme="dark"] .app-header {
-  background: linear-gradient(135deg, #071A14 0%, #0E3127 65%, #123D30 100%);
-  border-bottom-color: rgba(223, 184, 96, 0.28);
+  background: linear-gradient(135deg, #09111E 0%, #12223A 65%, #182D4C 100%);
+  border-bottom-color: rgba(223, 190, 122, 0.28);
 }
 
 .header-inner {
@@ -239,14 +239,14 @@ body.font-xl { --fs-scale: 1.3; }
   border-radius: var(--radius-lg);
   padding: 18px;
   margin-bottom: 14px;
-  background: linear-gradient(145deg, #0A4635 0%, #0E5A45 55%, #156F56 100%);
+  background: linear-gradient(145deg, #132844 0%, #1E3A5F 58%, #2A4E7D 100%);
   color: #FAF6EC;
   box-shadow: var(--shadow-md);
-  border: 1px solid rgba(223, 186, 99, 0.35);
+  border: 1px solid rgba(223, 192, 125, 0.35);
 }
 
 [data-theme="dark"] .hero-card {
-  background: linear-gradient(145deg, #0E2B22 0%, #143D31 55%, #18493B 100%);
+  background: linear-gradient(145deg, #0D192B 0%, #162844 58%, #1D3559 100%);
 }
 
 .hero-card::before {
@@ -332,8 +332,8 @@ body.font-xl { --fs-scale: 1.3; }
 }
 
 .gender-btn.active {
-  background: #F2D287;
-  color: #083B2C;
+  background: #F2D89E;
+  color: #132844;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
 }
 
@@ -599,7 +599,7 @@ body.font-xl { --fs-scale: 1.3; }
   border-radius: 14px;
   background: var(--emerald-soft);
   color: var(--emerald);
-  border: 1.5px solid rgba(14, 90, 69, 0.22);
+  border: 1.5px solid rgba(30, 58, 95, 0.22);
   display: grid;
   place-items: center;
   font-size: 1.05rem;
@@ -638,7 +638,7 @@ body.font-xl { --fs-scale: 1.3; }
 .tag-rukn {
   background: var(--emerald-soft);
   color: var(--emerald);
-  border: 1px solid rgba(14, 90, 69, 0.25);
+  border: 1px solid rgba(30, 58, 95, 0.25);
 }
 
 .tag-wajib {
@@ -653,7 +653,7 @@ body.font-xl { --fs-scale: 1.3; }
 }
 
 .tag-new-page {
-  background: linear-gradient(135deg, #0E5A45 0%, #B6892B 100%);
+  background: linear-gradient(135deg, #1E3A5F 0%, #B38B45 100%);
   color: #FFFFFF;
 }
 
@@ -723,7 +723,7 @@ body.font-xl { --fs-scale: 1.3; }
 
 .dhikr-card.emerald-dhikr {
   background: var(--emerald-soft);
-  border-color: rgba(14, 90, 69, 0.25);
+  border-color: rgba(30, 58, 95, 0.25);
   border-right-color: var(--emerald);
 }
 
@@ -772,7 +772,7 @@ body.font-xl { --fs-scale: 1.3; }
   margin: 10px 0;
   border-radius: var(--radius-sm);
   background: var(--emerald-soft);
-  border: 1px solid rgba(14, 90, 69, 0.22);
+  border: 1px solid rgba(30, 58, 95, 0.22);
 }
 
 .dhikr-note {
@@ -802,7 +802,7 @@ body.font-xl { --fs-scale: 1.3; }
 /* ---------------- Smart Counter Widget ---------------- */
 .counter-widget {
   background: linear-gradient(180deg, var(--surface-soft) 0%, var(--surface) 100%);
-  border: 2px solid rgba(14, 90, 69, 0.28);
+  border: 2px solid rgba(30, 58, 95, 0.26);
   border-radius: var(--radius-lg);
   padding: 16px;
   margin: 14px 0;
@@ -912,7 +912,7 @@ body.font-xl { --fs-scale: 1.3; }
   padding: 11px 13px;
   margin-bottom: 12px;
   background: var(--emerald-soft);
-  border: 1px solid rgba(14, 90, 69, 0.22);
+  border: 1px solid rgba(30, 58, 95, 0.22);
   font-size: calc(0.88rem * var(--fs-scale));
   color: var(--text);
 }
@@ -991,13 +991,13 @@ body.font-xl { --fs-scale: 1.3; }
   align-items: center;
   justify-content: center;
   gap: 10px;
-  box-shadow: 0 6px 16px rgba(14, 90, 69, 0.25);
+  box-shadow: 0 6px 16px rgba(30, 58, 95, 0.25);
   transition: transform 0.1s ease, filter 0.15s ease;
 }
 
 [data-theme="dark"] .counter-tap-btn {
-  background: linear-gradient(135deg, #167358 0%, #26A67F 100%);
-  color: #061A14;
+  background: linear-gradient(135deg, #3C72B0 0%, #6AA3E0 100%);
+  color: #081220;
 }
 
 .counter-tap-btn:active {
@@ -1293,7 +1293,7 @@ body.mode-female .only-female {
   background: var(--surface);
   color: var(--text);
   font-family: var(--font-ui);
-  font-size: 0.92rem;
+  font-size: 1rem;
   margin-top: 8px;
 }
 
@@ -1451,7 +1451,7 @@ body.mode-female .only-female {
   justify-content: center;
   cursor: pointer;
   touch-action: manipulation;
-  box-shadow: 0 12px 28px rgba(14, 90, 69, 0.3);
+  box-shadow: 0 12px 28px rgba(30, 58, 95, 0.3);
   transition: transform 0.08s ease;
   user-select: none;
 }
@@ -1504,7 +1504,7 @@ body.mode-female .only-female {
   background: var(--surface-soft);
   color: var(--text);
   font-family: var(--font-ui);
-  font-size: 0.92rem;
+  font-size: 1rem;
 }
 
 .quick-add-chips {
@@ -1724,8 +1724,8 @@ body.mode-female .only-female {
 }
 
 .haramain-city-card.city-madinah {
-  border-color: rgba(15, 92, 69, 0.4);
-  background: linear-gradient(160deg, var(--surface) 0%, rgba(15, 92, 69, 0.08) 100%);
+  border-color: rgba(30, 58, 95, 0.36);
+  background: linear-gradient(160deg, var(--surface) 0%, rgba(30, 58, 95, 0.08) 100%);
 }
 
 .haramain-city-icon {
@@ -1828,7 +1828,8 @@ body.mode-female .only-female {
   position: fixed;
   inset: 0;
   z-index: 200;
-  background: rgba(6, 20, 16, 0.72);
+  background: rgba(8, 16, 28, 0.72);
+  -webkit-backdrop-filter: blur(4px);
   backdrop-filter: blur(4px);
   display: none;
   align-items: center;
@@ -1972,9 +1973,9 @@ body.mode-female .only-female {
   bottom: calc(var(--nav-height) + env(safe-area-inset-bottom, 10px) + 14px);
   left: 50%;
   transform: translateX(-50%) translateY(20px);
-  background: #083B2C;
+  background: #132844;
   color: #FAF6EC;
-  border: 1px solid rgba(223, 186, 99, 0.55);
+  border: 1px solid rgba(223, 192, 125, 0.55);
   padding: 10px 18px;
   border-radius: 999px;
   font-size: 0.86rem;
@@ -2194,12 +2195,12 @@ body.mode-female .only-female {
   height: 92px;
   margin: 0 auto 16px;
   border-radius: 26px;
-  background: linear-gradient(145deg, #083B2C 0%, #0E5A45 100%);
+  background: linear-gradient(145deg, #132844 0%, #1E3A5F 100%);
   border: 2px solid var(--gold-light);
   display: grid;
   place-items: center;
   color: #F4D587;
-  box-shadow: 0 10px 26px rgba(8, 59, 44, 0.25);
+  box-shadow: 0 10px 26px rgba(19, 40, 68, 0.25);
 }
 
 .coming-soon-pill {
@@ -2223,15 +2224,15 @@ body.mode-female .only-female {
   border-radius: var(--radius-lg);
   padding: 20px 18px;
   margin-bottom: 14px;
-  background: linear-gradient(145deg, #083B2C 0%, #0E5A45 55%, #157258 100%);
+  background: linear-gradient(145deg, #132844 0%, #1E3A5F 58%, #2A4E7D 100%);
   color: #FAF6EC;
   box-shadow: var(--shadow-md);
-  border: 1.5px solid rgba(223, 186, 99, 0.42);
+  border: 1.5px solid rgba(223, 192, 125, 0.42);
   text-align: center;
 }
 
 [data-theme="dark"] .home-welcome-card {
-  background: linear-gradient(145deg, #0C251D 0%, #133B2F 58%, #17493A 100%);
+  background: linear-gradient(145deg, #0D192B 0%, #162844 58%, #1D3559 100%);
 }
 
 .home-welcome-card::before {
@@ -2267,22 +2268,22 @@ body.mode-female .only-female {
   border: 2px solid rgba(182, 137, 43, 0.55);
   border-radius: var(--radius-lg);
   margin-bottom: 16px;
-  box-shadow: 0 10px 28px rgba(14, 90, 69, 0.12), 0 0 0 3px rgba(223, 186, 99, 0.14);
+  box-shadow: 0 10px 28px rgba(30, 58, 95, 0.12), 0 0 0 3px rgba(223, 192, 125, 0.14);
 }
 
 .spiritual-reminder-head {
-  background: linear-gradient(135deg, #083B2C 0%, #0E5A45 62%, #966D1D 100%);
+  background: linear-gradient(135deg, #132844 0%, #1E3A5F 62%, #9A7434 100%);
   color: #FFF8E7;
   padding: 12px 16px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  border-bottom: 1.5px solid rgba(223, 186, 99, 0.55);
+  border-bottom: 1.5px solid rgba(223, 192, 125, 0.55);
 }
 
 [data-theme="dark"] .spiritual-reminder-head {
-  background: linear-gradient(135deg, #092119 0%, #113C2F 62%, #6E5014 100%);
+  background: linear-gradient(135deg, #0D1829 0%, #182D4B 62%, #6E5322 100%);
 }
 
 .spiritual-reminder-head h3 {
@@ -2322,7 +2323,7 @@ body.mode-female .only-female {
 
 .tips-item.tips-closing {
   background: linear-gradient(135deg, var(--emerald-soft) 0%, var(--gold-soft) 100%);
-  border-color: rgba(14, 90, 69, 0.35);
+  border-color: rgba(30, 58, 95, 0.32);
 }
 
 .tips-num {
@@ -2368,7 +2369,7 @@ body.mode-female .only-female {
 }
 
 .daily-feature-card.essentials-card {
-  border-color: rgba(14, 90, 69, 0.38);
+  border-color: rgba(30, 58, 95, 0.34);
   border-right: 5px solid var(--emerald);
   background: linear-gradient(180deg, var(--emerald-soft) 0%, var(--surface) 28%);
 }
@@ -2380,7 +2381,7 @@ body.mode-female .only-female {
 }
 
 .daily-feature-card.rawatib-card {
-  border-color: rgba(14, 90, 69, 0.32);
+  border-color: rgba(30, 58, 95, 0.28);
   border-right: 5px solid var(--emerald-mid);
 }
 
@@ -2458,7 +2459,7 @@ body.mode-female .only-female {
   background: var(--surface);
   color: var(--text);
   font-family: var(--font-ui);
-  font-size: 0.9rem;
+  font-size: 1rem;
 }
 
 .custom-deed-item {
@@ -2562,7 +2563,7 @@ body.mode-female .only-female {
 
 .home-tile.tile-featured {
   background: linear-gradient(155deg, var(--emerald-soft) 0%, var(--surface) 72%);
-  border-color: rgba(14, 90, 69, 0.32);
+  border-color: rgba(30, 58, 95, 0.28);
 }
 
 .home-tile.tile-gold {
@@ -2585,7 +2586,7 @@ body.mode-female .only-female {
   height: 56px;
   border-radius: 20px;
   background: var(--emerald-soft);
-  border: 1.5px solid rgba(14, 90, 69, 0.2);
+  border: 1.5px solid rgba(30, 58, 95, 0.2);
   color: var(--emerald);
   display: grid;
   place-items: center;
@@ -2691,15 +2692,15 @@ body.mode-female .only-female {
   text-align: center;
   padding: 26px 18px 20px;
   border-radius: var(--radius-lg);
-  background: linear-gradient(155deg, #083B2C 0%, #0E5A45 60%, #156F56 100%);
+  background: linear-gradient(155deg, #132844 0%, #1E3A5F 60%, #274B7A 100%);
   color: #FAF6EC;
-  border: 1.5px solid rgba(223, 186, 99, 0.45);
+  border: 1.5px solid rgba(223, 192, 125, 0.45);
   box-shadow: var(--shadow-md);
   margin-bottom: 16px;
 }
 
 [data-theme="dark"] .about-profile-card {
-  background: linear-gradient(155deg, #0B231B 0%, #12382C 60%, #17493A 100%);
+  background: linear-gradient(155deg, #0D192B 0%, #162844 60%, #1D3559 100%);
 }
 
 .about-avatar {
@@ -2752,7 +2753,7 @@ body.mode-female .only-female {
 .social-icon.telegram { background: #229ED9; }
 .social-icon.linkedin { background: #0A66C2; }
 .social-icon.whatsapp { background: #25D366; }
-.social-icon.blog { background: linear-gradient(135deg, #0E5A45 0%, #B6892B 100%); }
+.social-icon.blog { background: linear-gradient(135deg, #1E3A5F 0%, #B38B45 100%); }
 .social-icon.github { background: #24292F; }
 
 /* ---------------- Virtues, Etiquette & Prohibitions ---------------- */
@@ -2880,7 +2881,8 @@ body.mode-female .only-female {
 
 /* ---------------- Responsive Tweaks ---------------- */
 @media (max-width: 480px) {
-  .brand-text p { display: none; }
+  .brand-text h1 { font-size: 0.94rem; }
+  .brand-text p { font-size: 0.72rem; color: #F2D89E; font-weight: 700; }
   .counter-tap-btn { min-height: 60px; font-size: 1rem; }
   .lap-dot { height: 32px; font-size: 0.8rem; }
   .nav-item { font-size: 0.58rem; }
