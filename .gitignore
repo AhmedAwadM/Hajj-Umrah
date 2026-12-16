@@ -36,6 +36,7 @@ test-results/
 android/.gradle/
 android/local.properties
 *.apk
+!downloads/Hajj-Umrah_RafiQ.apk
 *.aab
 
 # OS / Editor
