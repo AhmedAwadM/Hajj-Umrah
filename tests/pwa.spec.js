@@ -16,7 +16,7 @@ test.describe('رفيق الحج والعمرة — PWA E2E Suite', () => {
     await expect(page.locator('html')).toHaveAttribute('lang', 'ar');
     await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
     await expect(page.locator('#tab-home')).toHaveClass(/active/);
-    await expect(page.locator('#homeUmrahBadge')).toHaveText('0 / 11');
+    await expect(page.locator('#homeUmrahBadge')).toHaveText('0 / 12');
     await expect(page.locator('#homeDailyBadge')).toHaveText('0 / 5');
 
     // Verify manifest and its icons are served properly
@@ -44,7 +44,7 @@ test.describe('رفيق الحج والعمرة — PWA E2E Suite', () => {
   test('navigates across all bottom tabs cleanly', async ({ page }) => {
     await page.goto('/');
 
-    const tabs = ['rituals', 'schedule', 'counters', 'duas', 'home'];
+    const tabs = ['rituals', 'haramain', 'duas', 'schedule', 'counters', 'home'];
     for (const tab of tabs) {
       await page.locator(`.nav-item[data-tab="${tab}"]`).click();
       await expect(page.locator(`#tab-${tab}`)).toHaveClass(/active/);
@@ -55,40 +55,44 @@ test.describe('رفيق الحج والعمرة — PWA E2E Suite', () => {
     await page.goto('/');
     await page.locator('.nav-item[data-tab="rituals"]').click();
 
-    // All 11 steps should exist
-    await expect(page.locator('#tab-rituals article.ritual-card')).toHaveCount(11);
-    await expect(page.locator('#overallProgressText')).toHaveText('0 / 11');
+    // All 12 steps should exist (starting with البداية: بسم الله)
+    await expect(page.locator('#tab-rituals article.ritual-card')).toHaveCount(12);
+    await expect(page.locator('#overallProgressText')).toHaveText('0 / 12');
+    await expect(page.locator('#step-1')).toContainText('البداية: بسم الله');
 
-    // Open Muharramat modal
+    // Open Muharramat modal (verify title without التسعة and new items included)
     await page.locator('#btnOpenMuharramat').click();
     await expect(page.locator('#muharramatModal')).toHaveClass(/open/);
+    await expect(page.locator('#muhTitle')).toHaveText('⚠️ محظورات الإحرام');
+    await expect(page.locator('#muharramatModal')).toContainText('الفسوق والجدال');
     await page.locator('#muharramatModal .modal-close').click();
     await expect(page.locator('#muharramatModal')).not.toHaveClass(/open/);
 
     // Complete Step 1
     await page.locator('[data-complete-step="1"]').click();
-    await expect(page.locator('#overallProgressText')).toHaveText('1 / 11');
+    await expect(page.locator('#overallProgressText')).toHaveText('1 / 12');
 
-    // Open Step 6 (Tawaf) via stepper and increment Tawaf 3 times
-    await page.locator('#stepperStrip [data-step="6"], #stepperStrip button').nth(5).click();
+    // Open Step 7 (Tawaf) via stepper and increment Tawaf 3 times
+    await page.locator('#stepperStrip [data-pill-step="7"]').click();
     const tapTawaf = page.locator('#btnTapTawaf');
     await tapTawaf.click();
     await tapTawaf.click();
     await tapTawaf.click();
 
-    // Open Step 9 (Sa'i) and increment twice
-    await page.locator('#stepperStrip [data-step="9"], #stepperStrip button').nth(8).click();
+    // Open Step 10 (Sa'i), verify Safa/Marwa counter was removed, and increment twice
+    await page.locator('#stepperStrip [data-pill-step="10"]').click();
+    await expect(page.locator('#widget-safaMarwa')).toHaveCount(0);
     const tapSai = page.locator('#btnTapSai');
     await tapSai.click();
     await tapSai.click();
 
     // Reload and verify persistence via localStorage
     await page.reload();
-    await expect(page.locator('#overallProgressText')).toHaveText('1 / 11');
+    await expect(page.locator('#overallProgressText')).toHaveText('1 / 12');
 
     // Verify synced values on Home badges
     await page.locator('.nav-item[data-tab="home"]').click();
-    await expect(page.locator('#homeUmrahBadge')).toHaveText('1 / 11');
+    await expect(page.locator('#homeUmrahBadge')).toHaveText('1 / 12');
     await expect(page.locator('#homeCountersBadge')).toContainText('3/7');
     await expect(page.locator('#homeCountersBadge')).toContainText('2/7');
   });
@@ -162,43 +166,48 @@ test.describe('رفيق الحج والعمرة — PWA E2E Suite', () => {
     await expect(page.locator('#settingsModal')).not.toHaveClass(/open/);
   });
 
-  test('opens Virtues, Etiquette & Prohibitions (8 sections) with quick-jump pills and About Me Blog link', async ({ page }) => {
+  test('opens Haramain (Makkah & Madinah) chooser hub, city sub-views, and About Me Blog link', async ({ page }) => {
     await page.goto('/');
 
-    // Navigate to Virtues, Etiquette & Prohibitions tab via home tile
-    await page.locator('.home-tile[data-switch-tab="virtues"]').click();
-    await expect(page.locator('#tab-virtues')).toHaveClass(/active/);
+    // Verify Home tiles order: Hajj -> Umrah -> Haramain -> Duas -> Schedule -> Counters -> About
+    const tileTabs = await page.locator('.home-tiles-grid .home-tile').evaluateAll((els) =>
+      els.map((el) => el.getAttribute('data-switch-tab'))
+    );
+    expect(tileTabs).toEqual(['hajj', 'rituals', 'haramain', 'duas', 'schedule', 'counters', 'about']);
 
-    // Verify all 8 sections and 8 quick-jump pills exist
-    await expect(page.locator('#tab-virtues details.virtues-section-card')).toHaveCount(8);
-    await expect(page.locator('#tab-virtues [data-virtue-target]')).toHaveCount(8);
+    // Navigate to Haramain (Makkah & Madinah) via home tile
+    await page.locator('.home-tile[data-switch-tab="haramain"]').click();
+    await expect(page.locator('#tab-haramain')).toHaveClass(/active/);
+    await expect(page.locator('#haramainChooser')).toHaveClass(/active/);
+    await expect(page.locator('#haramainChooser .haramain-city-card')).toHaveCount(2);
 
-    const targets = [
-      'v-hajj',
-      'v-umrah',
-      'v-makkah',
-      'v-madinah',
-      'v-haram-etiquette',
-      'v-nabawi-etiquette',
-      'v-haramain-prohibitions',
-      'v-ihram-prohibitions',
-    ];
+    // Open Makkah sub-view and verify populated sections
+    await page.locator('#haramainChooser [data-haramain-city="makkah"]').click();
+    await expect(page.locator('#haramain-makkah')).toHaveClass(/active/);
+    await expect(page.locator('#haramain-makkah details.virtues-section-card')).toHaveCount(4);
+    await expect(page.locator('#makkah-deeds')).toContainText('طواف الوداع');
+    await expect(page.locator('#makkah-etiquette')).toContainText('باب بني شيبة');
 
-    for (const target of targets) {
-      const pill = page.locator(`#tab-virtues [data-virtue-target="${target}"]`);
-      await pill.click();
-      await expect(pill).toHaveClass(/active/);
-      await expect(page.locator(`#${target}`)).toHaveAttribute('open', '');
-    }
+    // Switch to Madinah sub-view and verify populated sections
+    await page.locator('#haramain-makkah [data-haramain-city="madinah"]').click();
+    await expect(page.locator('#haramain-madinah')).toHaveClass(/active/);
+    await expect(page.locator('#haramain-madinah details.virtues-section-card')).toHaveCount(4);
+    await expect(page.locator('#madinah-etiquette')).toContainText('تحية المسجد');
+    await expect(page.locator('#madinah-deeds')).toContainText('زيارة مسجد قباء');
 
-    // Check no horizontal overflow on Virtues tab
-    const hasVirtuesOverflow = await page.evaluate(
+    // Return to Haramain chooser
+    await page.locator('#haramain-madinah [data-haramain-city="chooser"]').click();
+    await expect(page.locator('#haramainChooser')).toHaveClass(/active/);
+
+    // Check no horizontal overflow on Haramain tab
+    const hasOverflow = await page.evaluate(
       () => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1
     );
-    expect(hasVirtuesOverflow).toBeFalsy();
+    expect(hasOverflow).toBeFalsy();
 
-    // Return home and open About Me tab to verify Blog link
+    // Return home and verify About Me bearded SVG icon and Blog link
     await page.locator('.nav-item[data-tab="home"]').click();
+    await expect(page.locator('.home-tile[data-switch-tab="about"] svg')).toBeVisible();
     await page.locator('.home-tile[data-switch-tab="about"]').click();
     await expect(page.locator('#tab-about')).toHaveClass(/active/);
 
@@ -229,7 +238,7 @@ test.describe('رفيق الحج والعمرة — PWA E2E Suite', () => {
     await page.reload();
 
     await expect(page.locator('#tab-home')).toHaveClass(/active/);
-    await expect(page.locator('#homeUmrahBadge')).toHaveText('0 / 11');
+    await expect(page.locator('#homeUmrahBadge')).toHaveText('0 / 12');
 
     // Restore online state
     await context.setOffline(false);

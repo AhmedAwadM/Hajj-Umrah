@@ -1680,6 +1680,95 @@ body.mode-female .only-female {
   color: var(--emerald);
 }
 
+/* ---------------- Haramain (Makkah & Madinah) Chooser ---------------- */
+.haramain-city-view {
+  display: none;
+}
+
+.haramain-city-view.active {
+  display: block;
+  animation: fadeSlideIn 0.2s ease;
+}
+
+.haramain-chooser-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.haramain-city-card {
+  appearance: none;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  border-radius: 22px;
+  padding: 20px 14px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.haramain-city-card:active {
+  transform: scale(0.98);
+}
+
+.haramain-city-card.city-makkah {
+  border-color: rgba(196, 154, 44, 0.45);
+  background: linear-gradient(160deg, var(--surface) 0%, rgba(196, 154, 44, 0.08) 100%);
+}
+
+.haramain-city-card.city-madinah {
+  border-color: rgba(15, 92, 69, 0.4);
+  background: linear-gradient(160deg, var(--surface) 0%, rgba(15, 92, 69, 0.08) 100%);
+}
+
+.haramain-city-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  background: var(--surface-alt);
+  box-shadow: var(--shadow-sm);
+}
+
+.haramain-city-title {
+  margin: 2px 0 0;
+  font-size: 1.05rem;
+  font-weight: 900;
+  color: var(--text-primary);
+}
+
+.haramain-city-sub {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+.haramain-city-cta {
+  margin-top: auto;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  background: var(--emerald-soft);
+  color: var(--emerald);
+}
+
+.city-makkah .haramain-city-cta {
+  background: rgba(196, 154, 44, 0.16);
+  color: var(--gold-dark, #9A7214);
+}
+
 /* ---------------- Bottom Navigation ---------------- */
 .bottom-nav {
   position: fixed;
@@ -1697,8 +1786,8 @@ body.mode-female .only-female {
   max-width: 880px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 3px;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 2px;
 }
 
 .nav-item {
@@ -1706,17 +1795,19 @@ body.mode-female .only-female {
   border: none;
   background: transparent;
   color: var(--text-muted);
-  padding: 6px 3px;
+  padding: 5px 2px;
   border-radius: 13px;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 3px;
   font-family: var(--font-ui);
-  font-size: 0.72rem;
+  font-size: 0.68rem;
   font-weight: 700;
-  white-space: nowrap;
+  line-height: 1.2;
+  text-align: center;
   cursor: pointer;
   touch-action: manipulation;
   transition: all 0.16s ease;
@@ -2792,6 +2883,6 @@ body.mode-female .only-female {
   .brand-text p { display: none; }
   .counter-tap-btn { min-height: 60px; font-size: 1rem; }
   .lap-dot { height: 32px; font-size: 0.8rem; }
-  .nav-item { font-size: 0.67rem; }
+  .nav-item { font-size: 0.58rem; }
   .home-tile { min-height: 146px; padding: 15px 10px 13px; border-radius: 22px; }
 }

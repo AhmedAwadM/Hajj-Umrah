@@ -7,17 +7,18 @@
   const STORAGE_KEY = 'umrah_guide_state_v1';
 
   const STEP_META = [
-    { id: 1, short: 'الاستعداد', title: '1. الاستعداد قبل الإحرام' },
-    { id: 2, short: 'الإحرام', title: '2. الإحرام والنية من الميقات' },
-    { id: 3, short: 'التلبية', title: '3. التلبية' },
-    { id: 4, short: 'دخول مكة', title: '4. دخول مكة والاغتسال' },
-    { id: 5, short: 'المسجد الحرام', title: '5. دخول المسجد الحرام ورؤية الكعبة' },
-    { id: 6, short: 'الطواف 7', title: '6. الطواف بالبيت العتيق (7 أشواط)' },
-    { id: 7, short: 'الركعتان', title: '7. صلاة ركعتي الطواف' },
-    { id: 8, short: 'زمزم', title: '8. الشرب من ماء زمزم' },
-    { id: 9, short: 'السعي 7', title: '9. السعي بين الصفا والمروة (7 أشواط)' },
-    { id: 10, short: 'التحلل', title: '10. التحلل (الحلق أو التقصير)' },
-    { id: 11, short: 'صفحة جديدة', title: '11. بداية صفحة جديدة مع الله' }
+    { id: 1, short: 'البداية', title: '1. البداية: بسم الله' },
+    { id: 2, short: 'الاستعداد', title: '2. الاستعداد قبل الإحرام' },
+    { id: 3, short: 'الإحرام', title: '3. الإحرام والنية من الميقات' },
+    { id: 4, short: 'التلبية', title: '4. التلبية' },
+    { id: 5, short: 'دخول مكة', title: '5. دخول مكة والاغتسال' },
+    { id: 6, short: 'المسجد الحرام', title: '6. دخول المسجد الحرام ورؤية الكعبة' },
+    { id: 7, short: 'الطواف 7', title: '7. الطواف بالبيت العتيق (7 أشواط)' },
+    { id: 8, short: 'الركعتان', title: '8. صلاة ركعتي الطواف' },
+    { id: 9, short: 'زمزم', title: '9. الشرب من ماء زمزم' },
+    { id: 10, short: 'السعي 7', title: '10. السعي بين الصفا والمروة (7 أشواط)' },
+    { id: 11, short: 'التحلل', title: '11. التحلل (الحلق أو التقصير)' },
+    { id: 12, short: 'صفحة جديدة', title: '12. بداية صفحة جديدة مع الله' }
   ];
 
   const COUNTER_CONFIG = {
@@ -26,7 +27,6 @@
     tawafDhikr: { max: 0, step: 1, label: 'الذكر في الطواف' },
     zamzam: { max: 3, step: 1, label: 'شرب ماء زمزم' },
     sai: { max: 7, step: 1, label: 'أشواط السعي' },
-    safaMarwa: { max: 3, step: 1, label: 'ذكر الصفا والمروة' },
     dailyDhikr: { max: 0, step: 1, label: 'الذكر اليومي' },
     dailySalawat: { max: 0, step: 1, label: 'الصلاة على النبي ﷺ' },
     duhaPrayer: { max: 8, step: 2, label: 'صلاة الضحى' },
@@ -116,7 +116,6 @@
       tawafDhikr: 0,
       zamzam: 0,
       sai: 0,
-      safaMarwa: 0,
       dailyDhikr: 0,
       dailySalawat: 0,
       duhaPrayer: 0,
@@ -382,10 +381,22 @@
   }
 
   // ---------------- Tabs & Navigation ----------------
+  function showHaramainCity(city) {
+    const target = city === 'makkah' ? 'haramain-makkah' : city === 'madinah' ? 'haramain-madinah' : 'haramainChooser';
+    document.querySelectorAll('.haramain-city-view').forEach((view) => {
+      view.classList.toggle('active', view.id === target);
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
   function switchTab(tabName) {
-    const validTabs = ['home', 'rituals', 'schedule', 'counters', 'duas', 'virtues', 'hajj', 'about'];
-    const targetTab = validTabs.includes(tabName) ? tabName : 'home';
+    const normalized = tabName === 'virtues' ? 'haramain' : tabName;
+    const validTabs = ['home', 'hajj', 'rituals', 'haramain', 'duas', 'schedule', 'counters', 'about'];
+    const targetTab = validTabs.includes(normalized) ? normalized : 'home';
     state.activeTab = targetTab;
+    if (targetTab === 'haramain') {
+      showHaramainCity('chooser');
+    }
     document.querySelectorAll('.tab-panel').forEach((panel) => {
       panel.classList.toggle('active', panel.id === 'tab-' + targetTab);
     });
@@ -480,8 +491,8 @@
     state.completedSteps[stepId] = nextVal;
     triggerVibrate(nextVal ? 'step' : 'tap');
 
-    // Keep Step 7 two-rakah checkbox in sync with step completion button
-    if (stepId === 7) {
+    // Keep Step 8 two-rakah checkbox in sync with step completion button
+    if (stepId === 8) {
       state.checks.tawaf_two_rakahs = nextVal;
       const cb = document.querySelector('input[data-check="tawaf_two_rakahs"]');
       if (cb) {
@@ -491,14 +502,14 @@
       }
     }
 
-    if (nextVal && stepId === 2) {
-      showToast('تم تفعيل حالة الإحرام — انتبه لمحظورات الإحرام الـ 9');
-    } else if (nextVal && stepId === 7) {
+    if (nextVal && stepId === 3) {
+      showToast('تم تفعيل حالة الإحرام — انتبه لمحظورات الإحرام');
+    } else if (nextVal && stepId === 8) {
       showToast('🕌 تقبّل الله ركعتي الطواف!');
-    } else if (nextVal && stepId === 10) {
+    } else if (nextVal && stepId === 11) {
       triggerVibrate('complete');
       showToast('🕋 تقبّل الله عمرتك وغفر ذنبك — انتقل الآن لبداية صفحة جديدة!');
-    } else if (nextVal && stepId === 11) {
+    } else if (nextVal && stepId === 12) {
       triggerVibrate('complete');
       showToast('✨ تقبّل الله عمرتك وبارك لك في صفحتك الجديدة مع الله!');
     }
@@ -521,8 +532,8 @@
 
         const doneBtn = card.querySelector(`[data-complete-step="${step.id}"]`);
         if (doneBtn) {
-          doneBtn.classList.toggle('btn-done', isDone || step.id === 11);
-          doneBtn.classList.toggle('btn-outline', !isDone && step.id !== 11);
+          doneBtn.classList.toggle('btn-done', isDone || step.id === 12);
+          doneBtn.classList.toggle('btn-outline', !isDone && step.id !== 12);
         }
       }
 
@@ -553,20 +564,20 @@
     const badgeText = document.getElementById('ihramStatusText');
     if (badge && badgeText) {
       badge.classList.remove('state-ihram', 'state-done');
-      if (state.completedSteps[10]) {
+      if (state.completedSteps[11]) {
         badge.classList.add('state-done');
         badgeText.textContent = 'أتممت العمرة وتحلّلت بحمد الله ✨';
-      } else if (state.completedSteps[2] || state.counters.talbiyah > 0 || state.counters.tawaf > 0 || state.counters.sai > 0) {
+      } else if (state.completedSteps[3] || state.counters.talbiyah > 0 || state.counters.tawaf > 0 || state.counters.sai > 0) {
         badge.classList.add('state-ihram');
-        badgeText.textContent = 'محرم الآن — اضغط لمراجعة المحظورات (9)';
+        badgeText.textContent = 'محرم الآن — اضغط لمراجعة محظورات الإحرام';
       } else {
         badgeText.textContent = 'قبل الإحرام — أنت حلال الآن';
       }
     }
 
-    // Celebration Banner in Step 10
+    // Celebration Banner in Step 11
     const cel = document.getElementById('umrahCelebration');
-    if (cel) cel.style.display = state.completedSteps[10] ? 'block' : 'none';
+    if (cel) cel.style.display = state.completedSteps[11] ? 'block' : 'none';
     renderHomeBadges();
   }
 
@@ -602,17 +613,12 @@
     state.counters[key] = val;
     state.lastActiveCounter = key;
 
-    // Special side effects for Sa'i: reset Safa/Marwa 3x counter when moving to next lap
-    if (key === 'sai' && val > oldVal && val < 7) {
-      state.counters.safaMarwa = 0;
-    }
-
     // Undo step auto-completion if user decrements Tawaf/Sa'i back below 7
     if (key === 'tawaf' && val < 7 && oldVal === 7) {
-      state.completedSteps[6] = false;
+      state.completedSteps[7] = false;
     }
     if (key === 'sai' && val < 7 && oldVal === 7) {
-      state.completedSteps[9] = false;
+      state.completedSteps[10] = false;
     }
 
     // Celebrations & auto step completion
@@ -623,15 +629,13 @@
     if (cfg.max > 0 && val === cfg.max) {
       triggerVibrate('complete');
       if (key === 'tawaf') {
-        state.completedSteps[6] = true;
+        state.completedSteps[7] = true;
         showToast('🕋 تقبّل الله! أتممت 7 أشواط طواف — غطّ كتفيك وصلِّ الركعتين');
       } else if (key === 'sai') {
-        state.completedSteps[9] = true;
+        state.completedSteps[10] = true;
         showToast('⛰️ تقبّل الله! أتممت 7 أشواط سعي عند المروة — توجه للتحلل');
       } else if (key === 'zamzam') {
         showToast('💧 هنيئاً مريئاً! لا تنسَ دعاء زمزم والسنة المنسية');
-      } else if (key === 'safaMarwa') {
-        showToast('🤲 أتممت 3 مرات من الذكر والدعاء — توكل على الله في الشوط');
       } else if (key === 'duhaPrayer') {
         showToast('☀️ ما شاء الله! أتممت 8 ركعات من صلاة الضحى!');
       }
@@ -1517,7 +1521,7 @@
         state.checks[key] = cb.checked;
         if (item) item.classList.toggle('checked', cb.checked);
         if (key === 'tawaf_two_rakahs') {
-          state.completedSteps[7] = cb.checked;
+          state.completedSteps[8] = cb.checked;
           renderStepStates();
           if (cb.checked) showToast('🕌 تقبّل الله ركعتي الطواف!');
         }
@@ -1576,7 +1580,7 @@
     state.completedSteps = {};
     state.checks = {};
     state.activeStep = 1;
-    const umrahCounters = ['talbiyah', 'tawaf', 'tawafDhikr', 'zamzam', 'sai', 'safaMarwa'];
+    const umrahCounters = ['talbiyah', 'tawaf', 'tawafDhikr', 'zamzam', 'sai'];
     umrahCounters.forEach((k) => {
       state.counters[k] = 0;
     });
@@ -1748,6 +1752,13 @@
           addPersonalItem('wishes', found.text);
           showToast('✓ أُضيف الدعاء إلى قائمة "بماذا أدعو"');
         }
+        return;
+      }
+
+      // Haramain city chooser (Makkah / Madinah / back to chooser)
+      const haramainBtn = e.target.closest('[data-haramain-city]');
+      if (haramainBtn) {
+        showHaramainCity(haramainBtn.dataset.haramainCity);
         return;
       }
 
@@ -2100,7 +2111,7 @@
     handleVolumeKey: function (delta) {
       let targetKey = state.lastActiveCounter || 'tawaf';
       if (state.activeTab === 'rituals') {
-        const map = { 3: 'talbiyah', 6: 'tawaf', 8: 'zamzam', 9: 'sai' };
+        const map = { 4: 'talbiyah', 7: 'tawaf', 9: 'zamzam', 10: 'sai' };
         if (map[state.activeStep]) targetKey = map[state.activeStep];
       } else if (state.activeTab === 'schedule') {
         targetKey = state.lastActiveCounter === 'quran' ? 'quran' : 'dailyDhikr';

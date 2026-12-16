@@ -74,7 +74,7 @@
         <div class="install-banner-actions">
           <button type="button" class="btn btn-primary" id="btnPwaInstall" style="display:none;padding:7px 12px;font-size:0.82rem;">📲 تثبيت كتطبيق</button>
           <button type="button" class="btn btn-primary" id="btnIosGuide" style="display:none;padding:7px 12px;font-size:0.82rem;">🍏 تثبيت للآيفون</button>
-          <a class="btn btn-gold" id="btnApkDownload" href="downloads/UmrahGuide.apk" download="UmrahGuide.apk" style="display:none;padding:7px 12px;font-size:0.82rem;text-decoration:none;">📥 تحميل APK للأندرويد</a>
+          <a class="btn btn-gold external-link" id="btnApkDownload" href="https://drive.google.com/drive/folders/1ylT4W-OWP49q9oTcloXL7pWM2HacZK1j" target="_blank" rel="noopener noreferrer" style="display:none;padding:7px 12px;font-size:0.82rem;text-decoration:none;">📥 تحميل APK للأندرويد</a>
           <button type="button" class="modal-close" id="btnDismissInstall" title="إخفاء" style="width:30px;height:30px;font-size:0.9rem;">✕</button>
         </div>
       </div>
@@ -115,11 +115,32 @@
 
       <!-- Rounded Tiles Grid for All Sections -->
       <div class="home-tiles-grid" role="navigation" aria-label="أقسام التطبيق">
+        <button type="button" class="home-tile tile-gold" data-switch-tab="hajj">
+          <div class="home-tile-icon">🕌</div>
+          <h3 class="home-tile-title">مناسك الحج</h3>
+          <p class="home-tile-sub">الدليل التفاعلي لمناسك الحج</p>
+          <span class="home-tile-badge badge-gold">قريباً بإذن الله</span>
+        </button>
+
         <button type="button" class="home-tile tile-featured" data-switch-tab="rituals">
           <div class="home-tile-icon">🕋</div>
           <h3 class="home-tile-title">مناسك العمرة</h3>
-          <p class="home-tile-sub">11 خطوة بالترتيب + فيديوهات + عدادات</p>
-          <span class="home-tile-badge" id="homeUmrahBadge">0 / 11</span>
+          <p class="home-tile-sub">12 خطوة بالترتيب + محظورات الإحرام + عدادات</p>
+          <span class="home-tile-badge" id="homeUmrahBadge">0 / 12</span>
+        </button>
+
+        <button type="button" class="home-tile" data-switch-tab="haramain">
+          <div class="home-tile-icon">🌟</div>
+          <h3 class="home-tile-title">أعمال وفضائل مكة والمدينة</h3>
+          <p class="home-tile-sub">مكة المكرمة • المدينة المنورة (الفضائل والآداب والمحظورات)</p>
+          <span class="home-tile-badge" style="direction:rtl;">الحرمان الشريفان</span>
+        </button>
+
+        <button type="button" class="home-tile" data-switch-tab="duas">
+          <div class="home-tile-icon">🤲</div>
+          <h3 class="home-tile-title">الأدعية والمكتبة</h3>
+          <p class="home-tile-sub">قائمة دعواتي + جوامع الدعاء + كتب ومحاضرات</p>
+          <span class="home-tile-badge" id="homeDuasBadge" style="direction:rtl;">دعواتي: 0</span>
         </button>
 
         <button type="button" class="home-tile" data-switch-tab="schedule">
@@ -136,30 +157,34 @@
           <span class="home-tile-badge" id="homeCountersBadge">0/7 • 0/7</span>
         </button>
 
-        <button type="button" class="home-tile" data-switch-tab="duas">
-          <div class="home-tile-icon">🤲</div>
-          <h3 class="home-tile-title">الأدعية والمكتبة</h3>
-          <p class="home-tile-sub">قائمة دعواتي + جوامع الدعاء + كتب ومحاضرات</p>
-          <span class="home-tile-badge" id="homeDuasBadge" style="direction:rtl;">دعواتي: 0</span>
-        </button>
-
-        <button type="button" class="home-tile" data-switch-tab="virtues">
-          <div class="home-tile-icon">💛</div>
-          <h3 class="home-tile-title">الفضائل والآداب والمحظورات</h3>
-          <p class="home-tile-sub">فضل الحج والعمرة ومكة والمدينة • الآداب • المحظورات</p>
-          <span class="home-tile-badge" style="direction:rtl;">8 أبواب شاملة</span>
-        </button>
-
-        <button type="button" class="home-tile tile-gold" data-switch-tab="hajj">
-          <div class="home-tile-icon">🕌</div>
-          <h3 class="home-tile-title">مناسك الحج</h3>
-          <p class="home-tile-sub">الدليل التفاعلي لمناسك الحج</p>
-          <span class="home-tile-badge badge-gold">قريباً بإذن الله</span>
-        </button>
-
         <button type="button" class="home-tile tile-wide" data-switch-tab="about">
           <div style="display:flex;align-items:center;gap:12px;">
-            <div class="home-tile-icon" style="width:50px;height:50px;font-size:1.4rem;">👤</div>
+            <div class="home-tile-icon" style="width:52px;height:52px;padding:4px;" aria-hidden="true">
+              <svg viewBox="0 0 64 64" width="44" height="44" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="32" cy="32" r="30" fill="#E8F3EE"/>
+                <!-- Neck & Shoulders -->
+                <path d="M16 56c2-9 9-13 16-13s14 4 16 13" fill="#0F5C45"/>
+                <rect x="27" y="40" width="10" height="8" rx="4" fill="#F2C39B"/>
+                <!-- Ears -->
+                <circle cx="17.5" cy="30" r="4" fill="#F2C39B"/>
+                <circle cx="46.5" cy="30" r="4" fill="#F2C39B"/>
+                <!-- Face -->
+                <path d="M18 26c0-9 6-15 14-15s14 6 14 15v5c0 9-6.5 16-14 16s-14-7-14-16v-5z" fill="#FAD2AE"/>
+                <!-- Hair -->
+                <path d="M17 26c0-10 6.5-17 15-17 9.5 0 15 6.5 15 17 0 1-.5 2-1.2 2-1-5-3.5-9-7.8-10.5-3.5 1.8-8.5 1.8-12 0-4.3 1.5-6.8 5.5-7.8 10.5-.7 0-1.2-1-1.2-2z" fill="#2C2523"/>
+                <!-- Eyebrows -->
+                <path d="M22.5 24.5c1.5-1.2 3.8-1.2 5.2 0" stroke="#2C2523" stroke-width="2" stroke-linecap="round"/>
+                <path d="M36.3 24.5c1.4-1.2 3.7-1.2 5.2 0" stroke="#2C2523" stroke-width="2" stroke-linecap="round"/>
+                <!-- Smiling Eyes -->
+                <circle cx="25.2" cy="28.5" r="2" fill="#2C2523"/>
+                <circle cx="38.8" cy="28.5" r="2" fill="#2C2523"/>
+                <!-- Beard -->
+                <path d="M18 30.5c0 10 6.2 18.5 14 18.5s14-8.5 14-18.5c-1.5 2.5-3.5 4.2-6 5-2.2-1.8-5-2.5-8-2.5s-5.8.7-8 2.5c-2.5-.8-4.5-2.5-6-5z" fill="#2C2523"/>
+                <!-- Happy Smile -->
+                <path d="M27.2 37.2c1.4 2.2 3 3.1 4.8 3.1s3.4-.9 4.8-3.1h-9.6z" fill="#FFFFFF"/>
+                <path d="M26.5 36.8c1.6 2.7 3.5 3.8 5.5 3.8s3.9-1.1 5.5-3.8" stroke="#2C2523" stroke-width="1.3" stroke-linecap="round"/>
+              </svg>
+            </div>
             <div>
               <h3 class="home-tile-title">عني — م. أحمد عوض</h3>
               <p class="home-tile-sub">تيليجرام • لينكدإن • واتساب • المدونة</p>
@@ -203,9 +228,9 @@
         <div class="hero-progress-row">
           <div class="hero-progress-title">
             رحلة العمرة
-            <strong id="currentStageTitle">1. الاستعداد قبل الإحرام</strong>
+            <strong id="currentStageTitle">1. البداية: بسم الله</strong>
           </div>
-          <div class="hero-progress-count" id="overallProgressText">0 / 11</div>
+          <div class="hero-progress-count" id="overallProgressText">0 / 12</div>
         </div>
 
         <div class="progress-track" aria-hidden="true">
@@ -213,9 +238,9 @@
         </div>
 
         <div class="hero-quick-links">
-          <button type="button" class="hero-chip" data-jump-step="6">🕋 عداد الطواف (<span dir="ltr"><span data-sync="tawaf">0</span> / 7</span>)</button>
-          <button type="button" class="hero-chip" data-jump-step="9">⛰️ عداد السعي (<span dir="ltr"><span data-sync="sai">0</span> / 7</span>)</button>
-          <button type="button" class="hero-chip" id="btnOpenMuharramat">⚠️ المحظورات (9)</button>
+          <button type="button" class="hero-chip" data-jump-step="7">🕋 عداد الطواف (<span dir="ltr"><span data-sync="tawaf">0</span> / 7</span>)</button>
+          <button type="button" class="hero-chip" data-jump-step="10">⛰️ عداد السعي (<span dir="ltr"><span data-sync="sai">0</span> / 7</span>)</button>
+          <button type="button" class="hero-chip" id="btnOpenMuharramat">⚠️ محظورات الإحرام</button>
           <button type="button" class="hero-chip" data-switch-tab="duas">🤲 قائمة دعواتي</button>
         </div>
       </div>
@@ -275,10 +300,56 @@
         </div>
       </details>
 
-      <!-- ================= STEP 1 ================= -->
+      <!-- ================= STEP 1: البداية: بسم الله ================= -->
       <article class="ritual-card expanded active-ritual" id="step-1" data-step="1">
         <div class="ritual-header" data-toggle-step="1">
           <div class="ritual-num">1</div>
+          <div class="ritual-head-info">
+            <div class="ritual-tags">
+              <span class="tag tag-sunnah">بداية الرحلة</span>
+              <span class="tag tag-new-page">النية والسفر</span>
+            </div>
+            <h2 class="ritual-title">البداية: بسم الله</h2>
+            <p class="ritual-subtitle">دعاء السفر، تجديد النية وإخلاص العبادة لله، وفضل العمرة</p>
+          </div>
+          <div class="ritual-chevron">▾</div>
+        </div>
+        <div class="ritual-body">
+          <!-- 1- دعاء السفر -->
+          <div class="dhikr-card emerald-dhikr" style="margin-top:12px;">
+            <div class="dhikr-label">
+              <span>1- دعاء السفر (يكبّر ثلاثاً ثم يقول)</span>
+              <button type="button" class="copy-mini-btn" data-copy-text="الله أكبر، الله أكبر، الله أكبر، سبحان الذي سخّر لنا هذا وما كنا له مقرنين، وإنا إلى ربنا لمنقلبون، اللهم إنا نسألك في سفرنا هذا البر والتقوى، ومن العمل ما ترضى، اللهم هوّن علينا سفرنا هذا واطوِ عنا بعده، اللهم أنت الصاحب في السفر والخليفة في الأهل، اللهم إني أعوذ بك من وعثاء السفر وكآبة المنظر وسوء المنقلب في المال والأهل">نسخ</button>
+            </div>
+            <p class="dhikr-note" style="margin-top:0;margin-bottom:6px;">كان النبي ﷺ إذا شرع في السفر كبّر ثلاثاً، ثم قال:</p>
+            <p class="dhikr-text">«سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ، وَإِنَّا إِلَى رَبِّنَا لَمُنْقَلِبُونَ، اللَّهُمَّ إِنَّا نَسْأَلُكَ فِي سَفَرِنَا هَذَا الْبِرَّ وَالتَّقْوَى، وَمِنَ الْعَمَلِ مَا تَرْضَى، اللَّهُمَّ هَوِّنْ عَلَيْنَا سَفَرَنَا هَذَا وَاطْوِ عَنَّا بُعْدَهُ، اللَّهُمَّ أَنْتَ الصَّاحِبُ فِي السَّفَرِ، وَالْخَلِيفَةُ فِي الْأَهْلِ، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ وَعْثَاءِ السَّفَرِ، وَكَآبَةِ الْمَنْظَرِ، وَسُوءِ الْمُنْقَلَبِ فِي الْمَالِ وَالْأَهْلِ»</p>
+            <p class="dhikr-note">وإذا رجع قالهنّ وزاد فيهنّ: <strong>«آيِبُونَ، تَائِبُونَ، عَابِدُونَ، لِرَبِّنَا حَامِدُونَ»</strong>.</p>
+          </div>
+
+          <!-- 2- تجديد النية وإخلاص العبادة لله -->
+          <div class="hadith-card">
+            <h4>2- تجديد النية وإخلاص العبادة لله</h4>
+            <p><strong>«إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى، فَمَنْ كَانَتْ هِجْرَتُهُ إِلَى اللَّهِ وَرَسُولِهِ فَهِجْرَتُهُ إِلَى اللَّهِ وَرَسُولِهِ، وَمَنْ كَانَتْ هِجْرَتُهُ إِلَى دُنْيَا يُصِيبُهَا أَوِ امْرَأَةٍ يَنْكِحُهَا فَهِجْرَتُهُ إِلَى مَا هَاجَرَ إِلَيْهِ»</strong>.</p>
+          </div>
+
+          <!-- 3- فضل العمرة -->
+          <div class="callout sunnah-gem">
+            <strong class="callout-title">✨ 3- فضل العمرة</strong>
+            • عن أبي هريرة رضي الله عنه: <strong>«العمرة إلى العمرة كفارة لما بينهما، والحج المبرور ليس له جزاء إلا الجنة»</strong>.<br>
+            • عن ابن مسعود رضي الله عنه: <strong>«تابعوا بين الحج والعمرة فإنهما ينفيان الفقر والذنوب كما ينفي الكير خبث الحديد والذهب والفضة»</strong>.
+          </div>
+
+          <div class="ritual-footer">
+            <button type="button" class="btn btn-outline" data-complete-step="1">✓ توكلت على الله</button>
+            <button type="button" class="btn btn-primary" data-next-step="2">التالي: الاستعداد قبل الإحرام ⟵</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- ================= STEP 2 ================= -->
+      <article class="ritual-card" id="step-2" data-step="2">
+        <div class="ritual-header" data-toggle-step="2">
+          <div class="ritual-num">2</div>
           <div class="ritual-head-info">
             <div class="ritual-tags">
               <span class="tag tag-sunnah">سنن الاستعداد</span>
@@ -299,7 +370,9 @@
               <input type="checkbox" data-check="prep_clean">
               <div class="check-content">
                 <strong>1. التنظف والتطيب</strong>
-                يُستحب الاغتسال والطهارة للرجال والنساء (حتى الحائض والنفساء)، ويُسن حلق شعر العانة وإزالة شعر الإبط وتقليم الأظافر، وتطييب البدن والرأس واللحية بالعطر <em>دون أن يمس الطيب ملابس الإحرام</em> (فإن أصاب الثوب وبقي بعد خلعه لم يجز لبسه ثانية).
+                يُستحب الاغتسال والطهارة للرجال والنساء (حتى الحائض والنفساء)، ويُسن حلق شعر العانة وإزالة شعر الإبط وتقليم الأظافر، و<strong>التطيب في البدن بما تبقى عينه لا الثوب</strong>:
+                <br>• يُكره التطيب في الثوب خروجاً من الخلاف لمن يحرّمه، ولكن لو تطيّب في الثوب ثم خلعه لا يجوز لبسه مرة أخرى إلا بعد غسله وإزالة الطيب عنه.
+                <br>• ويحرم بعد إحرامه تعمد مسّ الطيب الذي على بدنه، أو نقله من موضع لآخر على بدنه بيده، إلا أن ينتقل هو بعرق مثلاً.
               </div>
             </label>
 
@@ -323,8 +396,8 @@
             <label class="check-item">
               <input type="checkbox" data-check="prep_ihram_prayer">
               <div class="check-content">
-                <strong>4. صلاة الإحرام (فريضة أو ركعتان)</strong>
-                إذا وافق وقت ارتداء ملابس الإحرام وقت صلاة فريضة صلاها، وإلا يُسن للمعتمر أن يصلي ركعتين ينوي بهما ما يناسب الحال كصلاة الضحى أو سنة الوضوء.
+                <strong>4. صلاة الإحرام (فريضة أو نافلة)</strong>
+                يكون الإحرام عقب صلاة فريضة فيكتفي بها، أو نافلة مقيدة، أو نافلة مطلقة في غير وقت النهي.
               </div>
             </label>
           </div>
@@ -335,23 +408,23 @@
           </div>
 
           <div class="ritual-footer">
-            <button type="button" class="btn btn-outline" data-complete-step="1">✓ تم الاستعداد</button>
-            <button type="button" class="btn btn-primary" data-next-step="2">التالي: الإحرام والنية ⟵</button>
+            <button type="button" class="btn btn-outline" data-complete-step="2">✓ تم الاستعداد</button>
+            <button type="button" class="btn btn-primary" data-next-step="3">التالي: الإحرام والنية ⟵</button>
           </div>
         </div>
       </article>
 
-      <!-- ================= STEP 2 ================= -->
-      <article class="ritual-card" id="step-2" data-step="2">
-        <div class="ritual-header" data-toggle-step="2">
-          <div class="ritual-num">2</div>
+      <!-- ================= STEP 3 ================= -->
+      <article class="ritual-card" id="step-3" data-step="3">
+        <div class="ritual-header" data-toggle-step="3">
+          <div class="ritual-num">3</div>
           <div class="ritual-head-info">
             <div class="ritual-tags">
               <span class="tag tag-rukn">ركن 1</span>
               <span class="tag tag-wajib">واجب 1 و2</span>
             </div>
             <h2 class="ritual-title">الإحرام والنية من الميقات</h2>
-            <p class="ritual-subtitle">المواقيت الخمسة، لفظ النية، ومحظورات الإحرام الـ 9</p>
+            <p class="ritual-subtitle">المواقيت الخمسة، لفظ النية، ومحظورات الإحرام</p>
           </div>
           <div class="ritual-chevron">▾</div>
         </div>
@@ -359,6 +432,11 @@
           <p class="ritual-intro">
             الإحرام هو نية الدخول في نسك العمرة، ويجب عقده عند المرور بأحد المواقيت المكانية الخمسة المحددة شرعاً لمن كان الميقات بينه وبين مكة، أو عند محاذاتها للمسافر جواً وبحراً، أو من الحل لمن كان داخل الحرم. ولا يجوز تجاوز الميقات دون إحرام، ومن فعل ذلك لزمه الرجوع إليه والإحرام منه، وإلا وجب عليه دم (بذبح شاة وتوزيعها على فقراء الحرم).
           </p>
+
+          <div class="callout sunnah-gem">
+            <strong class="callout-title">🧭 سنة عند الإحرام</strong>
+            يُستحب استقبال القبلة عند الإحرام (فعل ابن عمر رضي الله عنهما).
+          </div>
 
           <details class="sub-accordion">
             <summary>📍 المواقيت المكانية الخمسة وحكم أهل مكة والحائض</summary>
@@ -397,34 +475,36 @@
           </div>
 
           <details class="sub-accordion" open>
-            <summary>⚠️ محظورات الإحرام التسعة (تبدأ فور عقد النية)</summary>
+            <summary>⚠️ محظورات الإحرام (تبدأ فور عقد النية)</summary>
             <div class="sub-accordion-body">
               <p style="margin:8px 0 6px;">بمجرد النية والتلبية، يدخل المعتمر في حال الإحرام، وتحرم عليه المحظورات التالية:</p>
               <ol class="numbered-list">
                 <li><strong>إزالة شيء من شعر الرأس أو البدن:</strong> ومن الأخطاء الشائعة فيه العبث باللحية ونتفها أو تمشيط الشعر بفرشاة خشنة تسقطه.</li>
                 <li><strong>قص الأظافر:</strong> ويشمل ذلك قضم الأظافر بالأسنان أو تقليمها سهواً.</li>
-                <li><strong>التطيب في البدن أو الثوب:</strong> ويدخل فيه استخدام المناديل المعطرة أثناء السفر أو بعد الأكل، بينما أجاز بعض المعاصرين الصابون العادي ذا الرائحة غير المقصودة للطيب (والأفضل غير المعطر).</li>
+                <li><strong>التطيب في البدن أو الثوب:</strong> ويدخل فيه استخدام المناديل المعطرة أثناء السفر أو بعد الأكل.</li>
                 <li class="only-male"><strong>لبس المخيط المفصّل على قدر العضو للرجل:</strong> كالقميص والسراويل والملابس الداخلية.</li>
                 <li class="only-male"><strong>تغطية الرأس للرجل:</strong> ومن الأخطاء الشائعة تغطية الوجه والرأس بالغطاء أو اللحاف أثناء النوم.</li>
                 <li class="only-female"><strong>لبس النقاب والقفازين للمرأة.</strong></li>
                 <li><strong>الجماع ومقدماته:</strong> كالحديث الخاص المثير للشهوة أو المباشرة.</li>
                 <li><strong>عقد النكاح أو الخطبة.</strong></li>
                 <li><strong>قتل الصيد البري أو التعرض لأشجار الحرم أو التقاط اللقطة.</strong></li>
+                <li><strong>تجنب الفسوق والجدال وكثرة الكلام:</strong> يتجنب وجوباً الفسوق والجدال، ويُكره كثرة الكلام إلا فيما ينفع.</li>
+                <li><strong>ترك التزين وإصلاح الشعث:</strong> يُكره النظر في المرآة لزينة، ولا يُصلح المحرم شعثاً ولا ينفض عنه غباراً.</li>
               </ol>
             </div>
           </details>
 
           <div class="ritual-footer">
-            <button type="button" class="btn btn-outline" data-complete-step="2">✓ عقدت النية وأحرمت</button>
-            <button type="button" class="btn btn-primary" data-next-step="3">التالي: التلبية ⟵</button>
+            <button type="button" class="btn btn-outline" data-complete-step="3">✓ عقدت النية وأحرمت</button>
+            <button type="button" class="btn btn-primary" data-next-step="4">التالي: التلبية ⟵</button>
           </div>
         </div>
       </article>
 
-      <!-- ================= STEP 3 ================= -->
-      <article class="ritual-card" id="step-3" data-step="3">
-        <div class="ritual-header" data-toggle-step="3">
-          <div class="ritual-num">3</div>
+      <!-- ================= STEP 4 ================= -->
+      <article class="ritual-card" id="step-4" data-step="4">
+        <div class="ritual-header" data-toggle-step="4">
+          <div class="ritual-num">4</div>
           <div class="ritual-head-info">
             <div class="ritual-tags">
               <span class="tag tag-sunnah">شعار الإحرام</span>
@@ -469,23 +549,28 @@
             <br>• <strong>موعد التوقف:</strong> تستمر التلبية متواصلة حتى رؤية الكعبة المشرفة أو الشروع في الطواف، حيث يتوقف المعتمر عنها ليدخل في ذكر الطواف.
           </div>
 
+          <div class="callout tip">
+            <strong class="callout-title">🤲 الدعاء والصلاة على النبي ﷺ بعد التلبية</strong>
+            يُسن الدعاء بعد التلبية والصلاة على رسول الله ﷺ: <strong>«أَنَّ رَسُولَ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ كَانَ إِذَا فَرَغَ مِنْ تَلْبِيَتِهِ سَأَلَ اللَّهَ مَغْفِرَتَهُ وَرِضْوَانَهُ، وَاسْتَعَاذَ بِرَحْمَتِهِ مِنَ النَّارِ»</strong>.
+          </div>
+
           <div class="ritual-footer">
-            <button type="button" class="btn btn-outline" data-complete-step="3">✓ أتممت التلبية</button>
-            <button type="button" class="btn btn-primary" data-next-step="4">التالي: دخول مكة ⟵</button>
+            <button type="button" class="btn btn-outline" data-complete-step="4">✓ أتممت التلبية</button>
+            <button type="button" class="btn btn-primary" data-next-step="5">التالي: دخول مكة ⟵</button>
           </div>
         </div>
       </article>
 
-      <!-- ================= STEP 4 ================= -->
-      <article class="ritual-card" id="step-4" data-step="4">
-        <div class="ritual-header" data-toggle-step="4">
-          <div class="ritual-num">4</div>
+      <!-- ================= STEP 5 ================= -->
+      <article class="ritual-card" id="step-5" data-step="5">
+        <div class="ritual-header" data-toggle-step="5">
+          <div class="ritual-num">5</div>
           <div class="ritual-head-info">
             <div class="ritual-tags">
               <span class="tag tag-sunnah">سنة مستحبة</span>
             </div>
             <h2 class="ritual-title">دخول مكة والاغتسال</h2>
-            <p class="ritual-subtitle">الدخول من أعلاها، الاغتسال اللطيف، واستجماع الخشوع</p>
+            <p class="ritual-subtitle">آداب الدخول، الاغتسال اللطيف، والتعجيل بالعمرة</p>
           </div>
           <div class="ritual-chevron">▾</div>
         </div>
@@ -494,8 +579,10 @@
             <label class="check-item">
               <input type="checkbox" data-check="makkah_entry">
               <div class="check-content">
-                <strong>الدخول من أعلى مكة (إن تيسر)</strong>
-                يُسن عند الوصول إلى مكة المكرمة أن يدخلها المعتمر من أعلاها وهي منطقة <strong>كَدَاء (الثنية العليا)</strong> إن تيسر له ذلك.
+                <strong>آداب دخول مكة (إن تيسر)</strong>
+                • يُسن دخول مكة نهاراً، ومن أعلاها من <strong>ثنية كَدَاء (الثنية العليا)</strong>.<br>
+                • يُسن للمعتمر <strong>التعجيل والمبادرة</strong> بأداء العمرة فور دخوله مكة.<br>
+                • يُسن دخول المسجد الحرام من <strong>باب بني شيبة</strong> إن تيسر له ذلك.
               </div>
             </label>
             <label class="check-item">
@@ -515,22 +602,22 @@
           </div>
 
           <div class="ritual-footer">
-            <button type="button" class="btn btn-outline" data-complete-step="4">✓ تم التهيؤ للحرم</button>
-            <button type="button" class="btn btn-primary" data-next-step="5">التالي: دخول المسجد الحرام ⟵</button>
+            <button type="button" class="btn btn-outline" data-complete-step="5">✓ تم التهيؤ للحرم</button>
+            <button type="button" class="btn btn-primary" data-next-step="6">التالي: دخول المسجد الحرام ⟵</button>
           </div>
         </div>
       </article>
 
-      <!-- ================= STEP 5 ================= -->
-      <article class="ritual-card" id="step-5" data-step="5">
-        <div class="ritual-header" data-toggle-step="5">
-          <div class="ritual-num">5</div>
+      <!-- ================= STEP 6 ================= -->
+      <article class="ritual-card" id="step-6" data-step="6">
+        <div class="ritual-header" data-toggle-step="6">
+          <div class="ritual-num">6</div>
           <div class="ritual-head-info">
             <div class="ritual-tags">
               <span class="tag tag-sunnah">موطن إجابة الدعاء</span>
             </div>
             <h2 class="ritual-title">دخول المسجد الحرام ورؤية الكعبة</h2>
-            <p class="ritual-subtitle">دعاء الدخول، ودعاء أول نظرة إلى البيت العتيق</p>
+            <p class="ritual-subtitle">دعاء الدخول، وأدعية أول نظرة إلى البيت العتيق</p>
           </div>
           <div class="ritual-chevron">▾</div>
         </div>
@@ -557,21 +644,30 @@
             <p class="dhikr-note">ثم يرفع يديه ويدعو لنفسه ولمن يحب من خيري الدنيا والآخرة.</p>
           </div>
 
+          <div class="dhikr-card emerald-dhikr">
+            <div class="dhikr-label">
+              <span>أدعية مأثورة عند دخول المسجد الحرام ورؤية الكعبة</span>
+              <button type="button" class="copy-mini-btn" data-copy-text="الحمد لله رب العالمين كثيراً كما هو أهله وكما ينبغي لكرم وجهه وعز جلاله، والحمد لله الذي بلغني بيته ورآني لذلك أهلاً والحمد لله على كل حال. اللهم تقبل مني واعف عني وأصلح لي شأني كله لا إله إلا أنت">نسخ</button>
+            </div>
+            <p class="dhikr-text">• «الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ كَثِيرًا كَمَا هُوَ أَهْلُهُ وَكَمَا يَنْبَغِي لِكَرَمِ وَجْهِهِ وَعِزِّ جَلَالِهِ، وَالْحَمْدُ لِلَّهِ الَّذِي بَلَّغَنِي بَيْتَهُ، وَرَآنِي لِذَلِكَ أَهْلًا، وَالْحَمْدُ لِلَّهِ عَلَى كُلِّ حَالٍ»</p>
+            <p class="dhikr-text" style="margin-top:6px;">• «اللَّهُمَّ تَقَبَّلْ مِنِّي وَاعْفُ عَنِّي وَأَصْلِحْ لِي شَأْنِي كُلَّهُ لَا إِلَهَ إِلَّا أَنْتَ»</p>
+          </div>
+
           <div style="margin:10px 0;">
             <button type="button" class="btn btn-gold" data-switch-tab="duas" style="width:100%;">🤲 افتح قائمة دعواتي الآن للدعاء عند رؤية الكعبة</button>
           </div>
 
           <div class="ritual-footer">
-            <button type="button" class="btn btn-outline" data-complete-step="5">✓ دخلت ودعوت</button>
-            <button type="button" class="btn btn-primary" data-next-step="6">التالي: الطواف (7 أشواط) ⟵</button>
+            <button type="button" class="btn btn-outline" data-complete-step="6">✓ دخلت ودعوت</button>
+            <button type="button" class="btn btn-primary" data-next-step="7">التالي: الطواف (7 أشواط) ⟵</button>
           </div>
         </div>
       </article>
 
-      <!-- ================= STEP 6: TAWAF ================= -->
-      <article class="ritual-card" id="step-6" data-step="6">
-        <div class="ritual-header" data-toggle-step="6">
-          <div class="ritual-num">6</div>
+      <!-- ================= STEP 7: TAWAF ================= -->
+      <article class="ritual-card" id="step-7" data-step="7">
+        <div class="ritual-header" data-toggle-step="7">
+          <div class="ritual-num">7</div>
           <div class="ritual-head-info">
             <div class="ritual-tags">
               <span class="tag tag-rukn">ركن 2</span>
@@ -622,21 +718,30 @@
 
           <div class="dhikr-card">
             <div class="dhikr-label">
-              <span>بين الركن اليماني والحجر الأسود (في كل شوط)</span>
-              <button type="button" class="copy-mini-btn" data-copy-text="ربنا آتنا في الدنيا حسنة وفي الآخرة حسنة وقنا عذاب النار">نسخ</button>
+              <span>عند الركن اليماني وما بينه وبين الحجر الأسود (في كل شوط)</span>
+              <button type="button" class="copy-mini-btn" data-copy-text="اللهم إني أسألك العفو والعافية في الدنيا والآخرة، ربنا آتنا في الدنيا حسنة وفي الآخرة حسنة وقنا عذاب النار">نسخ</button>
             </div>
-            <p class="dhikr-text">«رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ»</p>
+            <p class="dhikr-text">«اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ، رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً، وَقِنَا عَذَابَ النَّارِ»</p>
+            <p class="dhikr-note">
+              وفي الأثر: <strong>«وُكِّلَ بِهِ — يَعْنِي الرُّكْنَ الْيَمَانِيَّ — سَبْعُونَ أَلْفَ مَلَكٍ، فَمَنْ قَالَ: اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ، رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً، وَقِنَا عَذَابَ النَّارِ، قَالُوا: آمِينَ»</strong>.
+            </p>
           </div>
 
           <div class="dhikr-card emerald-dhikr">
             <div class="dhikr-label">
               <span>أذكار وأدعية جامعة أثناء بقية الطواف</span>
-              <button type="button" class="copy-mini-btn" data-copy-text="سبحان الله، والحمد لله، ولا إله إلا الله، والله أكبر، ولا حول ولا قوة إلا بالله">نسخ</button>
+              <button type="button" class="copy-mini-btn" data-copy-text="اللهم اجعله نسكاً مبروراً، وسعياً مشكوراً، وذنباً مغفوراً، رب اغفر وارحم واهدني السبيل الأقوم وتجاوز عما تعلم وأنت الأعز الأكرم">نسخ</button>
             </div>
-            <p class="dhikr-text">• «سبحان الله، والحمد لله، ولا إله إلا الله، والله أكبر، ولا حول ولا قوة إلا بالله» (الباقيات الصالحات — رواه ابن ماجه)</p>
+            <p class="dhikr-text">• «اللَّهُمَّ اجْعَلْهُ نُسُكاً مَبْرُوراً، وَسَعْياً مَشْكُوراً، وَذَنْباً مَغْفُوراً، رَبِّ اغْفِرْ وَارْحَمْ، وَاهْدِنِي السَّبِيلَ الْأَقْوَمَ، وَتَجَاوَزْ عَمَّا تَعْلَمُ، وَأَنْتَ الْأَعَزُّ الْأَكْرَمُ»</p>
+            <p class="dhikr-text" style="margin-top:6px;">• وكان عبد الرحمن بن عوف رضي الله عنه يقول: «رَبِّ قِنِي شُحَّ نَفْسِي»</p>
+            <p class="dhikr-text" style="margin-top:6px;">• وكان الصحابة يقولون: «لَا إِلَهَ إِلَّا أَنْتَ وَأَنْتَ تُحْيِي بَعْدَ مَا أَمَتَّ»</p>
+            <p class="dhikr-text" style="margin-top:6px;">• «سبحان الله، والحمد لله، ولا إله إلا الله، والله أكبر، ولا حول ولا قوة إلا بالله» (الباقيات الصالحات — رواه ابن ماجه)</p>
             <p class="dhikr-text" style="margin-top:6px;">• «لا إله إلا أنت سبحانك إني كنت من الظالمين»</p>
             <p class="dhikr-text" style="margin-top:6px;">• «يا حي يا قيوم برحمتك أستغيث أصلح لي شأني كله ولا تكلني إلى نفسي طرفة عين»</p>
+            <p class="dhikr-text" style="margin-top:6px;">• الإكثار من الصلاة على النبي صلى الله عليه وسلم.</p>
             <p class="dhikr-note">
+              🌱 لا يتحدث إلا بذكر أو قراءة أو دعاء أو أمر بالمعروف أو نهي عن المنكر، وما لا بد منه من الحديث: <strong>«الطَّوَافُ بِالْبَيْتِ صَلَاةٌ، فَمَنْ تَكَلَّمَ فَلَا يَتَكَلَّمُ إِلَّا بِخَيْرٍ»</strong>.<br>
+              🌱 تُسن قراءة القرآن فيه لأنه أفضل الذكر، ولا يجهر بها.<br>
               لا يوجد ذكر مخصص لكل شوط؛ يُستحب الإكثار من الذكر والقرآن والاستغفار والدعاء الفردي بأي لغة وبما يحضرك من حاجات الدنيا والآخرة (ويُستحب إعداد قائمتين مسبقاً: <strong>لمن تدعو</strong> و<strong>بماذا تدعو</strong> حتى لا تنسى). وترديد الأدعية خلف المطوّف جائز بشرط عدم التشويش، والأفضل الدعاء بنفسك تضرعاً وخفية، مع البعد عن الجدال والمزاح والبيع والشراء والكلام الدنيوي.
             </p>
           </div>
@@ -677,7 +782,7 @@
               <ol class="numbered-list">
                 <li><strong>الطهارة وستر العورة:</strong> يُشترط الوضوء والطهارة من الحدثين الأصغر والأكبر. ويجب على الرجل ألا ينزل إزاره تحت السرة، وعلى المرأة ستر جميع بدنها بما في ذلك القدمان (بالجوارب الطويلة) والذراعان، ولا تكشف سوى الوجه والكفين.</li>
                 <li><strong>مسار الطواف وحجر إسماعيل:</strong> يجب الطواف <em>خارج</em> حجر إسماعيل (نصف الدائرة المحاذية للكعبة) لأنه جزء من البيت والدخول فيه يبطل الشوط. ويُحذر في التوسعات أو الأدوار العليا (ومسار العربات لكبار السن في الدور الثالث) من استدبار الكعبة أو الانحراف بالظهر نحوها في المنعطفات الضيقة؛ بل تظل الكعبة عن اليسار دائماً.</li>
-                <li class="only-male"><strong>الاضطباع والرمل للرجال (من المستحبات):</strong> يُسن للرجل في <em>الأشواط السبعة كلها</em> أن يضطبع (إبراز الكتف الأيمن وجعل وسط ردائه تحت إبطه الأيمن وطرفيه على كتفه الأيسر). كما يُسن له <em>الرمل في الأشواط الثلاثة الأولى فقط</em> (الإسراع في المشي مع تقارب الخطى وهز الجسم كله إظهاراً للقوة) إن تيسر دون إيذاء أو مزاحمة. وليس على المرأة اضطباع ولا رمل.</li>
+                <li class="only-male"><strong>الاضطباع والرمل للرجال (من المستحبات):</strong> يُسن للرجل في <em>الأشواط السبعة كلها</em> أن يضطبع (إبراز الكتف الأيمن وجعل وسط ردائه تحت إبطه الأيمن وطرفيه على كتفه الأيسر). كما يُسن له <em>الرمل في الأشواط الثلاثة الأولى فقط</em> (الإسراع في المشي مع تقارب الخطى وهز الجسم كله إظهاراً للقوة) إن تيسر دون إيذاء أو مزاحمة. <strong>ومن لم يتمكن من الرمل قرب الكعبة للزحام وأمكنه الرمل مع البعد كان البعد أولى.</strong> وليس على المرأة اضطباع ولا رمل.</li>
                 <li><strong>التلامس غير المقصود في الزحام:</strong> لا وزر على الرجال أو النساء إذا وقع تلامس غير مقصود بسبب الزحام الشديد، مع الحرص على تجنب الاحتكاك قدر الإمكان.</li>
                 <li><strong>قطع الطواف للصلاة أو انتقاض الوضوء:</strong> إذا أُقيمت الصلاة المفروضة أو انتقض الوضوء أثناء الطواف، يغطي الرجل كتفه ويصلي أو يذهب ليتوضأ، ثم يعود ليكمل طوافه من النقطة التي قطع عندها النية (أو يعيد ذلك الشوط من بدايته وهو أولى)، ولا يبدأ من موضع بعيد لم يطُفْه أثناء ذهابه للصلاة.</li>
               </ol>
@@ -685,16 +790,16 @@
           </details>
 
           <div class="ritual-footer">
-            <button type="button" class="btn btn-outline" data-complete-step="6">✓ أتممت الطواف</button>
-            <button type="button" class="btn btn-primary" data-next-step="7">التالي: ركعتا الطواف ⟵</button>
+            <button type="button" class="btn btn-outline" data-complete-step="7">✓ أتممت الطواف</button>
+            <button type="button" class="btn btn-primary" data-next-step="8">التالي: ركعتا الطواف ⟵</button>
           </div>
         </div>
       </article>
 
-      <!-- ================= STEP 7 ================= -->
-      <article class="ritual-card" id="step-7" data-step="7">
-        <div class="ritual-header" data-toggle-step="7">
-          <div class="ritual-num">7</div>
+      <!-- ================= STEP 8 ================= -->
+      <article class="ritual-card" id="step-8" data-step="8">
+        <div class="ritual-header" data-toggle-step="8">
+          <div class="ritual-num">8</div>
           <div class="ritual-head-info">
             <div class="ritual-tags">
               <span class="tag tag-sunnah">سنة عند الجمهور (واجبة عند المالكية)</span>
@@ -746,29 +851,29 @@
           </details>
 
           <div class="ritual-footer">
-            <button type="button" class="btn btn-outline" data-complete-step="7">✓ صليت الركعتين</button>
-            <button type="button" class="btn btn-primary" data-next-step="8">التالي: ماء زمزم ⟵</button>
+            <button type="button" class="btn btn-outline" data-complete-step="8">✓ صليت الركعتين</button>
+            <button type="button" class="btn btn-primary" data-next-step="9">التالي: ماء زمزم ⟵</button>
           </div>
         </div>
       </article>
 
-      <!-- ================= STEP 8 ================= -->
-      <article class="ritual-card" id="step-8" data-step="8">
-        <div class="ritual-header" data-toggle-step="8">
-          <div class="ritual-num">8</div>
+      <!-- ================= STEP 9 ================= -->
+      <article class="ritual-card" id="step-9" data-step="9">
+        <div class="ritual-header" data-toggle-step="9">
+          <div class="ritual-num">9</div>
           <div class="ritual-head-info">
             <div class="ritual-tags">
               <span class="tag tag-sunnah">سنة مستحبة</span>
               <span class="tag tag-counter">الأنفاس: <span data-sync="zamzam">0</span> / 3</span>
             </div>
             <h2 class="ritual-title">الشرب من ماء زمزم (واستلام الحجر الأسود بعدها)</h2>
-            <p class="ritual-subtitle">الشرب على 3 مرات والتضلع والدعاء ثم السنة المنسية</p>
+            <p class="ritual-subtitle">التضلع، استقبال القبلة، الشرب على 3 مرات، والدعاء ثم السنة المنسية</p>
           </div>
           <div class="ritual-chevron">▾</div>
         </div>
         <div class="ritual-body">
           <p class="ritual-intro">
-            بعد صلاة الركعتين وفي الطريق إلى المسعى، يُسن للمعتمر أن يشرب من ماء زمزم ويتضلع منه (يشرب حتى يرتوي) ويصب منه على رأسه، ويُستحب أن يشرب جالساً على ثلاث مرات قائلاً في كل مرة: <strong>«بسم الله، الحمد لله»</strong>.
+            بعد صلاة الركعتين وفي الطريق إلى المسعى، يُسن الشرب من ماء زمزم حتى يتضلع (يشرب حتى يرتوي)، ويرش منه على ثوبه وبدنه، ويستقبل القبلة، ويذكر اسم الله ويتنفس ثلاثاً (قائلاً في كل مرة: <strong>«بسم الله، الحمد لله»</strong>). وقد ورد: <strong>«آيَةُ مَا بَيْنَنَا وَبَيْنَ الْمُنَافِقِينَ أَنَّهُمْ لَا يَتَضَلَّعُونَ مِنْ مَاءِ زَمْزَمَ»</strong>.
           </p>
 
           <!-- Counter: Zamzam 3x -->
@@ -788,9 +893,10 @@
           <div class="dhikr-card">
             <div class="dhikr-label">
               <span>دعاء الشرب من ماء زمزم</span>
-              <button type="button" class="copy-mini-btn" data-copy-text="اللهم ارزقني علماً نافعاً ورزقاً واسعاً وجسداً بلا داء">نسخ</button>
+              <button type="button" class="copy-mini-btn" data-copy-text="بسم الله، اللهم اجعله لنا علماً نافعاً ورزقاً واسعاً ورياً وشبعاً وشفاءً من كل داء، واغسل به قلبي واملأه من خشيتك وحكمتك">نسخ</button>
             </div>
-            <p class="dhikr-text">«اللهم ارزقني علماً نافعاً ورزقاً واسعاً وجسداً بلا داء»</p>
+            <p class="dhikr-text">«بِسْمِ اللَّهِ، اللَّهُمَّ اجْعَلْهُ لَنَا عِلْمًا نَافِعًا، وَرِزْقًا وَاسِعًا، وَرِيًّا وَشِبَعًا، وَشِفَاءً مِنْ كُلِّ دَاءٍ، وَاغْسِلْ بِهِ قَلْبِي، وَامْلَأْهُ مِنْ خَشْيَتِكَ»</p>
+            <p class="dhikr-note">زاد بعضهم: <strong>«وَحِكْمَتِكَ»</strong>.</p>
           </div>
 
           <div class="callout tip">
@@ -809,16 +915,16 @@
           </div>
 
           <div class="ritual-footer">
-            <button type="button" class="btn btn-outline" data-complete-step="8">✓ تم بحمد الله</button>
-            <button type="button" class="btn btn-primary" data-next-step="9">التالي: السعي (7 أشواط) ⟵</button>
+            <button type="button" class="btn btn-outline" data-complete-step="9">✓ تم بحمد الله</button>
+            <button type="button" class="btn btn-primary" data-next-step="10">التالي: السعي (7 أشواط) ⟵</button>
           </div>
         </div>
       </article>
 
-      <!-- ================= STEP 9: SA'I ================= -->
-      <article class="ritual-card" id="step-9" data-step="9">
-        <div class="ritual-header" data-toggle-step="9">
-          <div class="ritual-num">9</div>
+      <!-- ================= STEP 10: SA'I ================= -->
+      <article class="ritual-card" id="step-10" data-step="10">
+        <div class="ritual-header" data-toggle-step="10">
+          <div class="ritual-num">10</div>
           <div class="ritual-head-info">
             <div class="ritual-tags">
               <span class="tag tag-rukn">ركن 3</span>
@@ -857,6 +963,13 @@
             </div>
           </div>
 
+          <div class="callout sunnah-gem">
+            <strong class="callout-title">📌 ضوابط مهمة قبل بدء السعي</strong>
+            • <strong>ينوي السعي</strong> عند الشروع فيه.<br>
+            • <strong>يُشترط قطع جميع المسافة في كل شوط</strong>، فلو بقيت منها بعض خطوة لم يصح السعي.<br>
+            • <strong>الموالاة بين الأشواط مستحبة.</strong>
+          </div>
+
           <!-- Ayah at Safa (First Lap Only) -->
           <div class="dhikr-card emerald-dhikr" id="saiFirstLapAyah">
             <div class="dhikr-label">
@@ -865,37 +978,25 @@
             </div>
             <div class="quran-verse" style="margin-top:4px;">﴿إِنَّ الصَّفَا وَالْمَرْوَةَ مِن شَعَائِرِ اللَّهِ فَمَنْ حَجَّ الْبَيْتَ أَوِ اعْتَمَرَ فَلَا جُنَاحَ عَلَيْهِ أَن يَطَّوَّفَ بِهِمَا وَمَن تَطَوَّعَ خَيْرًا فَإِنَّ اللَّهَ شَاكِرٌ عَلِيمٌ﴾</div>
             <p class="dhikr-text" style="text-align:center;">ثم يقول: <strong>«نبدأ بما بدأ الله به»</strong></p>
-            <p class="dhikr-note">ويُسن الصعود على الصفا حتى يرى الكعبة إن تيسر له، ثم يستقبلها.</p>
+            <p class="dhikr-note">يُستحب أن يرقى <strong>— الرجل فقط —</strong> الصفا إلى مكان يرى فيه البيت، فيستقبله استحباباً.</p>
           </div>
 
-          <!-- Safa & Marwa 3x Dhikr + Counter -->
+          <!-- Safa & Marwa 3x Dhikr -->
           <div class="dhikr-card">
             <div class="dhikr-label">
               <span>على الصفا والمروة متجهاً للقبلة (يُكرر 3 مرات مع الدعاء)</span>
-              <button type="button" class="copy-mini-btn" data-copy-text="الله أكبر، الله أكبر، الله أكبر، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد يحيي ويميت وهو حي لا يموت بيده الخير وهو على كل شيء قدير، لا إله إلا الله وحده، أنجز وعده، ونصر عبده، وأعز جنده، وهزم الأحزاب وحده">نسخ</button>
+              <button type="button" class="copy-mini-btn" data-copy-text="الله أكبر، الله أكبر، الله أكبر، الحمد لله على ما هدانا، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد يحيي ويميت وهو حي لا يموت بيده الخير وهو على كل شيء قدير، لا إله إلا الله وحده لا شريك له، صدق وعده ونصر عبده وهزم الأحزاب وحده">نسخ</button>
             </div>
             <p class="dhikr-text">
-              يكبّر الله ثلاثاً: <strong>«الله أكبر، الله أكبر، الله أكبر»</strong>، ثم يقول:<br>
-              «لا إله إلا الله وحده لا شريك له، له الملك وله الحمد [يحيي ويميت وهو حي لا يموت بيده الخير] وهو على كل شيء قدير، لا إله إلا الله وحده، أنجز وعده (أو صدق وعده)، ونصر عبده، وأعز جنده، وهزم الأحزاب وحده»
+              يكبّر الله ثلاثاً: <strong>«الله أكبر، الله أكبر، الله أكبر»</strong>، ويقول ثلاثاً:<br>
+              «الْحَمْدُ لِلَّهِ عَلَى مَا هَدَانَا، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ يُحْيِي وَيُمِيتُ وَهُوَ حَيٌّ لَا يَمُوتُ، بِيَدِهِ الْخَيْرُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، صَدَقَ وَعَدَهُ، وَنَصَرَ عَبْدَهُ، وَهَزَمَ الْأَحْزَابَ وَحْدَهُ»
+            </p>
+            <p class="dhikr-note" style="margin-top:6px;">
+              وفي لفظ آخر: «لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير، لا إله إلا الله وحده، أنجز وعده، ونصر عبده، وأعز جنده، وهزم الأحزاب وحده».
             </p>
             <p class="dhikr-note">
               ثم يرفع يديه ويدعو طويلاً بما شاء جازماً في المسألة، ويكرر هذا الذكر والدعاء <strong>ثلاث مرات</strong> (ويفعل عند المروة مثل ما فعل عند الصفا دون تلاوة الآية، وفي نهاية الشوط السابع على المروة يكون قد أتم السعي).
             </p>
-          </div>
-
-          <!-- Sub-counters: Takbir 3x & Safa/Marwa 3x Repetition -->
-          <div class="counter-widget sub-counter" id="widget-safaMarwa">
-            <div class="counter-top">
-              <div class="counter-name">🤲 عداد تكرار الذكر والدعاء على الصفا / المروة</div>
-              <div class="counter-fraction"><span data-sync="safaMarwa">0</span> / 3</div>
-            </div>
-            <div class="lap-dots cols-3" data-dots="safaMarwa" data-max="3"></div>
-            <div class="counter-controls">
-              <button type="button" class="counter-tap-btn gold-tap" data-inc="safaMarwa">+ مرة (ذكر + دعاء طويل)</button>
-              <button type="button" class="counter-sec-btn" data-dec="safaMarwa">−</button>
-              <button type="button" class="counter-sec-btn" data-reset="safaMarwa" title="تصفير">↺</button>
-            </div>
-            <p class="dhikr-note" style="margin-top:8px;">💡 يُصفَّر هذا العداد تلقائياً عند الانتقال للشوط التالي لتبدأ العد من جديد على الجبل المقابل.</p>
           </div>
 
           <!-- Between the Two Green Lights -->
@@ -920,16 +1021,16 @@
           </div>
 
           <div class="ritual-footer">
-            <button type="button" class="btn btn-outline" data-complete-step="9">✓ أتممت السعي</button>
-            <button type="button" class="btn btn-primary" data-next-step="10">التالي: التحلل من الإحرام ⟵</button>
+            <button type="button" class="btn btn-outline" data-complete-step="10">✓ أتممت السعي</button>
+            <button type="button" class="btn btn-primary" data-next-step="11">التالي: التحلل من الإحرام ⟵</button>
           </div>
         </div>
       </article>
 
-      <!-- ================= STEP 10: TAHALLUL ================= -->
-      <article class="ritual-card" id="step-10" data-step="10">
-        <div class="ritual-header" data-toggle-step="10">
-          <div class="ritual-num">10</div>
+      <!-- ================= STEP 11: TAHALLUL ================= -->
+      <article class="ritual-card" id="step-11" data-step="11">
+        <div class="ritual-header" data-toggle-step="11">
+          <div class="ritual-num">11</div>
           <div class="ritual-head-info">
             <div class="ritual-tags">
               <span class="tag tag-wajib">واجب 3</span>
@@ -945,12 +1046,20 @@
             بعد الانتهاء من الشوط السابع عند المروة، يتحلل المعتمر من إحرامه بحلق شعر رأسه أو تقصيره (وهو الواجب الثالث من واجبات العمرة)، وفيه إشعار ببداية صفحة جديدة ومغفرة الذنوب:
           </p>
 
+          <div class="callout sunnah-gem">
+            <strong class="callout-title">✨ سنن الحلق والتقصير</strong>
+            • يُسن <strong>استقبال القبلة</strong> عند الحلق والتقصير كسائر المناسك.<br>
+            • 📌 يُسن أن <strong>يبدأ بشقه الأيمن</strong>.<br>
+            • 📌 يُسن أن <strong>يكبّر</strong> وقت الحلق أو التقصير لأنه من النسك.
+          </div>
+
           <div class="checklist">
             <label class="check-item only-male">
               <input type="checkbox" data-check="tahallul_male">
               <div class="check-content">
                 <strong>للرجل: الحلق بالموس أو التقصير من جميع الرأس</strong>
                 • <strong>الحلق بالموس أفضل وأعظم أجراً</strong>؛ فقد دعا النبي ﷺ للمحلقين ثلاث مرات وللمقصرين مرة واحدة.<br>
+                • 📌 أن <strong>يبلغ بالحلق العظم الذي عند مقطع الصدغ من الوجه</strong>؛ قال ابن عمر رضي الله عنهما للحلاق: <strong>«ابْلُغِ الْعَظْمَيْنِ، افْصِلِ الرَّأْسَ مِنَ اللِّحْيَةِ»</strong>.<br>
                 • من اختار <strong>التقصير</strong> وجب عليه أن يقصر من <em>جميع أنحاء رأسه</em> (لا مجرد أخذ شعيرات قليلة بالمقص من جانب واحد عند المروة، فإن ذلك لا يجزئ في التحلل).<br>
                 • <strong>الأصلع</strong> (من ليس له شعر أصلاً): فيه قولان للعلماء: إما أن يُمرّ الموس على رأسه، أو لا يُمرّه.
               </div>
@@ -959,8 +1068,11 @@
             <label class="check-item only-female">
               <input type="checkbox" data-check="tahallul_female">
               <div class="check-content">
-                <strong>للمرأة: التقصير قدر أنملة من أطراف جميع الشعر</strong>
-                تقصر المرأة من أطراف جميع شعرها قدر أنملة (مقدار عقلة الإصبع)، مع الحرص التام على عدم كشف شعرها أمام الرجال الأجانب عند المروة أثناء التقصير، والالتزام بشروط الحجاب الشرعي في ستر الرقبة والأيدي والشعر في صلاتها وطوافها وسعيها.
+                <strong>للمرأة: التقصير قدر أنملة فأقل لا أكثر</strong>
+                تقصّر المرأة من شعرها قدر أنملة (مقدار عقلة الإصبع) فأقل لا أكثر، ووردت في ذلك صفتان:<br>
+                1. تُقَصِّرُ مِنْ كُلِّ قَرْنٍ قَدْرَ أُنْمُلَةٍ.<br>
+                2. تَجْمَعُ شَعْرَهَا إِلَى مُقَدَّمِ رَأْسِهَا ثُمَّ تَأْخُذُ مِنْ أَطْرَافِهِ قَدْرَ أُنْمُلَةٍ.<br>
+                مع الحرص التام على عدم كشف شعرها أمام الرجال الأجانب عند المروة أثناء التقصير، والالتزام بشروط الحجاب الشرعي في ستر الرقبة والأيدي والشعر في صلاتها وطوافها وسعيها.
               </div>
             </label>
 
@@ -991,16 +1103,16 @@
           </div>
 
           <div class="ritual-footer">
-            <button type="button" class="btn btn-outline" data-complete-step="10">✓ أتممت الحلق أو التقصير وتحلّلت بحمد الله</button>
-            <button type="button" class="btn btn-primary" data-next-step="11">التالي: بداية صفحة جديدة ⟵</button>
+            <button type="button" class="btn btn-outline" data-complete-step="11">✓ أتممت الحلق أو التقصير وتحلّلت بحمد الله</button>
+            <button type="button" class="btn btn-primary" data-next-step="12">التالي: بداية صفحة جديدة ⟵</button>
           </div>
         </div>
       </article>
 
-      <!-- ================= STEP 11: NEW PAGE WITH ALLAH ================= -->
-      <article class="ritual-card" id="step-11" data-step="11">
-        <div class="ritual-header" data-toggle-step="11">
-          <div class="ritual-num">11</div>
+      <!-- ================= STEP 12: NEW PAGE WITH ALLAH ================= -->
+      <article class="ritual-card" id="step-12" data-step="12">
+        <div class="ritual-header" data-toggle-step="12">
+          <div class="ritual-num">12</div>
           <div class="ritual-head-info">
             <div class="ritual-tags">
               <span class="tag tag-new-page">✨ بداية صفحة جديدة</span>
@@ -1055,7 +1167,7 @@
           </div>
 
           <div class="ritual-footer">
-            <button type="button" class="btn btn-done" data-complete-step="11" style="width:100%;">✓ عاهدت الله على بداية صفحة جديدة</button>
+            <button type="button" class="btn btn-done" data-complete-step="12" style="width:100%;">✓ عاهدت الله على بداية صفحة جديدة</button>
           </div>
         </div>
       </article>
@@ -1102,20 +1214,6 @@
             <button type="button" class="counter-tap-btn" data-inc="sai">+ شوط سعي</button>
             <button type="button" class="counter-sec-btn" data-dec="sai">−</button>
             <button type="button" class="counter-sec-btn" data-reset="sai">↺</button>
-          </div>
-        </div>
-
-        <!-- Hub Safa/Marwa 3x -->
-        <div class="counter-widget sub-counter" id="hub-safaMarwa">
-          <div class="counter-top">
-            <div class="counter-name">🤲 ذكر ودعاء الصفا والمروة</div>
-            <div class="counter-fraction"><span data-sync="safaMarwa">0</span> / 3</div>
-          </div>
-          <div class="lap-dots cols-3" data-dots="safaMarwa" data-max="3"></div>
-          <div class="counter-controls">
-            <button type="button" class="counter-tap-btn gold-tap" data-inc="safaMarwa">+ مرة</button>
-            <button type="button" class="counter-sec-btn" data-dec="safaMarwa">−</button>
-            <button type="button" class="counter-sec-btn" data-reset="safaMarwa">↺</button>
           </div>
         </div>
 
@@ -1302,297 +1400,214 @@
     </section>
 
     <!-- ======================================================
-         TAB 4: الفضائل والآداب والمحظورات (8 أبواب شاملة)
+         TAB 4: أعمال وفضائل مكة والمدينة
          ====================================================== -->
-    <section id="tab-virtues" class="tab-panel" aria-label="الفضائل والآداب والمحظورات">
-      <div class="back-home-bar">
-        <button type="button" class="back-home-btn" data-switch-tab="home">→ الرئيسية</button>
-        <span style="font-size:0.82rem;font-weight:800;color:var(--text-muted);">الفضائل والآداب والمحظورات</span>
+    <section id="tab-haramain" class="tab-panel" aria-label="أعمال وفضائل مكة والمدينة">
+      <!-- Chooser Hub: مكة المكرمة / المدينة المنورة -->
+      <div id="haramainChooser" class="haramain-city-view active">
+        <div class="back-home-bar">
+          <button type="button" class="back-home-btn" data-switch-tab="home">→ الرئيسية</button>
+          <span style="font-size:0.82rem;font-weight:800;color:var(--text-muted);">أعمال وفضائل مكة والمدينة</span>
+        </div>
+
+        <h2 class="section-heading">🌟 أعمال وفضائل مكة والمدينة</h2>
+        <p style="margin:-4px 0 14px;font-size:0.88rem;color:var(--text-muted);">
+          اختر الحرم الشريف لاستعراض الفضائل والآداب والمحظورات والأعمال الخاصة به:
+        </p>
+
+        <div class="haramain-chooser-grid">
+          <button type="button" class="haramain-city-card city-makkah" data-haramain-city="makkah">
+            <div class="haramain-city-icon">🕋</div>
+            <h3 class="haramain-city-title">مكة المكرمة</h3>
+            <p class="haramain-city-sub">فضل مكة • آداب المسجد الحرام • محظورات الحرم المكي • الأعمال</p>
+            <span class="haramain-city-cta">الدخول لقسم مكة ⟵</span>
+          </button>
+
+          <button type="button" class="haramain-city-card city-madinah" data-haramain-city="madinah">
+            <div class="haramain-city-icon">🕌</div>
+            <h3 class="haramain-city-title">المدينة المنورة</h3>
+            <p class="haramain-city-sub">فضل المدينة • آداب المسجد النبوي • محظورات حرم المدينة • الأعمال</p>
+            <span class="haramain-city-cta">الدخول لقسم المدينة ⟵</span>
+          </button>
+        </div>
       </div>
 
-      <h2 class="section-heading">🌟 الفضائل والآداب والمحظورات</h2>
-      <p style="margin:-4px 0 12px;font-size:0.88rem;color:var(--text-muted);">
-        اختر أي باب للانتقال السريع إليه ومراجعة فضائله وآدابه وضوابطه الشرعية:
-      </p>
+      <!-- Sub-view 1: مكة المكرمة -->
+      <div id="haramain-makkah" class="haramain-city-view">
+        <div class="back-home-bar">
+          <button type="button" class="back-home-btn" data-haramain-city="chooser">→ مكة والمدينة</button>
+          <button type="button" class="back-home-btn" data-haramain-city="madinah">🕌 الانتقال للمدينة</button>
+        </div>
 
-      <!-- Quick-Jump Pills across all 8 sub-sections -->
-      <div class="virtues-jump-strip" role="navigation" aria-label="أبواب الفضائل والآداب والمحظورات">
-        <button type="button" class="virtues-jump-pill active" data-virtue-target="v-hajj">🕋 فضل الحج</button>
-        <button type="button" class="virtues-jump-pill" data-virtue-target="v-umrah">✨ فضل العمرة</button>
-        <button type="button" class="virtues-jump-pill" data-virtue-target="v-makkah">🏔️ فضل مكة</button>
-        <button type="button" class="virtues-jump-pill" data-virtue-target="v-madinah">🕌 فضل المدينة</button>
-        <button type="button" class="virtues-jump-pill" data-virtue-target="v-haram-etiquette">💛 آداب المسجد الحرام</button>
-        <button type="button" class="virtues-jump-pill" data-virtue-target="v-nabawi-etiquette">🌿 آداب المسجد النبوي</button>
-        <button type="button" class="virtues-jump-pill danger-pill" data-virtue-target="v-haramain-prohibitions">⚠️ محظورات الحرمين</button>
-        <button type="button" class="virtues-jump-pill danger-pill" data-virtue-target="v-ihram-prohibitions">🚫 محظورات الإحرام</button>
+        <h2 class="section-heading">🕋 أعمال وفضائل مكة المكرمة</h2>
+
+        <details class="virtues-section-card" id="makkah-virtues" open>
+          <summary>✨ 1. فضل مكة المكرمة</summary>
+          <div class="virtues-section-body">
+            <div class="quran-verse">﴿إِنَّ أَوَّلَ بَيْتٍ وُضِعَ لِلنَّاسِ لَلَّذِي بِبَكَّةَ مُبَارَكًا وَهُدًى لِّلْعَالَمِينَ﴾</div>
+            <div class="hadith-card" style="margin-top:12px;margin-bottom:0;">
+              <h4>حُرمة مكة المكرمة</h4>
+              <p><strong>«إن الله حرّم مكة، فلا تحل لأحد قبلي ولا تحل لأحد بعدي، لا يُعضد شجرها، ولا يُنفّر صيدها، ولا تُلتقط لقطتها إلا لمعرّف»</strong>.</p>
+            </div>
+          </div>
+        </details>
+
+        <details class="virtues-section-card" id="makkah-etiquette" open>
+          <summary>💛 2. آداب المسجد الحرام ودخول مكة</summary>
+          <div class="virtues-section-body">
+            <div class="hadith-card">
+              <h4>عدم المزاحمة وأذية المسلمين</h4>
+              <p><strong>«يا عمر، إنك رجل قوي، فلا تزاحم على الحجر فتؤذي الضعيف، إن وجدت خلوة فاستلمه، وإلا فاستقبله فهلل وكبّر»</strong>.</p>
+            </div>
+
+            <div class="callout sunnah-gem" style="margin-bottom:0;">
+              <strong class="callout-title">📍 آداب دخول مكة والخروج منها</strong>
+              • 📌 يُسن دخولها نهاراً.<br>
+              • 📌 يُسن دخولها من أعلاها من <strong>ثنية كَدَاء</strong>.<br>
+              • 📌 يُسن الخروج منها من أسفلها <strong>ثنية كُدَى</strong>.<br>
+              • 📌 يُسن للمعتمر التعجيل والمبادرة بأداء العمرة فور دخوله مكة.<br>
+              • 📌 يُسن دخول المسجد الحرام من <strong>باب بني شيبة</strong>.
+            </div>
+          </div>
+        </details>
+
+        <details class="virtues-section-card danger-section" id="makkah-prohibitions">
+          <summary>⚠️ 3. محظورات الحرم المكي</summary>
+          <div class="virtues-section-body">
+            <div class="hadith-card" style="margin-bottom:0;">
+              <h4>حُرمة البلد الحرام</h4>
+              <p><strong>«إن هذا البلد حرّمه الله يوم خلق السماوات والأرض، لا يُعضد شوكه، ولا يُنفّر صيده، ولا تُلتقط لقطته إلا لمن عرّفها»</strong>.</p>
+            </div>
+          </div>
+        </details>
+
+        <details class="virtues-section-card" id="makkah-deeds" open>
+          <summary>🕋 4. أعمال مكة المكرمة (ما بعد النسك)</summary>
+          <div class="virtues-section-body">
+            <div class="callout sunnah-gem">
+              <strong class="callout-title">🔄 أولاً: تكرار الطواف والنظر إلى الكعبة</strong>
+              • 📌 يُستحب تكرار الطواف كل وقت ليلاً ونهاراً، وهو أفضل للغريب عن مكة من الصلاة بالمسجد الحرام: فيطوف سبعة أشواط ثم يصلي ركعتين، ثم يعود للمثل إن أراد، يفصل بين كل سبع بركعتين.<br>
+              • 📌 يبدأ بالطواف تحية الكعبة، ثم صلاة ركعتي الطواف ينوبان عن تحية المسجد.<br>
+              • 📌 من يرى الكعبة يُسن له النظر إليها لأنها عبادة.
+            </div>
+
+            <div class="callout sunnah-gem">
+              <strong class="callout-title">🕋 ثانياً: إن أراد تكرار العمرة</strong>
+              • 📌 يُشرع تكرار العمرة، وقد اعتمرت عائشة رضي الله عنها في شهر مرتين بأمر النبي ﷺ: عمرة مع قِرانها وعمرة بعد حجها.<br>
+              • 📌 يخرج إلى الحِلّ فيُحرم، والأفضل من <strong>التنعيم</strong> لأن النبي ﷺ وقّته لأهل مكة.<br>
+              • 📌 يحرم أن يُحرم من مكة، ولكن ينعقد إحرامه وعليه دمٌ كمن جاوز الميقات من غير إحرام ثم أحرم.<br>
+              • 📌 ولا بأس بتكرار العمرة في السنة مراراً.<br>
+              • 📌 والعمرة في غير أشهر الحج أفضل، وأفضلها في <strong>رمضان</strong>.<br>
+              • 📌 يُكره الإكثار من العمرة موالاةً باتفاق السلف.
+            </div>
+
+            <div class="callout tip">
+              <strong class="callout-title">💥 ثالثاً: إن دخل الكعبة أو حجر إسماعيل</strong>
+              • 📌 يُسن ألا يدخل بنعلٍ ولا خفٍّ ولا سلاح.<br>
+              • 📌 يصلي ركعتين ويدعو.
+            </div>
+
+            <div class="hadith-card">
+              <h4>رابعاً: طواف الوداع (إذا أراد المعتمر خروجه من مكة)</h4>
+              <p>حديث ابن عباس رضي الله عنهما: <strong>«أَمَرَ النَّاسَ أَنْ يَكُونَ آخِرَ عَهْدِهِمْ بِالْبَيْتِ، إِلَّا أَنَّهُ خَفَّفَ عَنِ الْمَرْأَةِ الْحَائِضِ»</strong> — فلا وداع على حائض ونفساء.</p>
+            </div>
+
+            <ol class="etiquette-list">
+              <li>📌 يجعل آخر أعماله في مكة الوداع، ولا ينشغل بعدها إلا بشدّ الرحال، لا شراء زاد ولا طعام ولا غيره، فإن فعل سُنّ له إعادته.</li>
+              <li>📌 يُسن بعد طواف الوداع تقبيل الحجر الأسود.</li>
+              <li>📌 يُسن بعده الوقوف في <strong>المُلتَزَم</strong> ملصقاً جميعه: وجهه وصدره وذراعيه وكفيه مبسوطتين، ويدعو بدعاء الوداع المأثور أدناه، ثم يدعو ويصلي على النبي ﷺ.</li>
+              <li>📌 ثم يأتي <strong>الحطيم</strong> الذي تحت الميزاب فيدعو.</li>
+              <li>📌 ثم يشرب من ماء زمزم.</li>
+              <li>📌 ثم يعود فيستلم ويقبّل الحجر الأسود.</li>
+              <li>📌 ويُسن إذا ولّى ألا يقف ولا يلتفت حتى يخرج من المسجد.</li>
+              <li>📌 وتدعو الحائض والنفساء عند باب المسجد ولا تدخل.</li>
+            </ol>
+
+            <div class="dhikr-card emerald-dhikr" style="margin-top:12px;margin-bottom:0;">
+              <div class="dhikr-label">
+                <span>دعاء الوقوف في الملتزم عند الوداع</span>
+                <button type="button" class="copy-mini-btn" data-copy-text="اللهم هذا بيتك وأنا عبدك وابن عبدك وابن أمتك، حملتني على ما سخّرت لي من خلقك، وسيّرتني في بلادك حتى بلغتني بنعمتك إلى بيتك، وأعنتني على أداء نسكي، فإن كنت رضيت عني فازدد عني رضاً، وإلا فمنّ الآن قبل أن تنأى عن بيتك داري وهذا أوان انصرافي، إن أذنت لي غير مستبدل بك ولا ببيتك ولا راغب عنك ولا عن بيتك، اللهم فأصحبني العافية في بدني والصحة في جسمي والعصمة في ديني، وأحسن منقلبي، وارزقني طاعتك ما أبقيتني، واجمع لي بين خيري الدنيا والآخرة إنك على كل شيء قدير">نسخ</button>
+              </div>
+              <p class="dhikr-text">«اللَّهُمَّ هَذَا بَيْتُكَ وَأَنَا عَبْدُكَ وَابْنُ عَبْدِكَ وَابْنُ أَمَتِكَ، حَمَلْتَنِي عَلَى مَا سَخَّرْتَ لِي مِنْ خَلْقِكَ، وَسَيَّرْتَنِي فِي بِلَادِكَ حَتَّى بَلَّغْتَنِي بِنِعْمَتِكَ إِلَى بَيْتِكَ، وَأَعَنْتَنِي عَلَى أَدَاءِ نُسُكِي، فَإِنْ كُنْتَ رَضِيتَ عَنِّي فَازْدَدْ عَنِّي رِضًا، وَإِلَّا فَمُنَّ الْآنَ قَبْلَ أَنْ تَنْأَى عَنْ بَيْتِكَ دَارِي وَهَذَا أَوَانُ انْصِرَافِي، إِنْ أَذِنْتَ لِي غَيْرَ مُسْتَبْدِلٍ بِكَ وَلَا بِبَيْتِكَ وَلَا رَاغِبٍ عَنْكَ وَلَا عَنْ بَيْتِكَ، اللَّهُمَّ فَأَصْحِبْنِي الْعَافِيَةَ فِي بَدَنِي وَالصِّحَّةَ فِي جِسْمِي وَالْعِصْمَةَ فِي دِينِي، وَأَحْسِنْ مُنْقَلَبِي، وَارْزُقْنِي طَاعَتَكَ مَا أَبْقَيْتَنِي، وَاجْمَعْ لِي بَيْنَ خَيْرَيِ الدُّنْيَا وَالْآخِرَةِ إِنَّكَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ»</p>
+              <p class="dhikr-note">ثم يدعو بما شاء ويصلي على النبي ﷺ.</p>
+            </div>
+          </div>
+        </details>
       </div>
 
-      <!-- 1. فضل الحج -->
-      <details class="virtues-section-card" id="v-hajj" open>
-        <summary>🕋 1. فضل الحج</summary>
-        <div class="virtues-section-body">
-          <p style="margin:0 0 10px;font-size:calc(0.95rem * var(--fs-scale));color:var(--text-secondary);">
-            الحج ركن الإسلام الخامس وفريضة العمر لمن استطاع إليه سبيلاً، قال الله تعالى:
-          </p>
-          <div class="quran-verse">﴿وَلِلَّهِ عَلَى النَّاسِ حِجُّ الْبَيْتِ مَنِ اسْتَطَاعَ إِلَيْهِ سَبِيلًا﴾</div>
-
-          <div class="hadith-card" style="margin-top:12px;">
-            <h4>1. الرجوع كيوم ولدته أمه</h4>
-            <p>عن أبي هريرة رضي الله عنه قال: سمعت النبي ﷺ يقول: <strong>«من حجّ لله فلم يرفث ولم يفسق رجع كيوم ولدته أمه»</strong> (متفق عليه).</p>
-          </div>
-
-          <div class="hadith-card">
-            <h4>2. الحج المبرور جزاؤه الجنة</h4>
-            <p>عن أبي هريرة رضي الله عنه أن رسول الله ﷺ قال: <strong>«العمرة إلى العمرة كفارة لما بينهما، والحج المبرور ليس له جزاء إلا الجنة»</strong> (متفق عليه).</p>
-          </div>
-
-          <div class="hadith-card">
-            <h4>3. الحج يهدم ما كان قبله</h4>
-            <p>عن عمرو بن العاص رضي الله عنه أن النبي ﷺ قال: <strong>«أما علمت أن الإسلام يهدم ما كان قبله، وأن الهجرة تهدم ما كان قبلها، وأن الحج يهدم ما كان قبله»</strong> (رواه مسلم).</p>
-          </div>
-
-          <div class="hadith-card">
-            <h4>4. من أفضل الأعمال وجهاد لا قتال فيه</h4>
-            <p>سُئل النبي ﷺ: أي الأعمال أفضل؟ قال: «إيمان بالله ورسوله»، قيل: ثم ماذا؟ قال: «جهاد في سبيل الله»، قيل: ثم ماذا؟ قال: <strong>«حج مبرور»</strong> (متفق عليه). وقالت عائشة رضي الله عنها: يا رسول الله، نرى الجهاد أفضل العمل، أفلا نجاهد؟ قال: <strong>«لا، لكن أفضل الجهاد حج مبرور»</strong> (رواه البخاري).</p>
-          </div>
-
-          <div class="hadith-card" style="margin-bottom:0;">
-            <h4>5. الحجاج وفد الله يجيب دعاءهم</h4>
-            <p>عن ابن عمر رضي الله عنهما عن النبي ﷺ قال: <strong>«الغازي في سبيل الله والحاج والمعتمر وفد الله، دعاهم فأجابوه وسألوه فأعطاهم»</strong>.</p>
-          </div>
+      <!-- Sub-view 2: المدينة المنورة -->
+      <div id="haramain-madinah" class="haramain-city-view">
+        <div class="back-home-bar">
+          <button type="button" class="back-home-btn" data-haramain-city="chooser">→ مكة والمدينة</button>
+          <button type="button" class="back-home-btn" data-haramain-city="makkah">🕋 الانتقال لمكة</button>
         </div>
-      </details>
 
-      <!-- 2. فضل العمرة -->
-      <details class="virtues-section-card" id="v-umrah" open>
-        <summary>✨ 2. فضل العمرة</summary>
-        <div class="virtues-section-body">
-          <p style="margin:0 0 10px;font-size:calc(0.95rem * var(--fs-scale));color:var(--text-secondary);">
-            شرع الله تعالى العمرة وأمر بإتمامها لوجهه الكريم، فقال سبحانه:
-          </p>
-          <div class="quran-verse">﴿وَأَتِمُّوا الْحَجَّ وَالْعُمْرَةَ لِلَّهِ﴾</div>
-          <p style="margin:10px 0 12px;font-size:calc(0.92rem * var(--fs-scale));color:var(--text-muted);">
-            وقد تضافرت الأحاديث النبوية الصحيحة على بيان عظيم أجرها وأثرها في تطهير القلوب ومغفرة الذنوب ونفي الفقر:
-          </p>
+        <h2 class="section-heading">🕌 أعمال وفضائل المدينة المنورة</h2>
 
-          <div class="hadith-card">
-            <h4>1. تكفير الذنوب</h4>
-            <p>عن أبي هريرة رضي الله عنه أن النبي ﷺ قال: <strong>«العمرة إلى العمرة كفارة لما بينهما، والحج المبرور ليس له جزاء إلا الجنة»</strong> (معنى «المبرور» الذي لا يخالطه إثمٌ ولا رياء).</p>
+        <details class="virtues-section-card" id="madinah-virtues" open>
+          <summary>✨ 1. فضل المدينة المنورة</summary>
+          <div class="virtues-section-body">
+            <div class="hadith-card" style="margin-bottom:0;">
+              <h4>مضاعفة أجر الصلاة في المسجد النبوي</h4>
+              <p>قال النبي ﷺ: <strong>«صلاة في مسجدي هذا خير من ألف صلاة فيما سواه إلا المسجد الحرام»</strong>.</p>
+            </div>
           </div>
+        </details>
 
-          <div class="hadith-card">
-            <h4>2. المتابعة بين الحج والعمرة تنفي الفقر والذنوب</h4>
-            <p>عن ابن مسعود رضي الله عنه قال: قال رسول الله ﷺ: <strong>«تابعوا بين الحج والعمرة فإنهما ينفيان الفقر والذنوب كما ينفي الكير خبث الحديد والذهب والفضة، وليس للحجة المبرورة ثواب إلا الجنة»</strong>.</p>
+        <details class="virtues-section-card" id="madinah-etiquette" open>
+          <summary>🌿 2. آداب المسجد النبوي</summary>
+          <div class="virtues-section-body">
+            <ol class="etiquette-list">
+              <li><strong>صلاة تحية المسجد:</strong> يبدأ الزائر بصلاة ركعتين تحية المسجد عند دخول المسجد النبوي.</li>
+              <li><strong>عدم اللغو في المسجد:</strong> صيانة اللسان والوقت عن اللغو والكلام فيما لا ينفع داخل المسجد النبوي، والانشغال بالذكر والصلاة وتلاوة القرآن.</li>
+              <li><strong>خفض الصوت والأدب عند القبر الشريف:</strong> لا يرفع الصوت ولا يتمسّح ولا يمسّ القبر ولا الحائط ولا يقبّله، فكل ذلك مكروه لما فيه من سوء الأدب.</li>
+            </ol>
           </div>
+        </details>
 
-          <div class="hadith-card">
-            <h4>3. المعتمرون وفد الله يجيب دعاءهم</h4>
-            <p>عن ابن عمر رضي الله عنهما عن النبي ﷺ: <strong>«الغازي في سبيل الله والحاج والمعتمر وفد الله، دعاهم فأجابوه وسألوه فأعطاهم»</strong>.</p>
+        <details class="virtues-section-card danger-section" id="madinah-prohibitions">
+          <summary>⚠️ 3. محظورات حرم المدينة</summary>
+          <div class="virtues-section-body">
+            <ol class="etiquette-list">
+              <li>يحرم صيد حرم المدينة، وقطع شجره وحشيشه لغير حاجة علفٍ وقَتَب (ما يكون على ظهر البعير) ونحوهما.</li>
+              <li>ويُغلّظ الإحداث في المدينة أو إيواء مُحدِث.</li>
+            </ol>
           </div>
+        </details>
 
-          <div class="hadith-card">
-            <h4>4. فضل العمرة في شهر رمضان</h4>
-            <p>عن ابن عباس رضي الله عنهما أن النبي ﷺ قال: <strong>«عمرة في رمضان تعدل حجة معي»</strong> (العدل في الثواب لا في إجزائها عن حجة الإسلام).</p>
+        <details class="virtues-section-card" id="madinah-deeds" open>
+          <summary>🕌 4. أعمال المدينة المنورة</summary>
+          <div class="virtues-section-body">
+            <div class="callout sunnah-gem">
+              <strong class="callout-title">✨ زيارة قبر النبي ﷺ (حجز الروضة الشريفة من خلال تطبيق نسك)</strong>
+              <ol class="etiquette-list" style="margin-top:8px;">
+                <li>يأتي القبر مستقبلاً له ويتقدم ويقول: <strong>«السلام عليك يا رسول الله»</strong> (وكان ابن عمر رضي الله عنهما لا يزيد على ذلك).</li>
+                <li>لا يرفع الصوت ولا يتمسّح ولا يمسّ القبر ولا الحائط ولا يقبّله، فكل ذلك مكروه لما فيه من سوء الأدب.</li>
+                <li>ثم يتقدم عن يمينه نحو ذراع ويسلّم على أبي بكر: <strong>«السلام عليك يا أبا بكر الصديق»</strong>، ثم يتقدم عن يمينه ويسلّم على عمر: <strong>«السلام عليك يا عمر الفاروق»</strong>.</li>
+                <li>ثم يتقدم قليلاً ويستقبل القبلة ويدعو، ولا يجعل القبور خلفه.</li>
+                <li>الإكثار من الصلاة في مسجد النبي ﷺ: <strong>«صلاة في مسجدي هذا خير من ألف صلاة فيما سواه إلا المسجد الحرام»</strong>.</li>
+              </ol>
+            </div>
+
+            <div class="callout tip" style="margin-bottom:10px;">
+              <strong class="callout-title">✨ سنن زيارة المدينة المنورة</strong>
+              <ol class="etiquette-list" style="margin-top:8px;">
+                <li><strong>زيارة مسجد قباء:</strong> يتوضأ في منزله ثم يأتي مسجد قباء فيصلي فيه ركعتين يوم السبت.</li>
+                <li><strong>زيارة البقيع:</strong> ويدعو بدعاء زيارة المقابر أدناه.</li>
+                <li><strong>زيارة قبر شهداء أُحد:</strong> ويقول مثل قوله السابق عند البقيع.</li>
+              </ol>
+            </div>
+
+            <div class="dhikr-card emerald-dhikr" style="margin-bottom:0;">
+              <div class="dhikr-label">
+                <span>دعاء زيارة البقيع وشهداء أُحد</span>
+                <button type="button" class="copy-mini-btn" data-copy-text="السلام عليكم أهل الديار من المؤمنين والمسلمين، وإنا إن شاء الله بكم لاحقون، يرحم الله المستقدمين منا ومنكم والمستأخرين، نسأل الله لنا ولكم العافية، اللهم لا تحرمنا أجرهم ولا تفتنا بعدهم واغفر لنا ولهم">نسخ</button>
+              </div>
+              <p class="dhikr-text">«السَّلَامُ عَلَيْكُمْ أَهْلَ الدِّيَارِ مِنَ الْمُؤْمِنِينَ وَالْمُسْلِمِينَ، وَإِنَّا إِنْ شَاءَ اللَّهُ بِكُمْ لَاحِقُونَ، يَرْحَمُ اللَّهُ الْمُسْتَقْدِمِينَ مِنَّا وَمِنْكُمْ وَالْمُسْتَأْخِرِينَ، نَسْأَلُ اللَّهَ لَنَا وَلَكُمُ الْعَافِيَةَ، اللَّهُمَّ لَا تَحْرِمْنَا أَجْرَهُمْ وَلَا تَفْتِنَّا بَعْدَهُمْ وَاغْفِرْ لَنَا وَلَهُمْ»</p>
+            </div>
           </div>
-
-          <div class="hadith-card" style="margin-bottom:0;">
-            <h4>5. الأجر على قدر المشقة والنفقة</h4>
-            <p>قالت عائشة رضي الله عنها إن النبي ﷺ قال لها في عمرتها: <strong>«إن لك من الأجر على قدر نصبك ونفقتك»</strong>.</p>
-          </div>
-        </div>
-      </details>
-
-      <!-- 3. فضل مكة المكرمة والمسجد الحرام -->
-      <details class="virtues-section-card" id="v-makkah">
-        <summary>🏔️ 3. فضل مكة المكرمة والمسجد الحرام</summary>
-        <div class="virtues-section-body">
-          <div class="quran-verse">﴿إِنَّ أَوَّلَ بَيْتٍ وُضِعَ لِلنَّاسِ لَلَّذِي بِبَكَّةَ مُبَارَكًا وَهُدًى لِّلْعَالَمِينَ ۝ فِيهِ آيَاتٌ بَيِّنَاتٌ مَّقَامُ إِبْرَاهِيمَ ۖ وَمَن دَخَلَهُ كَانَ آمِنًا﴾</div>
-
-          <div class="hadith-card" style="margin-top:12px;">
-            <h4>1. مضاعفة أجر الصلاة في المسجد الحرام (100,000 صلاة)</h4>
-            <p>عن جابر رضي الله عنه أن رسول الله ﷺ قال: <strong>«صلاة في مسجدي هذا أفضل من ألف صلاة فيما سواه إلا المسجد الحرام، وصلاة في المسجد الحرام أفضل من مئة ألف صلاة فيما سواه»</strong> (رواه أحمد وابن ماجه وصححه الألباني).</p>
-          </div>
-
-          <div class="hadith-card">
-            <h4>2. خير أرض الله وأحبها إلى الله</h4>
-            <p>قال النبي ﷺ لمكة المكرمة: <strong>«والله إنك لخير أرض الله وأحب أرض الله إلى الله، ولولا أني أُخرجت منك ما خرجت»</strong> (رواه الترمذي وصححه).</p>
-          </div>
-
-          <div class="hadith-card">
-            <h4>3. حرم آمن حرّمه الله منذ خلق السماوات والأرض</h4>
-            <p>قال النبي ﷺ يوم فتح مكة: <strong>«إن هذا البلد حرّمه الله يوم خلق السماوات والأرض، فهو حرام بحرمة الله إلى يوم القيامة»</strong> (متفق عليه).</p>
-          </div>
-
-          <div class="hadith-card" style="margin-bottom:0;">
-            <h4>4. الكعبة المشرفة وماء زمزم والحجر الأسود</h4>
-            <p>فيها قبلة المسلمين، وماء <strong>زمزم</strong> الذي قال فيه النبي ﷺ: <strong>«ماء زمزم لما شُرب له»</strong>، وفيها الحجر الأسود الذي يُبعث يوم القيامة له عينان ولسان يشهد لمن استلمه بحق.</p>
-          </div>
-        </div>
-      </details>
-
-      <!-- 4. فضل المدينة المنورة والمسجد النبوي -->
-      <details class="virtues-section-card" id="v-madinah">
-        <summary>🕌 4. فضل المدينة المنورة والمسجد النبوي</summary>
-        <div class="virtues-section-body">
-          <div class="hadith-card">
-            <h4>1. مضاعفة أجر الصلاة في المسجد النبوي (1,000 صلاة)</h4>
-            <p>عن أبي هريرة رضي الله عنه أن النبي ﷺ قال: <strong>«صلاة في مسجدي هذا خير من ألف صلاة فيما سواه إلا المسجد الحرام»</strong> (متفق عليه).</p>
-          </div>
-
-          <div class="hadith-card">
-            <h4>2. الروضة الشريفة</h4>
-            <p>قال النبي ﷺ: <strong>«ما بين بيتي ومنبري روضة من رياض الجنة»</strong> (متفق عليه).</p>
-          </div>
-
-          <div class="hadith-card">
-            <h4>3. دعاء النبي ﷺ بالبركة والمحبة للمدينة</h4>
-            <p>قال النبي ﷺ: <strong>«اللهم حبّب إلينا المدينة كحبنا مكة أو أشد»</strong>، وقال: <strong>«اللهم بارك لنا في مدينتنا، اللهم بارك لنا في صاعنا، اللهم بارك لنا في مدّنا»</strong> (متفق عليه).</p>
-          </div>
-
-          <div class="hadith-card">
-            <h4>4. محفوظة من الطاعون والدجال</h4>
-            <p>قال النبي ﷺ: <strong>«على أنقاب المدينة ملائكة لا يدخلها الطاعون ولا الدجال»</strong> (متفق عليه).</p>
-          </div>
-
-          <div class="hadith-card">
-            <h4>5. فضل الصلاة في مسجد قباء (أجر عمرة)</h4>
-            <p>قال النبي ﷺ: <strong>«من تطهّر في بيته ثم أتى مسجد قباء فصلى فيه صلاة كان له كأجر عمرة»</strong> (رواه ابن ماجه وصححه الألباني).</p>
-          </div>
-
-          <div class="hadith-card" style="margin-bottom:0;">
-            <h4>6. فضل الصبر على لأوائها والموت فيها</h4>
-            <p>قال النبي ﷺ: <strong>«من استطاع أن يموت بالمدينة فليمت بها، فإني أشفع لمن يموت بها»</strong> (رواه الترمذي وصححه).</p>
-          </div>
-        </div>
-      </details>
-
-      <!-- 5. آداب المسجد الحرام والمقاصد القلبية -->
-      <details class="virtues-section-card" id="v-haram-etiquette">
-        <summary>💛 5. آداب المسجد الحرام والمقاصد القلبية</summary>
-        <div class="virtues-section-body">
-          <p style="margin:0 0 10px;font-size:calc(0.94rem * var(--fs-scale));color:var(--text-secondary);">
-            لا يكتمل أثر النسك بالوقوف عند حركات البدن الظاهرة، بل إن المقصود الأعظم هو حضور القلب وتعظيم حرمة بيت الله الحرام، والالتزام بآداب هذا المكان المقدس:
-          </p>
-
-          <ol class="etiquette-list">
-            <li><strong>السكينة والوقار عند الدخول والخروج:</strong> تقديم الرجل اليمنى عند الدخول مع دعاء الدخول («اللهم افتح لي أبواب رحمتك»)، وتقديم اليسرى عند الخروج مع دعاء الخروج («اللهم إني أسألك من فضلك»).</li>
-            <li><strong>تحية المسجد الحرام:</strong> تكون بالطواف لمن أراد الطواف، وإلا يصلي ركعتين تحية المسجد قبل الجلوس.</li>
-            <li><strong>صيانة اللسان والبصر والوقت:</strong> تجنب الجدال والخصومات ورفع الصوت، وصيانة الوقت عن الانشغال بالهاتف والمقاطع والرسائل غير اللائقة، وتجنب التصوير الذي يُذهب الخشوع أو يؤذي المصلين.</li>
-            <li><strong>الرفق واللين في الزحام:</strong> عدم التدافع وإيذاء الناس عند الحجر الأسود أو مقام إبراهيم أو الملتزم، والالتزام بمسارات الطواف والنظام.</li>
-            <li><strong>تعظيم حرمة المسجد ونظافته:</strong> اجتناب البيع والشراء وإنشاد الضالة داخل المسجد، والحفاظ على نظافة ساحاته ومصلياته.</li>
-          </ol>
-
-          <h4 style="margin:16px 0 10px;color:var(--emerald);">💛 القواعد القلبية الثلاث في مسيرة العمرة</h4>
-
-          <div class="heart-rule-card">
-            <span class="heart-rule-num">القاعدة القلبية 1</span>
-            <h4 style="margin:0 0 6px;color:var(--emerald);">الطريق إلى الله تُقطع بالقلوب لا بالأبدان</h4>
-            <p style="margin:0;font-size:calc(0.93rem * var(--fs-scale));color:var(--text-secondary);">
-              فالعبرة بسلامة الصدر من الغل والحسد والخصومة، وبصدق الإقبال على الله والانقطاع عن شواغل الدنيا، لا بمجرد المشي والتعب البدني.
-            </p>
-          </div>
-
-          <div class="heart-rule-card">
-            <span class="heart-rule-num">القاعدة القلبية 2</span>
-            <h4 style="margin:0 0 6px;color:var(--emerald);">الوصول إلى الله لا يتم إلا بالتجرد</h4>
-            <p style="margin:0;font-size:calc(0.93rem * var(--fs-scale));color:var(--text-secondary);">
-              فكما يتجرد المعتمر من بيته ووطنه وثيابه المعتادة، وحتى من إعمال عقله أمام أوامر الشرع في الطواف والسعي وتقبيل الحجر، فإنه يتدرب بذلك على التجرد من هوى النفس وحظوظها والانقياد التام لأمر الله.
-            </p>
-          </div>
-
-          <div class="heart-rule-card">
-            <span class="heart-rule-num">القاعدة القلبية 3</span>
-            <h4 style="margin:0 0 6px;color:var(--emerald);">إن الله لا يضيع أهله</h4>
-            <p style="margin:0;font-size:calc(0.93rem * var(--fs-scale));color:var(--text-secondary);">
-              وهي القاعدة المستفادة من قصة أمنا هاجر وإبراهيم عليهما السلام في هذا الوادي؛ فالثقة بوعد الله واليقين بكفايته عند التزام أمره وترك المحرمات يفتحان أبواب الرزق والمخرج، كما فُجّر ماء زمزم استجابةً ليقين هاجر: <strong>«إذن لا يضيعنا»</strong>.
-            </p>
-          </div>
-
-          <div class="callout tip">
-            <strong class="callout-title">✨ استحضار المعاني في محطات النسك</strong>
-            • <strong>عند خلع الثياب ولبس الإحرام:</strong> يتذكر العبد كفنه ورحلته إلى الآخرة.<br>
-            • <strong>عند إعداد زاد السفر:</strong> يتذكر زاد التقوى الذي لا يفسده الرياء ولا الابتداع.<br>
-            • <strong>في الطواف بالبيت:</strong> يستشعر المعتمر معنى الإلحاح على الله واللجوء إلى بابه.<br>
-            • <strong>بين الصفا والمروة:</strong> يذكّره التردد بالترقب والرجاء بين كفتي الميزان يوم القيامة.
-          </div>
-
-          <div class="callout sunnah-gem" style="margin-bottom:0;">
-            <strong class="callout-title">🔄 تنبيهات تكرار العمرة</strong>
-            • إذا أراد أداء عمرة ثانية لنفسه أو عن ميت، فعليه أن يخرج إلى <strong>أدنى الحل</strong> (مثل التنعيم أو عرفات) ليُحرم منه.<br>
-            • يُستحب للرجل في هذه الحالة أن <strong>يقصر شعره من جميع الرأس في العمرة الأولى</strong> ليتمكن من حلقه بالموس في العمرة الثانية.<br>
-            • لا يجوز جمع أكثر من نية لميتين في عمرة واحدة؛ بل لكل شخص عمرة مستقلة.
-          </div>
-        </div>
-      </details>
-
-      <!-- 6. آداب المسجد النبوي وزيارة النبي ﷺ -->
-      <details class="virtues-section-card" id="v-nabawi-etiquette">
-        <summary>🌿 6. آداب المسجد النبوي وزيارة النبي ﷺ</summary>
-        <div class="virtues-section-body">
-          <div class="quran-verse">﴿يَا أَيُّهَا الَّذِينَ آمَنُوا لَا تَرْفَعُوا أَصْوَاتَكُمْ فَوْقَ صَوْتِ النَّبِيِّ﴾</div>
-
-          <ol class="etiquette-list">
-            <li><strong>التهيؤ والدخول بسكينة ووقار:</strong> الاغتسال والتطيب ولبس أحسن الثياب، ودخول المسجد النبوي مقدماً الرجل اليمنى مع دعاء دخول المسجد («اللهم افتح لي أبواب رحمتك»).</li>
-            <li><strong>صلاة تحية المسجد والروضة الشريفة:</strong> يبدأ بصلاة ركعتين تحية المسجد، وإذا تيسر له دخول <strong>الروضة الشريفة</strong> (عبر تصريح «نسك») صلى فيها ودعا بخشوع دون مزاحمة أو إيذاء لأحد.</li>
-            <li><strong>خفض الصوت وتوقير المكان:</strong> خفض الصوت في المسجد النبوي تعظيماً لمقام النبي ﷺ، واجتناب الضوضاء والجدال والانشغال بالهاتف.</li>
-            <li><strong>آداب السلام على النبي ﷺ وصاحبيه:</strong>
-              يقف أمام القبر الشريف بأدب وسكينة وخفض صوت قائلاً: <strong>«السلام عليك يا رسول الله ورحمة الله وبركاته»</strong>، ثم يتقدم قليلاً جهة اليمين فيسلّم على أبي بكر الصديق رضي الله عنه: <strong>«السلام عليك يا أبا بكر الصديق، خليفة رسول الله، رضي الله عنك»</strong>، ثم يتقدم قليلاً جهة اليمين فيسلّم على عمر بن الخطاب رضي الله عنه: <strong>«السلام عليك يا عمر بن الخطاب، أمير المؤمنين، رضي الله عنك»</strong>.
-            </li>
-            <li><strong>الإكثار من الصلاة والسلام على النبي ﷺ:</strong> في المسجد النبوي وطوال الإقامة في المدينة المنورة.</li>
-            <li><strong>الزيارات المشروعة في المدينة:</strong> التطهر في السكن والذهاب إلى <strong>مسجد قباء</strong> للصلاة فيه (بأجر عمرة)، وزيارة <strong>مقبرة البقيع</strong> و<strong>شهداء أحد</strong> للسلام عليهم والدعاء لهم وتذكر الآخرة.</li>
-          </ol>
-
-          <div class="callout warning" style="margin-bottom:0;">
-            <strong class="callout-title">⚠️ تنبيه شرعي مهم عند زيارة الحجرة النبوية</strong>
-            يُحذر من التمسّح بشباك الحجرة النبوية أو تقبيل جدرانها أو التبرك بها أو سؤال النبي ﷺ شيئاً من دون الله؛ بل يُسأل الله وحده، وعند إرادة الدعاء يتوجه الزائر إلى <strong>القبلة</strong> لا إلى القبر الشريف.
-          </div>
-        </div>
-      </details>
-
-      <!-- 7. محظورات الحرمين (مكة والمدينة) -->
-      <details class="virtues-section-card danger-section" id="v-haramain-prohibitions">
-        <summary>⚠️ 7. محظورات الحرمين (مكة والمدينة)</summary>
-        <div class="virtues-section-body">
-          <p style="margin:0 0 10px;font-size:calc(0.93rem * var(--fs-scale));color:var(--text-secondary);">
-            لحرم مكة المكرمة وحرم المدينة المنورة حرمة عظيمة تشمل المحرم وغير المحرم داخل حدودهما، ومما يحرم فيهما:
-          </p>
-
-          <ol class="etiquette-list">
-            <li><strong>تحريم القتال وسفك الدماء وحمل السلاح:</strong> لا يُسفك فيهما دم ولا يُقاتل فيهما إلا لضرورة شرعية أو حفظ الأمن.</li>
-            <li><strong>تحريم الصيد البري وتنفيره:</strong> لا يُقتل صيد الحرمين ولا يُنفَّر ولا يُعان على صيده؛ ويُستثنى من ذلك الفواسق المؤذية التي تُقتل في الحل والحرم (كالعقرب والحية والكلب العقور والحدأة والغراب والفأرة).</li>
-            <li><strong>تحريم قطع الشجر أو النبات الأخضر:</strong> لا يُقطع شجرهما ولا يُختلى خلاهما (النبات الأخضر الذي ينبت بنفسه بغير زرع الآدمي)؛ واستُثني الإذخر في مكة، وما يأكله البعير أو يستعمله الناس في الحراثة بالمدينة.</li>
-            <li><strong>تحريم التقاط اللقطة (المفقودات):</strong> لا تحل ساقطة الحرم ولا التقاط الضائعات فيه إلا لمن يعرّفها أبداً أو يسلمها لمكاتب المفقودات الرسمية في الحرمين.</li>
-            <li><strong>تغليظ الذنوب وإرادة الإلحاد والظلم في الحرم:</strong> قال تعالى: ﴿وَمَن يُرِدْ فِيهِ بِإِلْحَادٍ بِظُلْمٍ نُّذِقْهُ مِنْ عَذَابٍ أَلِيمٍ﴾ — فتعظيم الذنب والظلم ومجرد العزم على المعصية داخل الحرم أشد إثماً وعقوبة.</li>
-            <li><strong>تحريم الابتداع وإحداث الحدث في المدينة:</strong> قال النبي ﷺ: <strong>«المدينة حرم ما بين عَير إلى ثور، فمن أحدث فيها حدثاً أو آوى محدثاً فعليه لعنة الله والملائكة والناس أجمعين»</strong> (متفق عليه).</li>
-          </ol>
-        </div>
-      </details>
-
-      <!-- 8. محظورات الإحرام التسعة (مرجع كامل — وموجودة أيضاً في خطوة الإحرام 2) -->
-      <details class="virtues-section-card danger-section" id="v-ihram-prohibitions">
-        <summary>🚫 8. محظورات الإحرام التسعة</summary>
-        <div class="virtues-section-body">
-          <p style="margin:0 0 8px;font-size:calc(0.93rem * var(--fs-scale));color:var(--text-secondary);">
-            تبدأ هذه المحظورات فور عقد نية الإحرام عند الميقات، وتنتهي تماماً بإتمام الحلق أو التقصير (وهي متاحة أيضاً مع <strong>الخطوة 2: الإحرام</strong> وفي زر المحظورات السريع أثناء العمرة):
-          </p>
-
-          <ol class="etiquette-list">
-            <li><strong>إزالة شيء من شعر الرأس أو البدن:</strong> ومن الأخطاء الشائعة فيه العبث باللحية ونتفها أو تمشيط الشعر بفرشاة خشنة تسقطه.</li>
-            <li><strong>قص الأظافر:</strong> ويشمل ذلك قضم الأظافر بالأسنان أو تقليمها سهواً.</li>
-            <li><strong>التطيب في البدن أو الثوب:</strong> ويدخل فيه استخدام المناديل المعطرة أثناء السفر أو بعد الأكل، بينما أجاز بعض المعاصرين الصابون العادي ذا الرائحة غير المقصودة للطيب (والأفضل غير المعطر).</li>
-            <li class="only-male"><strong>لبس المخيط المفصّل على قدر العضو للرجل:</strong> كالقميص والسراويل والملابس الداخلية.</li>
-            <li class="only-male"><strong>تغطية الرأس للرجل:</strong> ومن الأخطاء الشائعة تغطية الوجه والرأس بالغطاء أو اللحاف أثناء النوم.</li>
-            <li class="only-female"><strong>لبس النقاب والقفازين للمرأة:</strong> وتسدل طرحتها عند مرور الرجال الأجانب.</li>
-            <li><strong>الجماع ومقدماته:</strong> كالحديث الخاص المثير للشهوة أو المباشرة.</li>
-            <li><strong>عقد النكاح أو الخطبة.</strong></li>
-            <li><strong>قتل الصيد البري أو التعرض لأشجار الحرم أو التقاط اللقطة.</strong></li>
-          </ol>
-
-          <div style="margin-top:12px;">
-            <button type="button" class="btn btn-outline" data-jump-step="2" style="width:100%;">📍 الانتقال إلى خطوة الإحرام في مناسك العمرة</button>
-          </div>
-        </div>
-      </details>
+        </details>
+      </div>
     </section>
 
     <!-- ======================================================
@@ -2043,7 +2058,24 @@
       </div>
 
       <div class="about-profile-card">
-        <div class="about-avatar" aria-hidden="true">أع</div>
+        <div class="about-avatar" aria-hidden="true" style="padding:4px;overflow:hidden;">
+          <svg viewBox="0 0 64 64" width="60" height="60" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="32" cy="32" r="30" fill="#E8F3EE"/>
+            <path d="M16 56c2-9 9-13 16-13s14 4 16 13" fill="#0F5C45"/>
+            <rect x="27" y="40" width="10" height="8" rx="4" fill="#F2C39B"/>
+            <circle cx="17.5" cy="30" r="4" fill="#F2C39B"/>
+            <circle cx="46.5" cy="30" r="4" fill="#F2C39B"/>
+            <path d="M18 26c0-9 6-15 14-15s14 6 14 15v5c0 9-6.5 16-14 16s-14-7-14-16v-5z" fill="#FAD2AE"/>
+            <path d="M17 26c0-10 6.5-17 15-17 9.5 0 15 6.5 15 17 0 1-.5 2-1.2 2-1-5-3.5-9-7.8-10.5-3.5 1.8-8.5 1.8-12 0-4.3 1.5-6.8 5.5-7.8 10.5-.7 0-1.2-1-1.2-2z" fill="#2C2523"/>
+            <path d="M22.5 24.5c1.5-1.2 3.8-1.2 5.2 0" stroke="#2C2523" stroke-width="2" stroke-linecap="round"/>
+            <path d="M36.3 24.5c1.4-1.2 3.7-1.2 5.2 0" stroke="#2C2523" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="25.2" cy="28.5" r="2" fill="#2C2523"/>
+            <circle cx="38.8" cy="28.5" r="2" fill="#2C2523"/>
+            <path d="M18 30.5c0 10 6.2 18.5 14 18.5s14-8.5 14-18.5c-1.5 2.5-3.5 4.2-6 5-2.2-1.8-5-2.5-8-2.5s-5.8.7-8 2.5c-2.5-.8-4.5-2.5-6-5z" fill="#2C2523"/>
+            <path d="M27.2 37.2c1.4 2.2 3 3.1 4.8 3.1s3.4-.9 4.8-3.1h-9.6z" fill="#FFFFFF"/>
+            <path d="M26.5 36.8c1.6 2.7 3.5 3.8 5.5 3.8s3.9-1.1 5.5-3.8" stroke="#2C2523" stroke-width="1.3" stroke-linecap="round"/>
+          </svg>
+        </div>
         <h2 style="margin:0 0 4px;font-size:1.38rem;font-weight:900;color:#FFFFFF;">م. أحمد عوض</h2>
         <p style="margin:0;font-size:0.88rem;color:rgba(250,246,236,0.88);">مطور ومُعدّ تطبيق «رفيق الحج والعمرة»</p>
         <p style="margin:12px auto 0;max-width:440px;font-size:0.88rem;color:#F4D587;font-weight:700;">
@@ -2134,6 +2166,21 @@
         <span>العمرة</span>
       </button>
 
+      <button type="button" class="nav-item" data-tab="haramain">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+        </svg>
+        <span>مكة والمدينة</span>
+      </button>
+
+      <button type="button" class="nav-item" data-tab="duas">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+        </svg>
+        <span>الأدعية</span>
+      </button>
+
       <button type="button" class="nav-item" data-tab="schedule">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <rect x="3" y="4" width="18" height="18" rx="2"/>
@@ -2149,14 +2196,6 @@
           <path d="M12 8v8M8 12h8"/>
         </svg>
         <span>العدادات</span>
-      </button>
-
-      <button type="button" class="nav-item" data-tab="duas">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
-          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
-        </svg>
-        <span>الأدعية</span>
       </button>
     </div>
   </nav>
@@ -2242,7 +2281,7 @@
         <div style="display:flex;flex-wrap:wrap;gap:8px;">
           <button type="button" class="btn btn-primary" id="btnSettingsPwaInstall" style="display:none;flex:1;">📲 تثبيت كتطبيق (PWA)</button>
           <button type="button" class="btn btn-outline" id="btnSettingsIosGuide" style="flex:1;">🍏 طريقة التثبيت للآيفون</button>
-          <a class="btn btn-gold" href="downloads/UmrahGuide.apk" download="UmrahGuide.apk" style="flex:1;text-decoration:none;">📥 تحميل APK للأندرويد</a>
+          <a class="btn btn-gold external-link" href="https://drive.google.com/drive/folders/1ylT4W-OWP49q9oTcloXL7pWM2HacZK1j" target="_blank" rel="noopener noreferrer" style="flex:1;text-decoration:none;">📥 تحميل APK للأندرويد</a>
         </div>
       </div>
 
@@ -2257,7 +2296,7 @@
   <div class="modal-backdrop" id="muharramatModal" role="dialog" aria-modal="true" aria-labelledby="muhTitle">
     <div class="modal-sheet">
       <div class="modal-head">
-        <h3 id="muhTitle">⚠️ محظورات الإحرام التسعة</h3>
+        <h3 id="muhTitle">⚠️ محظورات الإحرام</h3>
         <button type="button" class="modal-close" data-close-modal="muharramatModal">✕</button>
       </div>
       <p style="margin:0 0 10px;font-size:0.88rem;color:var(--text-muted);">
@@ -2266,13 +2305,15 @@
       <ol class="numbered-list" style="font-size:0.9rem;">
         <li><strong>إزالة شيء من شعر الرأس أو البدن</strong> (انتبه للعبث باللحية أو التمشيط بفرشاة خشنة).</li>
         <li><strong>قص الأظافر</strong> (ويشمل قضمها بالأسنان).</li>
-        <li><strong>التطيب في البدن أو الثوب</strong> (انتبه للمناديل المعطرة، والأفضل الصابون غير المعطر).</li>
+        <li><strong>التطيب في البدن أو الثوب</strong> (انتبه للمناديل المعطرة أثناء السفر أو بعد الأكل).</li>
         <li><strong>لبس المخيط المفصّل على قدر العضو للرجل</strong> (كالقميص والسراويل والملابس الداخلية).</li>
         <li><strong>تغطية الرأس للرجل</strong> (انتبه لتغطية الرأس باللحاف أثناء النوم).</li>
         <li><strong>لبس النقاب والقفازين للمرأة</strong> (وتسدل الطرحة عند مرور الرجال الأجانب).</li>
         <li><strong>الجماع ومقدماته</strong>.</li>
         <li><strong>عقد النكاح أو الخطبة</strong>.</li>
         <li><strong>قتل الصيد البري أو التعرض لأشجار الحرم أو التقاط اللقطة</strong>.</li>
+        <li><strong>تجنب الفسوق والجدال وكثرة الكلام</strong> (يتجنب وجوباً الفسوق والجدال، ويُكره كثرة الكلام إلا فيما ينفع).</li>
+        <li><strong>ترك التزين وإصلاح الشعث</strong> (يُكره النظر في المرآة لزينة، ولا يُصلح المحرم شعثاً ولا ينفض عنه غباراً).</li>
       </ol>
       <button type="button" class="btn btn-primary" data-close-modal="muharramatModal" style="width:100%;margin-top:12px;">فهمت — إغلاق</button>
     </div>

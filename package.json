@@ -1,6 +1,6 @@
 {
   "name": "hajj-umrah-pwa",
-  "version": "1.8.0",
+  "version": "1.9.0",
   "private": true,
   "description": "رفيق الحج والعمرة — Web PWA & Android APK automated checks and Playwright E2E tests",
   "scripts": {
