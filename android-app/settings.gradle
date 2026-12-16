@@ -14,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "UmrahGuide"
+rootProject.name = "Hajj-Umrah_RafiQ"
 include(":app")

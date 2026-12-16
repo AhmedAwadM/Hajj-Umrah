@@ -1,8 +1,8 @@
 {
-  "name": "hajj-umrah-pwa",
-  "version": "1.9.0",
+  "name": "hajj-umrah-rafiq",
+  "version": "1.9.1",
   "private": true,
-  "description": "رفيق الحج والعمرة — Web PWA & Android APK automated checks and Playwright E2E tests",
+  "description": "Hajj-Umrah_RafiQ — رفيق الحج والعمرة | Web PWA & Android APK automated checks and Playwright E2E tests",
   "scripts": {
     "serve": "node scripts/serve-pwa.js",
     "check:assets": "node scripts/check-assets.js",

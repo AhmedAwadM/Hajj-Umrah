@@ -13,6 +13,8 @@ test.describe('رفيق الحج والعمرة — PWA E2E Suite', () => {
 
     await page.goto('/');
 
+    await expect(page).toHaveTitle(/Hajj-Umrah_RafiQ/);
+    await expect(page).toHaveTitle(/رفيق الحج والعمرة/);
     await expect(page.locator('html')).toHaveAttribute('lang', 'ar');
     await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
     await expect(page.locator('#tab-home')).toHaveClass(/active/);
@@ -23,6 +25,8 @@ test.describe('رفيق الحج والعمرة — PWA E2E Suite', () => {
     const manifestRes = await request.get('/manifest.webmanifest');
     expect(manifestRes.ok()).toBeTruthy();
     const manifest = await manifestRes.json();
+    expect(manifest.short_name).toBe('Hajj-Umrah_RafiQ');
+    expect(manifest.name).toContain('رفيق الحج والعمرة');
     expect(manifest.dir).toBe('rtl');
     expect(manifest.lang).toBe('ar');
     for (const icon of manifest.icons) {
